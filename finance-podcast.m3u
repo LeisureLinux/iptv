@@ -10,6 +10,8 @@
 
 
 # ===== Reuters World News =====
+#EXTINF:-1 tvg-id="PC-76edd3a77245" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-11-28] AI-savvy shoppers， migrant deaths cloud Spain's vote and Alaska beer row hits Supreme Court
+https://pdst.fm/e/traffic.megaphone.fm/THRH1049692772.mp3
 #EXTINF:-1 tvg-id="PC-151c36a4f63d" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-11-27] Air Force cloud breach， Black Friday's mall comeback and SpaceX giveaway (Updated)
 https://pdst.fm/e/traffic.megaphone.fm/THRH7273291458.mp3
 #EXTINF:-1 tvg-id="PC-365db16828b0" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-11-26] Trump's tariff blitz， Musk's SpaceX pledge and Nazi guest house reno
@@ -32,8 +34,6 @@ https://pdst.fm/e/traffic.megaphone.fm/THRH8605824163.mp3
 https://pdst.fm/e/traffic.megaphone.fm/THRH4497840714.mp3
 #EXTINF:-1 tvg-id="PC-dd3adcb5b5cc" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-11-17] Nvidia earnings， Trump in Asia， Crimean bridge attack (Updated)
 https://pdst.fm/e/traffic.megaphone.fm/THRH5425485063.mp3
-#EXTINF:-1 tvg-id="PC-a93d7bc22728" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-11-16] Huang petition， James Bond， Trump in Asia (Updated)
-https://pdst.fm/e/traffic.megaphone.fm/THRH2735947738.mp3
 
 # ===== WSJ The Journal =====
 #EXTINF:-1 tvg-id="PC-be8843a53284" tvg-name="WSJ The Journal" group-title="播客 · WSJ 华尔街日报",WSJ The Journal: [2026-11-27] Camp Swamp Road Update: Murder Charges
