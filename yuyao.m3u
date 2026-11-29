@@ -6,6 +6,20 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-241f273dddaa" tvg-name="电动自行车冒烟起火 物业果断处置化险为夷" group-title="余姚 · 点播",电动自行车冒烟起火 物业果断处置化险为夷 (1:32, 45MB)
+https://mc-public.yynews.com.cn/18162712898248_or.mp4?width=1920&height=1080&isVertical=0&fsize=46701952&duration=92.0
+#EXTINF:-1 tvg-id="YY-7dfdc8cec226" tvg-name="古典舞进社区 银发学员舞出风采" group-title="余姚 · 点播",古典舞进社区 银发学员舞出风采 (1:17, 38MB)
+https://mc-public.yynews.com.cn/18162709302792_or.mp4?width=1920&height=1080&isVertical=0&fsize=40013849&duration=77.0
+#EXTINF:-1 tvg-id="YY-0023df968686" tvg-name="我心中的“家门口青少年宫”书画展开展" group-title="余姚 · 点播",我心中的“家门口青少年宫”书画展开展 (2:00, 56MB)
+https://mc-public.yynews.com.cn/18162703293188_or.mp4?width=1920&height=1080&isVertical=0&fsize=59116833&duration=120.0
+#EXTINF:-1 tvg-id="YY-2e24cfd3ab11" tvg-name="合规辅导 精准赋能 我市智能经济跑出高质量发展加速度" group-title="余姚 · 点播",合规辅导 精准赋能 我市智能经济跑出高质量发展加速度 (2:52, 80MB)
+https://mc-public.yynews.com.cn/18162698473348_or.mp4?width=1920&height=1080&isVertical=0&fsize=84248022&duration=172.0
+#EXTINF:-1 tvg-id="YY-b670323b1a59" tvg-name="市十八届人大常委会举行第三十七次会议" group-title="余姚 · 点播",市十八届人大常委会举行第三十七次会议 (3:01, 85MB)
+https://mc-public.yynews.com.cn/18162693900296_or.mp4?width=1920&height=1080&isVertical=0&fsize=89211119&duration=181.0
+#EXTINF:-1 tvg-id="YY-0e4fd6fe78fa" tvg-name="第二届宁波城市足球联赛余姚队出征仪式举行" group-title="余姚 · 点播",第二届宁波城市足球联赛余姚队出征仪式举行 (1:00, 29MB)
+https://mc-public.yynews.com.cn/18162689668676_or.mp4?width=1920&height=1080&isVertical=0&fsize=30872821&duration=60.0
+#EXTINF:-1 tvg-id="YY-8ff7e5f4a87f" tvg-name="市工商业联合会（总商会）第十一次代表大会暨姚商总会第一次会员大会召开" group-title="余姚 · 点播",市工商业联合会（总商会）第十一次代表大会暨姚商总会第一次会员大会召开 (2:24, 67MB)
+https://mc-public.yynews.com.cn/18162685428292_or.mp4?width=1920&height=1080&isVertical=0&fsize=70656050&duration=144.0
 #EXTINF:-1 tvg-id="YY-e9474b933ec1" tvg-name="男子不慎坠入电梯井 众人合力营救" group-title="余姚 · 点播",男子不慎坠入电梯井 众人合力营救 (0:43, 22MB)
 https://mc-public.yynews.com.cn/18157455315844_or.mp4?width=1920&height=1080&isVertical=0&fsize=22914316&duration=43.0
 #EXTINF:-1 tvg-id="YY-d7b5392808bb" tvg-name="我市下周天气晴好为主 最高气温将冲27°C" group-title="余姚 · 点播",我市下周天气晴好为主 最高气温将冲27°C (0:51, 24MB)
@@ -28,17 +42,3 @@ https://mc-public.yynews.com.cn/18151456312328_hd.mp4?width=1280&height=720&isVe
 https://mc-public.yynews.com.cn/18151447677700_hd.mp4?width=1280&height=720&isVertical=0&fsize=36451112&duration=105.0
 #EXTINF:-1 tvg-id="YY-4d00d0cef005" tvg-name="城区36处积水点改造年底前完工" group-title="余姚 · 点播",城区36处积水点改造年底前完工 (1:29, 29MB)
 https://mc-public.yynews.com.cn/18151444251400_hd.mp4?width=1280&height=720&isVertical=0&fsize=30436999&duration=89.0
-#EXTINF:-1 tvg-id="YY-fbcb7ccd37ed" tvg-name="姚产“御寒神器”热销海外 余姚海关靠前服务破解通关堵点" group-title="余姚 · 点播",姚产“御寒神器”热销海外 余姚海关靠前服务破解通关堵点 (2:41, 52MB)
-https://mc-public.yynews.com.cn/18151440532232_hd.mp4?width=1280&height=720&isVertical=0&fsize=54158557&duration=161.0
-#EXTINF:-1 tvg-id="YY-fdcf322f08b1" tvg-name="高海军赴兰江街道开展主题活动并宣讲党的二十届五中全会精神" group-title="余姚 · 点播",高海军赴兰江街道开展主题活动并宣讲党的二十届五中全会精神 (2:20, 45MB)
-https://mc-public.yynews.com.cn/18151429635720_hd.mp4?width=1280&height=720&isVertical=0&fsize=47593707&duration=140.0
-#EXTINF:-1 tvg-id="YY-4243096ab8dd" tvg-name="健康饮食讲座进社区" group-title="余姚 · 点播",健康饮食讲座进社区 (0:27, 9MB)
-https://mc-public.yynews.com.cn/18145916984516_hd.mp4?width=1280&height=720&isVertical=0&fsize=9131582&duration=27.0
-#EXTINF:-1 tvg-id="YY-a22727e6bfe7" tvg-name="“愉见梁堰”乡村艺术疗愈项目启动" group-title="余姚 · 点播",“愉见梁堰”乡村艺术疗愈项目启动 (1:23, 27MB)
-https://mc-public.yynews.com.cn/18145914320068_hd.mp4?width=1280&height=720&isVertical=0&fsize=27979209&duration=83.0
-#EXTINF:-1 tvg-id="YY-521aa75531e0" tvg-name="秋假首日学生扎堆查视力 秋冬近视防控别忽视" group-title="余姚 · 点播",秋假首日学生扎堆查视力 秋冬近视防控别忽视 (1:44, 32MB)
-https://mc-public.yynews.com.cn/18145908107592_hd.mp4?width=1280&height=720&isVertical=0&fsize=33501338&duration=104.0
-#EXTINF:-1 tvg-id="YY-67020ea105c4" tvg-name="秋假首日高铁余姚北站迎来出行小高峰" group-title="余姚 · 点播",秋假首日高铁余姚北站迎来出行小高峰 (1:38, 31MB)
-https://mc-public.yynews.com.cn/18145902652936_hd.mp4?width=1280&height=720&isVertical=0&fsize=32636917&duration=98.0
-#EXTINF:-1 tvg-id="YY-581009ab40a3" tvg-name="威奇尔：深耕智能座舱赛道 创新产品抢占新兴市场" group-title="余姚 · 点播",威奇尔：深耕智能座舱赛道 创新产品抢占新兴市场 (2:34, 50MB)
-https://mc-public.yynews.com.cn/18145897385284_hd.mp4?width=1280&height=720&isVertical=0&fsize=52894831&duration=154.0
