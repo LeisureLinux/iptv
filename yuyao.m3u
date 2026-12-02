@@ -6,6 +6,22 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-8bc29350546d" tvg-name="姚北大道临山段部分绿化带沦为卫生死角" group-title="余姚 · 点播",姚北大道临山段部分绿化带沦为卫生死角 (1:33, 32MB)
+https://mc-public.yynews.com.cn/18179064708808_hd.mp4?width=1280&height=720&isVertical=0&fsize=33039732&duration=93.0
+#EXTINF:-1 tvg-id="YY-dfd36cbe5246" tvg-name="城区部分路段停车位将于12月7日起正式收费" group-title="余姚 · 点播",城区部分路段停车位将于12月7日起正式收费 (0:28, 9MB)
+https://mc-public.yynews.com.cn/18179063239816_hd.mp4?width=1280&height=720&isVertical=0&fsize=9036745&duration=28.0
+#EXTINF:-1 tvg-id="YY-ce5bf5963afc" tvg-name="小区加梯新政出台 一户提意向即可启动单元征询" group-title="余姚 · 点播",小区加梯新政出台 一户提意向即可启动单元征询 (1:11, 23MB)
+https://mc-public.yynews.com.cn/18179061762436_hd.mp4?width=1280&height=720&isVertical=0&fsize=23758129&duration=71.0
+#EXTINF:-1 tvg-id="YY-2135ceb45cdc" tvg-name="黄湖监狱举行2026开放日活动" group-title="余姚 · 点播",黄湖监狱举行2026开放日活动 (2:01, 38MB)
+https://mc-public.yynews.com.cn/18179057886216_hd.mp4?width=1280&height=720&isVertical=0&fsize=39900658&duration=121.0
+#EXTINF:-1 tvg-id="YY-25c6a29bc0cb" tvg-name="我市开展第15个“全国交通安全日”主题宣传活动" group-title="余姚 · 点播",我市开展第15个“全国交通安全日”主题宣传活动 (1:13, 25MB)
+https://mc-public.yynews.com.cn/18179056640840_hd.mp4?width=1280&height=720&isVertical=0&fsize=25709095&duration=73.0
+#EXTINF:-1 tvg-id="YY-c8c929bf1f11" tvg-name="市第四中心粮库投用 全市粮食仓储保障提质扩面" group-title="余姚 · 点播",市第四中心粮库投用 全市粮食仓储保障提质扩面 (2:07, 40MB)
+https://mc-public.yynews.com.cn/18179053696708_hd.mp4?width=1280&height=720&isVertical=0&fsize=42460756&duration=127.0
+#EXTINF:-1 tvg-id="YY-8741801bb021" tvg-name="我市举行党的二十届五中全会精神宣讲备课会" group-title="余姚 · 点播",我市举行党的二十届五中全会精神宣讲备课会 (1:59, 38MB)
+https://mc-public.yynews.com.cn/18179053020872_hd.mp4?width=1280&height=720&isVertical=0&fsize=39376067&duration=119.0
+#EXTINF:-1 tvg-id="YY-bef7ab116f69" tvg-name="硕奇家纺：研发赋能拓市场 智能暖品走俏海外" group-title="余姚 · 点播",硕奇家纺：研发赋能拓市场 智能暖品走俏海外 (2:56, 57MB)
+https://mc-public.yynews.com.cn/18179049553924_hd.mp4?width=1280&height=720&isVertical=0&fsize=59740812&duration=176.0
 #EXTINF:-1 tvg-id="YY-480aaa9e50d1" tvg-name="十字裤、上马岗环境乱象已整治" group-title="余姚 · 点播",十字裤、上马岗环境乱象已整治 (2:16, 43MB)
 https://mc-public.yynews.com.cn/18173586210308_hd.mp4?width=1280&height=720&isVertical=0&fsize=45190670&duration=136.0
 #EXTINF:-1 tvg-id="YY-59fecaf7c28a" tvg-name="秋假联动双休日 铁路公路同现出行高峰" group-title="余姚 · 点播",秋假联动双休日 铁路公路同现出行高峰 (1:17, 24MB)
@@ -30,19 +46,3 @@ https://mc-public.yynews.com.cn/18162698473348_or.mp4?width=1920&height=1080&isV
 https://mc-public.yynews.com.cn/18162693900296_or.mp4?width=1920&height=1080&isVertical=0&fsize=89211119&duration=181.0
 #EXTINF:-1 tvg-id="YY-0e4fd6fe78fa" tvg-name="第二届宁波城市足球联赛余姚队出征仪式举行" group-title="余姚 · 点播",第二届宁波城市足球联赛余姚队出征仪式举行 (1:00, 29MB)
 https://mc-public.yynews.com.cn/18162689668676_or.mp4?width=1920&height=1080&isVertical=0&fsize=30872821&duration=60.0
-#EXTINF:-1 tvg-id="YY-8ff7e5f4a87f" tvg-name="市工商业联合会（总商会）第十一次代表大会暨姚商总会第一次会员大会召开" group-title="余姚 · 点播",市工商业联合会（总商会）第十一次代表大会暨姚商总会第一次会员大会召开 (2:24, 67MB)
-https://mc-public.yynews.com.cn/18162685428292_or.mp4?width=1920&height=1080&isVertical=0&fsize=70656050&duration=144.0
-#EXTINF:-1 tvg-id="YY-e9474b933ec1" tvg-name="男子不慎坠入电梯井 众人合力营救" group-title="余姚 · 点播",男子不慎坠入电梯井 众人合力营救 (0:43, 22MB)
-https://mc-public.yynews.com.cn/18157455315844_or.mp4?width=1920&height=1080&isVertical=0&fsize=22914316&duration=43.0
-#EXTINF:-1 tvg-id="YY-d7b5392808bb" tvg-name="我市下周天气晴好为主 最高气温将冲27°C" group-title="余姚 · 点播",我市下周天气晴好为主 最高气温将冲27°C (0:51, 24MB)
-https://mc-public.yynews.com.cn/18157451508484_or.mp4?width=1920&height=1080&isVertical=0&fsize=25126664&duration=51.0
-#EXTINF:-1 tvg-id="YY-f979ab1db8c8" tvg-name="河姆渡考古遗址公园迎来秋假研学潮" group-title="余姚 · 点播",河姆渡考古遗址公园迎来秋假研学潮 (1:52, 53MB)
-https://mc-public.yynews.com.cn/18157447256520_or.mp4?width=1920&height=1080&isVertical=0&fsize=55720730&duration=112.0
-#EXTINF:-1 tvg-id="YY-1ea0d367ecd3" tvg-name="我市举行市管干部荣誉退休仪式暨“退休第一课”培训班" group-title="余姚 · 点播",我市举行市管干部荣誉退休仪式暨“退休第一课”培训班 (1:48, 51MB)
-https://mc-public.yynews.com.cn/18157442673604_or.mp4?width=1920&height=1080&isVertical=0&fsize=53471898&duration=108.0
-#EXTINF:-1 tvg-id="YY-0014e0535ea3" tvg-name="毛丕显赴丈亭镇开展主题活动并宣讲党的二十届五中全会精神" group-title="余姚 · 点播",毛丕显赴丈亭镇开展主题活动并宣讲党的二十届五中全会精神 (2:29, 71MB)
-https://mc-public.yynews.com.cn/18157437653704_or.mp4?width=1920&height=1080&isVertical=0&fsize=74775356&duration=149.0
-#EXTINF:-1 tvg-id="YY-2262b19b4cbf" tvg-name="章惠毅赴阳明街道开展主题活动并宣讲党的二十届五中全会精神" group-title="余姚 · 点播",章惠毅赴阳明街道开展主题活动并宣讲党的二十届五中全会精神 (2:37, 75MB)
-https://mc-public.yynews.com.cn/18157430053768_or.mp4?width=1920&height=1080&isVertical=0&fsize=78802407&duration=157.0
-#EXTINF:-1 tvg-id="YY-854860ce24ca" tvg-name="牟山镇：存量挖潜增空间 二次开发激活“小镇经济”新动能" group-title="余姚 · 点播",牟山镇：存量挖潜增空间 二次开发激活“小镇经济”新动能 (3:03, 86MB)
-https://mc-public.yynews.com.cn/18157423291332_or.mp4?width=1920&height=1080&isVertical=0&fsize=90423474&duration=183.0
