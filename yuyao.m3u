@@ -6,6 +6,20 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-4c5024572ed4" tvg-name="“全国交通安全日”主题宣传活动进幼儿园" group-title="余姚 · 点播",“全国交通安全日”主题宣传活动进幼儿园 (0:46, 14MB)
+https://mc-public.yynews.com.cn/18184571147140_hd.mp4?width=1280&height=720&isVertical=0&fsize=15015627&duration=46.0
+#EXTINF:-1 tvg-id="YY-000a53bc22f3" tvg-name="市市场监管局开展电子计价秤新规宣传" group-title="余姚 · 点播",市市场监管局开展电子计价秤新规宣传 (1:55, 37MB)
+https://mc-public.yynews.com.cn/18184570660232_hd.mp4?width=1280&height=720&isVertical=0&fsize=38944477&duration=115.0
+#EXTINF:-1 tvg-id="YY-9121d5e24212" tvg-name="我市打造保障性租赁住房撑起市民安居梦" group-title="余姚 · 点播",我市打造保障性租赁住房撑起市民安居梦 (1:50, 36MB)
+https://mc-public.yynews.com.cn/18184566241224_hd.mp4?width=1280&height=720&isVertical=0&fsize=37506767&duration=110.0
+#EXTINF:-1 tvg-id="YY-1323060f630f" tvg-name="梁弄镇：立足“两个必须” 深耕“两全其美” 绘就高质量发展新图景" group-title="余姚 · 点播",梁弄镇：立足“两个必须” 深耕“两全其美” 绘就高质量发展新图景 (3:37, 69MB)
+https://mc-public.yynews.com.cn/18184565770372_hd.mp4?width=1280&height=720&isVertical=0&fsize=72705619&duration=217.0
+#EXTINF:-1 tvg-id="YY-b5f4a422f082" tvg-name="2026年宁波市“12·4”国家宪法日暨“宪法与浙江”主题宣传月启动活动在姚举行" group-title="余姚 · 点播",2026年宁波市“12·4”国家宪法日暨“宪法与浙江”主题宣传月启动活动在姚举行 (1:35, 31MB)
+https://mc-public.yynews.com.cn/18184559618820_hd.mp4?width=1280&height=720&isVertical=0&fsize=32345639&duration=95.0
+#EXTINF:-1 tvg-id="YY-004359273134" tvg-name="市委理论学习中心组举行学习会" group-title="余姚 · 点播",市委理论学习中心组举行学习会 (2:11, 44MB)
+https://mc-public.yynews.com.cn/18184557456452_hd.mp4?width=1280&height=720&isVertical=0&fsize=45752919&duration=131.0
+#EXTINF:-1 tvg-id="YY-6ec1d7f42614" tvg-name="市委常委会会议召开" group-title="余姚 · 点播",市委常委会会议召开 (1:53, 38MB)
+https://mc-public.yynews.com.cn/18184553492296_hd.mp4?width=1280&height=720&isVertical=0&fsize=39515639&duration=113.0
 #EXTINF:-1 tvg-id="YY-8bc29350546d" tvg-name="姚北大道临山段部分绿化带沦为卫生死角" group-title="余姚 · 点播",姚北大道临山段部分绿化带沦为卫生死角 (1:33, 32MB)
 https://mc-public.yynews.com.cn/18179064708808_hd.mp4?width=1280&height=720&isVertical=0&fsize=33039732&duration=93.0
 #EXTINF:-1 tvg-id="YY-dfd36cbe5246" tvg-name="城区部分路段停车位将于12月7日起正式收费" group-title="余姚 · 点播",城区部分路段停车位将于12月7日起正式收费 (0:28, 9MB)
@@ -32,17 +46,3 @@ https://mc-public.yynews.com.cn/18173574096392_hd.mp4?width=1280&height=720&isVe
 https://mc-public.yynews.com.cn/18173571726084_hd.mp4?width=1280&height=720&isVertical=0&fsize=46075738&duration=135.0
 #EXTINF:-1 tvg-id="YY-a15add568fb8" tvg-name="市工商业联合会（总商会）第十一次代表大会暨姚商总会第一次会员大会闭幕" group-title="余姚 · 点播",市工商业联合会（总商会）第十一次代表大会暨姚商总会第一次会员大会闭幕 (1:35, 31MB)
 https://mc-public.yynews.com.cn/18173569866948_hd.mp4?width=1280&height=720&isVertical=0&fsize=32714174&duration=95.0
-#EXTINF:-1 tvg-id="YY-2d2e4de29296" tvg-name="实干交出实业答卷 智造积蓄奋进动能" group-title="余姚 · 点播",实干交出实业答卷 智造积蓄奋进动能 (4:47, 94MB)
-https://mc-public.yynews.com.cn/18173564833092_hd.mp4?width=1280&height=720&isVertical=0&fsize=98875693&duration=287.0
-#EXTINF:-1 tvg-id="YY-241f273dddaa" tvg-name="电动自行车冒烟起火 物业果断处置化险为夷" group-title="余姚 · 点播",电动自行车冒烟起火 物业果断处置化险为夷 (1:32, 45MB)
-https://mc-public.yynews.com.cn/18162712898248_or.mp4?width=1920&height=1080&isVertical=0&fsize=46701952&duration=92.0
-#EXTINF:-1 tvg-id="YY-7dfdc8cec226" tvg-name="古典舞进社区 银发学员舞出风采" group-title="余姚 · 点播",古典舞进社区 银发学员舞出风采 (1:17, 38MB)
-https://mc-public.yynews.com.cn/18162709302792_or.mp4?width=1920&height=1080&isVertical=0&fsize=40013849&duration=77.0
-#EXTINF:-1 tvg-id="YY-0023df968686" tvg-name="我心中的“家门口青少年宫”书画展开展" group-title="余姚 · 点播",我心中的“家门口青少年宫”书画展开展 (2:00, 56MB)
-https://mc-public.yynews.com.cn/18162703293188_or.mp4?width=1920&height=1080&isVertical=0&fsize=59116833&duration=120.0
-#EXTINF:-1 tvg-id="YY-2e24cfd3ab11" tvg-name="合规辅导 精准赋能 我市智能经济跑出高质量发展加速度" group-title="余姚 · 点播",合规辅导 精准赋能 我市智能经济跑出高质量发展加速度 (2:52, 80MB)
-https://mc-public.yynews.com.cn/18162698473348_or.mp4?width=1920&height=1080&isVertical=0&fsize=84248022&duration=172.0
-#EXTINF:-1 tvg-id="YY-b670323b1a59" tvg-name="市十八届人大常委会举行第三十七次会议" group-title="余姚 · 点播",市十八届人大常委会举行第三十七次会议 (3:01, 85MB)
-https://mc-public.yynews.com.cn/18162693900296_or.mp4?width=1920&height=1080&isVertical=0&fsize=89211119&duration=181.0
-#EXTINF:-1 tvg-id="YY-0e4fd6fe78fa" tvg-name="第二届宁波城市足球联赛余姚队出征仪式举行" group-title="余姚 · 点播",第二届宁波城市足球联赛余姚队出征仪式举行 (1:00, 29MB)
-https://mc-public.yynews.com.cn/18162689668676_or.mp4?width=1920&height=1080&isVertical=0&fsize=30872821&duration=60.0
