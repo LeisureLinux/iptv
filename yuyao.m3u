@@ -6,6 +6,22 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-357417bd6dec" tvg-name="姚北大道临山段绿化带卫生死角启动整改" group-title="余姚 · 点播",姚北大道临山段绿化带卫生死角启动整改 (2:21, 43MB)
+https://mc-public.yynews.com.cn/18190129517636_hd.mp4?width=1280&height=720&isVertical=0&fsize=45576700&duration=141.0
+#EXTINF:-1 tvg-id="YY-5ebb1656d2e6" tvg-name="送餐员手臂被卡 施救及时脱困" group-title="余姚 · 点播",送餐员手臂被卡 施救及时脱困 (0:52, 18MB)
+https://mc-public.yynews.com.cn/18190128032392_hd.mp4?width=1280&height=720&isVertical=0&fsize=18800792&duration=52.0
+#EXTINF:-1 tvg-id="YY-6fb442232d1f" tvg-name="重型货车应急车道违停被处罚" group-title="余姚 · 点播",重型货车应急车道违停被处罚 (1:16, 24MB)
+https://mc-public.yynews.com.cn/18190126914632_hd.mp4?width=1280&height=720&isVertical=0&fsize=25022763&duration=76.0
+#EXTINF:-1 tvg-id="YY-9ae98926f494" tvg-name="宪法宣传进社区" group-title="余姚 · 点播",宪法宣传进社区 (0:33, 10MB)
+https://mc-public.yynews.com.cn/18190122610884_hd.mp4?width=1280&height=720&isVertical=0&fsize=10156641&duration=33.0
+#EXTINF:-1 tvg-id="YY-0631ab4fde91" tvg-name="我市举行庆祝第35个国际残疾人日暨“融爱同行 共向阳光”助残公益活动启动仪式" group-title="余姚 · 点播",我市举行庆祝第35个国际残疾人日暨“融爱同行 共向阳光”助残公益活动启动仪式 (2:22, 46MB)
+https://mc-public.yynews.com.cn/18190121895428_hd.mp4?width=1280&height=720&isVertical=0&fsize=48270552&duration=142.0
+#EXTINF:-1 tvg-id="YY-6fcbe3ae7b16" tvg-name="我市5.8万亩小麦播种有序推进" group-title="余姚 · 点播",我市5.8万亩小麦播种有序推进 (1:54, 38MB)
+https://mc-public.yynews.com.cn/18190117062984_hd.mp4?width=1280&height=720&isVertical=0&fsize=39664644&duration=114.0
+#EXTINF:-1 tvg-id="YY-5932d3a0a533" tvg-name="河姆渡考古遗址公园入选“中国创新运营标杆景区”" group-title="余姚 · 点播",河姆渡考古遗址公园入选“中国创新运营标杆景区” (0:55, 17MB)
+https://mc-public.yynews.com.cn/18190115364548_hd.mp4?width=1280&height=720&isVertical=0&fsize=18006705&duration=55.0
+#EXTINF:-1 tvg-id="YY-bab41a82e2f1" tvg-name="科创突围闯新局 产业跃升蓄势能" group-title="余姚 · 点播",科创突围闯新局 产业跃升蓄势能 (3:12, 64MB)
+https://mc-public.yynews.com.cn/18190112666056_hd.mp4?width=1280&height=720&isVertical=0&fsize=67289052&duration=192.0
 #EXTINF:-1 tvg-id="YY-4c5024572ed4" tvg-name="“全国交通安全日”主题宣传活动进幼儿园" group-title="余姚 · 点播",“全国交通安全日”主题宣传活动进幼儿园 (0:46, 14MB)
 https://mc-public.yynews.com.cn/18184571147140_hd.mp4?width=1280&height=720&isVertical=0&fsize=15015627&duration=46.0
 #EXTINF:-1 tvg-id="YY-000a53bc22f3" tvg-name="市市场监管局开展电子计价秤新规宣传" group-title="余姚 · 点播",市市场监管局开展电子计价秤新规宣传 (1:55, 37MB)
@@ -30,19 +46,3 @@ https://mc-public.yynews.com.cn/18179061762436_hd.mp4?width=1280&height=720&isVe
 https://mc-public.yynews.com.cn/18179057886216_hd.mp4?width=1280&height=720&isVertical=0&fsize=39900658&duration=121.0
 #EXTINF:-1 tvg-id="YY-25c6a29bc0cb" tvg-name="我市开展第15个“全国交通安全日”主题宣传活动" group-title="余姚 · 点播",我市开展第15个“全国交通安全日”主题宣传活动 (1:13, 25MB)
 https://mc-public.yynews.com.cn/18179056640840_hd.mp4?width=1280&height=720&isVertical=0&fsize=25709095&duration=73.0
-#EXTINF:-1 tvg-id="YY-c8c929bf1f11" tvg-name="市第四中心粮库投用 全市粮食仓储保障提质扩面" group-title="余姚 · 点播",市第四中心粮库投用 全市粮食仓储保障提质扩面 (2:07, 40MB)
-https://mc-public.yynews.com.cn/18179053696708_hd.mp4?width=1280&height=720&isVertical=0&fsize=42460756&duration=127.0
-#EXTINF:-1 tvg-id="YY-8741801bb021" tvg-name="我市举行党的二十届五中全会精神宣讲备课会" group-title="余姚 · 点播",我市举行党的二十届五中全会精神宣讲备课会 (1:59, 38MB)
-https://mc-public.yynews.com.cn/18179053020872_hd.mp4?width=1280&height=720&isVertical=0&fsize=39376067&duration=119.0
-#EXTINF:-1 tvg-id="YY-bef7ab116f69" tvg-name="硕奇家纺：研发赋能拓市场 智能暖品走俏海外" group-title="余姚 · 点播",硕奇家纺：研发赋能拓市场 智能暖品走俏海外 (2:56, 57MB)
-https://mc-public.yynews.com.cn/18179049553924_hd.mp4?width=1280&height=720&isVertical=0&fsize=59740812&duration=176.0
-#EXTINF:-1 tvg-id="YY-480aaa9e50d1" tvg-name="十字裤、上马岗环境乱象已整治" group-title="余姚 · 点播",十字裤、上马岗环境乱象已整治 (2:16, 43MB)
-https://mc-public.yynews.com.cn/18173586210308_hd.mp4?width=1280&height=720&isVertical=0&fsize=45190670&duration=136.0
-#EXTINF:-1 tvg-id="YY-59fecaf7c28a" tvg-name="秋假联动双休日 铁路公路同现出行高峰" group-title="余姚 · 点播",秋假联动双休日 铁路公路同现出行高峰 (1:17, 24MB)
-https://mc-public.yynews.com.cn/18173576336260_hd.mp4?width=1280&height=720&isVertical=0&fsize=24942916&duration=77.0
-#EXTINF:-1 tvg-id="YY-cbf9b371bfc4" tvg-name="市商务局：三维聚力协同 促消费扩开放稳运行" group-title="余姚 · 点播",市商务局：三维聚力协同 促消费扩开放稳运行 (2:53, 55MB)
-https://mc-public.yynews.com.cn/18173574096392_hd.mp4?width=1280&height=720&isVertical=0&fsize=58016952&duration=173.0
-#EXTINF:-1 tvg-id="YY-82e9e3c850c5" tvg-name="中国余姚2026四明山越野赛举行" group-title="余姚 · 点播",中国余姚2026四明山越野赛举行 (2:15, 44MB)
-https://mc-public.yynews.com.cn/18173571726084_hd.mp4?width=1280&height=720&isVertical=0&fsize=46075738&duration=135.0
-#EXTINF:-1 tvg-id="YY-a15add568fb8" tvg-name="市工商业联合会（总商会）第十一次代表大会暨姚商总会第一次会员大会闭幕" group-title="余姚 · 点播",市工商业联合会（总商会）第十一次代表大会暨姚商总会第一次会员大会闭幕 (1:35, 31MB)
-https://mc-public.yynews.com.cn/18173569866948_hd.mp4?width=1280&height=720&isVertical=0&fsize=32714174&duration=95.0
