@@ -10,6 +10,8 @@
 
 
 # ===== Reuters World News =====
+#EXTINF:-1 tvg-id="PC-9e4ef344af57" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-05] US pilot rescued， Gambia votes， heat storms create monster fires
+https://pdst.fm/e/traffic.megaphone.fm/THRH7910142447.mp3
 #EXTINF:-1 tvg-id="PC-aadd53cee4b0" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-04] Military execution scheduled， John Bolton sentenced and US jobs shock (Updated)
 https://pdst.fm/e/traffic.megaphone.fm/THRH2371175244.mp3
 #EXTINF:-1 tvg-id="PC-3616dfd5e554" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-03] Huang's Senate grilling， AI security fears， Fort Hood shooter (Updated)
@@ -32,8 +34,6 @@ https://pdst.fm/e/traffic.megaphone.fm/THRH6279344769.mp3
 https://pdst.fm/e/traffic.megaphone.fm/THRH7058346499.mp3
 #EXTINF:-1 tvg-id="PC-23fe2749e560" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-11-24] Trump's Nvidia intervention， Ukraine war spreads to Libya， AI rally fizzles (Updated)
 https://pdst.fm/e/traffic.megaphone.fm/THRH4938810049.mp3
-#EXTINF:-1 tvg-id="PC-f1219e4605d8" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-11-23] Huang reinstated， Ukraine hits Russian Ship， Black Friday AI (Updated)
-https://pdst.fm/e/traffic.megaphone.fm/THRH8526213235.mp3
 
 # ===== WSJ The Journal =====
 #EXTINF:-1 tvg-id="PC-120c7f1c34d3" tvg-name="WSJ The Journal" group-title="播客 · WSJ 华尔街日报",WSJ The Journal: [2026-12-04] Jensen Huang’s Rough Week in Washington
