@@ -6,6 +6,22 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-4da142a2182f" tvg-name="旅客突发腹痛 保安暖心相助" group-title="余姚 · 点播",旅客突发腹痛 保安暖心相助 (0:48, 14MB)
+https://mc-public.yynews.com.cn/18196068831112_hd.mp4?width=1280&height=720&isVertical=0&fsize=14626300&duration=48.0
+#EXTINF:-1 tvg-id="YY-43831adf2b10" tvg-name="12月罕见大回暖 周末赏秋要抓紧" group-title="余姚 · 点播",12月罕见大回暖 周末赏秋要抓紧 (0:58, 19MB)
+https://mc-public.yynews.com.cn/18196048770948_hd.mp4?width=1280&height=720&isVertical=0&fsize=20284787&duration=58.0
+#EXTINF:-1 tvg-id="YY-1c70dff32a75" tvg-name="宪法宣传进校园" group-title="余姚 · 点播",宪法宣传进校园 (1:39, 31MB)
+https://mc-public.yynews.com.cn/18196043326084_hd.mp4?width=1280&height=720&isVertical=0&fsize=32922187&duration=99.0
+#EXTINF:-1 tvg-id="YY-4305e0b18ed9" tvg-name="兰江街道新增两处口袋公园" group-title="余姚 · 点播",兰江街道新增两处口袋公园 (0:57, 18MB)
+https://mc-public.yynews.com.cn/18196037762628_hd.mp4?width=1280&height=720&isVertical=0&fsize=19186028&duration=57.0
+#EXTINF:-1 tvg-id="YY-eb40ad3da2e7" tvg-name="低塘街道河悦府小区：持续整治提升居住品质守护安居梦" group-title="余姚 · 点播",低塘街道河悦府小区：持续整治提升居住品质守护安居梦 (1:59, 39MB)
+https://mc-public.yynews.com.cn/18196033049028_hd.mp4?width=1280&height=720&isVertical=0&fsize=41259889&duration=119.0
+#EXTINF:-1 tvg-id="YY-73904e986957" tvg-name="宁波市食品生产领域“小个专”党建试点成果展示现场会在我市举行" group-title="余姚 · 点播",宁波市食品生产领域“小个专”党建试点成果展示现场会在我市举行 (2:01, 39MB)
+https://mc-public.yynews.com.cn/18196026641732_hd.mp4?width=1280&height=720&isVertical=0&fsize=40710469&duration=121.0
+#EXTINF:-1 tvg-id="YY-822de05895bc" tvg-name="市数据局：以数字政府建设激活治理现代化新动能" group-title="余姚 · 点播",市数据局：以数字政府建设激活治理现代化新动能 (2:45, 55MB)
+https://mc-public.yynews.com.cn/18196019874056_hd.mp4?width=1280&height=720&isVertical=0&fsize=57537112&duration=165.0
+#EXTINF:-1 tvg-id="YY-a1fc88aa26f5" tvg-name="明禾科技：赶订单拓市场 以创新驱动光储连接产业“智造”升级" group-title="余姚 · 点播",明禾科技：赶订单拓市场 以创新驱动光储连接产业“智造”升级 (2:53, 57MB)
+https://mc-public.yynews.com.cn/18196005729092_hd.mp4?width=1280&height=720&isVertical=0&fsize=59532301&duration=173.0
 #EXTINF:-1 tvg-id="YY-357417bd6dec" tvg-name="姚北大道临山段绿化带卫生死角启动整改" group-title="余姚 · 点播",姚北大道临山段绿化带卫生死角启动整改 (2:21, 43MB)
 https://mc-public.yynews.com.cn/18190129517636_hd.mp4?width=1280&height=720&isVertical=0&fsize=45576700&duration=141.0
 #EXTINF:-1 tvg-id="YY-5ebb1656d2e6" tvg-name="送餐员手臂被卡 施救及时脱困" group-title="余姚 · 点播",送餐员手臂被卡 施救及时脱困 (0:52, 18MB)
@@ -30,19 +46,3 @@ https://mc-public.yynews.com.cn/18184570660232_hd.mp4?width=1280&height=720&isVe
 https://mc-public.yynews.com.cn/18184566241224_hd.mp4?width=1280&height=720&isVertical=0&fsize=37506767&duration=110.0
 #EXTINF:-1 tvg-id="YY-1323060f630f" tvg-name="梁弄镇：立足“两个必须” 深耕“两全其美” 绘就高质量发展新图景" group-title="余姚 · 点播",梁弄镇：立足“两个必须” 深耕“两全其美” 绘就高质量发展新图景 (3:37, 69MB)
 https://mc-public.yynews.com.cn/18184565770372_hd.mp4?width=1280&height=720&isVertical=0&fsize=72705619&duration=217.0
-#EXTINF:-1 tvg-id="YY-b5f4a422f082" tvg-name="2026年宁波市“12·4”国家宪法日暨“宪法与浙江”主题宣传月启动活动在姚举行" group-title="余姚 · 点播",2026年宁波市“12·4”国家宪法日暨“宪法与浙江”主题宣传月启动活动在姚举行 (1:35, 31MB)
-https://mc-public.yynews.com.cn/18184559618820_hd.mp4?width=1280&height=720&isVertical=0&fsize=32345639&duration=95.0
-#EXTINF:-1 tvg-id="YY-004359273134" tvg-name="市委理论学习中心组举行学习会" group-title="余姚 · 点播",市委理论学习中心组举行学习会 (2:11, 44MB)
-https://mc-public.yynews.com.cn/18184557456452_hd.mp4?width=1280&height=720&isVertical=0&fsize=45752919&duration=131.0
-#EXTINF:-1 tvg-id="YY-6ec1d7f42614" tvg-name="市委常委会会议召开" group-title="余姚 · 点播",市委常委会会议召开 (1:53, 38MB)
-https://mc-public.yynews.com.cn/18184553492296_hd.mp4?width=1280&height=720&isVertical=0&fsize=39515639&duration=113.0
-#EXTINF:-1 tvg-id="YY-8bc29350546d" tvg-name="姚北大道临山段部分绿化带沦为卫生死角" group-title="余姚 · 点播",姚北大道临山段部分绿化带沦为卫生死角 (1:33, 32MB)
-https://mc-public.yynews.com.cn/18179064708808_hd.mp4?width=1280&height=720&isVertical=0&fsize=33039732&duration=93.0
-#EXTINF:-1 tvg-id="YY-dfd36cbe5246" tvg-name="城区部分路段停车位将于12月7日起正式收费" group-title="余姚 · 点播",城区部分路段停车位将于12月7日起正式收费 (0:28, 9MB)
-https://mc-public.yynews.com.cn/18179063239816_hd.mp4?width=1280&height=720&isVertical=0&fsize=9036745&duration=28.0
-#EXTINF:-1 tvg-id="YY-ce5bf5963afc" tvg-name="小区加梯新政出台 一户提意向即可启动单元征询" group-title="余姚 · 点播",小区加梯新政出台 一户提意向即可启动单元征询 (1:11, 23MB)
-https://mc-public.yynews.com.cn/18179061762436_hd.mp4?width=1280&height=720&isVertical=0&fsize=23758129&duration=71.0
-#EXTINF:-1 tvg-id="YY-2135ceb45cdc" tvg-name="黄湖监狱举行2026开放日活动" group-title="余姚 · 点播",黄湖监狱举行2026开放日活动 (2:01, 38MB)
-https://mc-public.yynews.com.cn/18179057886216_hd.mp4?width=1280&height=720&isVertical=0&fsize=39900658&duration=121.0
-#EXTINF:-1 tvg-id="YY-25c6a29bc0cb" tvg-name="我市开展第15个“全国交通安全日”主题宣传活动" group-title="余姚 · 点播",我市开展第15个“全国交通安全日”主题宣传活动 (1:13, 25MB)
-https://mc-public.yynews.com.cn/18179056640840_hd.mp4?width=1280&height=720&isVertical=0&fsize=25709095&duration=73.0
