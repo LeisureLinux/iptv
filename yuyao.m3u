@@ -6,6 +6,18 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-e6a95f0cf6c3" tvg-name="一周新闻回顾" group-title="余姚 · 点播",一周新闻回顾 (3:56, 75MB)
+https://mc-public.yynews.com.cn/18201296297220_hd.mp4?width=1280&height=720&isVertical=0&fsize=78572085&duration=236.0
+#EXTINF:-1 tvg-id="YY-cf4136d29239" tvg-name="男子醉酒驾驶摩托车酿事故" group-title="余姚 · 点播",男子醉酒驾驶摩托车酿事故 (1:27, 29MB)
+https://mc-public.yynews.com.cn/18201269014536_hd.mp4?width=1280&height=720&isVertical=0&fsize=30267878&duration=87.0
+#EXTINF:-1 tvg-id="YY-8a792273bd79" tvg-name="秋冬季节心脑血管疾病高发需警惕" group-title="余姚 · 点播",秋冬季节心脑血管疾病高发需警惕 (1:33, 29MB)
+https://mc-public.yynews.com.cn/18201263958344_hd.mp4?width=1280&height=720&isVertical=0&fsize=30096039&duration=93.0
+#EXTINF:-1 tvg-id="YY-a0a635f85aad" tvg-name="四明湖畔池杉红 游客打卡人气旺" group-title="余姚 · 点播",四明湖畔池杉红 游客打卡人气旺 (1:37, 33MB)
+https://mc-public.yynews.com.cn/18201259203396_hd.mp4?width=1280&height=720&isVertical=0&fsize=34477020&duration=97.0
+#EXTINF:-1 tvg-id="YY-17dd89dd3a64" tvg-name="市老年大学：打造实用型Al课堂 特色课程受追捧" group-title="余姚 · 点播",市老年大学：打造实用型Al课堂 特色课程受追捧 (2:49, 57MB)
+https://mc-public.yynews.com.cn/18201252436360_hd.mp4?width=1280&height=720&isVertical=0&fsize=59445683&duration=169.0
+#EXTINF:-1 tvg-id="YY-bf44fb491f25" tvg-name="德智尚汽车零部件：创新驱动 驶入智能底盘新赛道" group-title="余姚 · 点播",德智尚汽车零部件：创新驱动 驶入智能底盘新赛道 (2:48, 53MB)
+https://mc-public.yynews.com.cn/18201245180808_hd.mp4?width=1280&height=720&isVertical=0&fsize=55668856&duration=168.0
 #EXTINF:-1 tvg-id="YY-4da142a2182f" tvg-name="旅客突发腹痛 保安暖心相助" group-title="余姚 · 点播",旅客突发腹痛 保安暖心相助 (0:48, 14MB)
 https://mc-public.yynews.com.cn/18196068831112_hd.mp4?width=1280&height=720&isVertical=0&fsize=14626300&duration=48.0
 #EXTINF:-1 tvg-id="YY-43831adf2b10" tvg-name="12月罕见大回暖 周末赏秋要抓紧" group-title="余姚 · 点播",12月罕见大回暖 周末赏秋要抓紧 (0:58, 19MB)
@@ -34,15 +46,3 @@ https://mc-public.yynews.com.cn/18190122610884_hd.mp4?width=1280&height=720&isVe
 https://mc-public.yynews.com.cn/18190121895428_hd.mp4?width=1280&height=720&isVertical=0&fsize=48270552&duration=142.0
 #EXTINF:-1 tvg-id="YY-6fcbe3ae7b16" tvg-name="我市5.8万亩小麦播种有序推进" group-title="余姚 · 点播",我市5.8万亩小麦播种有序推进 (1:54, 38MB)
 https://mc-public.yynews.com.cn/18190117062984_hd.mp4?width=1280&height=720&isVertical=0&fsize=39664644&duration=114.0
-#EXTINF:-1 tvg-id="YY-5932d3a0a533" tvg-name="河姆渡考古遗址公园入选“中国创新运营标杆景区”" group-title="余姚 · 点播",河姆渡考古遗址公园入选“中国创新运营标杆景区” (0:55, 17MB)
-https://mc-public.yynews.com.cn/18190115364548_hd.mp4?width=1280&height=720&isVertical=0&fsize=18006705&duration=55.0
-#EXTINF:-1 tvg-id="YY-bab41a82e2f1" tvg-name="科创突围闯新局 产业跃升蓄势能" group-title="余姚 · 点播",科创突围闯新局 产业跃升蓄势能 (3:12, 64MB)
-https://mc-public.yynews.com.cn/18190112666056_hd.mp4?width=1280&height=720&isVertical=0&fsize=67289052&duration=192.0
-#EXTINF:-1 tvg-id="YY-4c5024572ed4" tvg-name="“全国交通安全日”主题宣传活动进幼儿园" group-title="余姚 · 点播",“全国交通安全日”主题宣传活动进幼儿园 (0:46, 14MB)
-https://mc-public.yynews.com.cn/18184571147140_hd.mp4?width=1280&height=720&isVertical=0&fsize=15015627&duration=46.0
-#EXTINF:-1 tvg-id="YY-000a53bc22f3" tvg-name="市市场监管局开展电子计价秤新规宣传" group-title="余姚 · 点播",市市场监管局开展电子计价秤新规宣传 (1:55, 37MB)
-https://mc-public.yynews.com.cn/18184570660232_hd.mp4?width=1280&height=720&isVertical=0&fsize=38944477&duration=115.0
-#EXTINF:-1 tvg-id="YY-9121d5e24212" tvg-name="我市打造保障性租赁住房撑起市民安居梦" group-title="余姚 · 点播",我市打造保障性租赁住房撑起市民安居梦 (1:50, 36MB)
-https://mc-public.yynews.com.cn/18184566241224_hd.mp4?width=1280&height=720&isVertical=0&fsize=37506767&duration=110.0
-#EXTINF:-1 tvg-id="YY-1323060f630f" tvg-name="梁弄镇：立足“两个必须” 深耕“两全其美” 绘就高质量发展新图景" group-title="余姚 · 点播",梁弄镇：立足“两个必须” 深耕“两全其美” 绘就高质量发展新图景 (3:37, 69MB)
-https://mc-public.yynews.com.cn/18184565770372_hd.mp4?width=1280&height=720&isVertical=0&fsize=72705619&duration=217.0
