@@ -6,6 +6,18 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-c2521b575351" tvg-name="我市将迎来强冷空气" group-title="余姚 · 点播",我市将迎来强冷空气 (1:18, 25MB)
+https://mc-public.yynews.com.cn/18212288720388_hd.mp4?width=1280&height=720&isVertical=0&fsize=26164194&duration=78.0
+#EXTINF:-1 tvg-id="YY-fa7e90003fc7" tvg-name="余姚队客场0:4不敌海曙队" group-title="余姚 · 点播",余姚队客场0:4不敌海曙队 (1:47, 34MB)
+https://mc-public.yynews.com.cn/18212285355464_hd.mp4?width=1280&height=720&isVertical=0&fsize=35786932&duration=107.0
+#EXTINF:-1 tvg-id="YY-9a75f3e53a5b" tvg-name="北师大余姚实验学校科创中心揭牌" group-title="余姚 · 点播",北师大余姚实验学校科创中心揭牌 (2:25, 47MB)
+https://mc-public.yynews.com.cn/18212278298696_hd.mp4?width=1280&height=720&isVertical=0&fsize=49423834&duration=145.0
+#EXTINF:-1 tvg-id="YY-abe7fc2a1d35" tvg-name="公园添绿 绿道连心 我市织密“绿色幸福网”" group-title="余姚 · 点播",公园添绿 绿道连心 我市织密“绿色幸福网” (2:00, 39MB)
+https://mc-public.yynews.com.cn/18212271381320_hd.mp4?width=1280&height=720&isVertical=0&fsize=40707548&duration=120.0
+#EXTINF:-1 tvg-id="YY-8e21457a6e19" tvg-name="丈亭镇：深耕三大赛道 绘就农文旅全域融合新图景" group-title="余姚 · 点播",丈亭镇：深耕三大赛道 绘就农文旅全域融合新图景 (3:00, 57MB)
+https://mc-public.yynews.com.cn/18212262355652_hd.mp4?width=1280&height=720&isVertical=0&fsize=60241532&duration=180.0
+#EXTINF:-1 tvg-id="YY-20924fd6d8e8" tvg-name="浩嘉电器：创新迭代拓赛道 开足马力冲刺“全年红”" group-title="余姚 · 点播",浩嘉电器：创新迭代拓赛道 开足马力冲刺“全年红” (2:35, 51MB)
+https://mc-public.yynews.com.cn/18212254789000_hd.mp4?width=1280&height=720&isVertical=0&fsize=53792092&duration=155.0
 #EXTINF:-1 tvg-id="YY-e6a95f0cf6c3" tvg-name="一周新闻回顾" group-title="余姚 · 点播",一周新闻回顾 (3:56, 75MB)
 https://mc-public.yynews.com.cn/18201296297220_hd.mp4?width=1280&height=720&isVertical=0&fsize=78572085&duration=236.0
 #EXTINF:-1 tvg-id="YY-cf4136d29239" tvg-name="男子醉酒驾驶摩托车酿事故" group-title="余姚 · 点播",男子醉酒驾驶摩托车酿事故 (1:27, 29MB)
@@ -32,17 +44,3 @@ https://mc-public.yynews.com.cn/18196033049028_hd.mp4?width=1280&height=720&isVe
 https://mc-public.yynews.com.cn/18196026641732_hd.mp4?width=1280&height=720&isVertical=0&fsize=40710469&duration=121.0
 #EXTINF:-1 tvg-id="YY-822de05895bc" tvg-name="市数据局：以数字政府建设激活治理现代化新动能" group-title="余姚 · 点播",市数据局：以数字政府建设激活治理现代化新动能 (2:45, 55MB)
 https://mc-public.yynews.com.cn/18196019874056_hd.mp4?width=1280&height=720&isVertical=0&fsize=57537112&duration=165.0
-#EXTINF:-1 tvg-id="YY-a1fc88aa26f5" tvg-name="明禾科技：赶订单拓市场 以创新驱动光储连接产业“智造”升级" group-title="余姚 · 点播",明禾科技：赶订单拓市场 以创新驱动光储连接产业“智造”升级 (2:53, 57MB)
-https://mc-public.yynews.com.cn/18196005729092_hd.mp4?width=1280&height=720&isVertical=0&fsize=59532301&duration=173.0
-#EXTINF:-1 tvg-id="YY-357417bd6dec" tvg-name="姚北大道临山段绿化带卫生死角启动整改" group-title="余姚 · 点播",姚北大道临山段绿化带卫生死角启动整改 (2:21, 43MB)
-https://mc-public.yynews.com.cn/18190129517636_hd.mp4?width=1280&height=720&isVertical=0&fsize=45576700&duration=141.0
-#EXTINF:-1 tvg-id="YY-5ebb1656d2e6" tvg-name="送餐员手臂被卡 施救及时脱困" group-title="余姚 · 点播",送餐员手臂被卡 施救及时脱困 (0:52, 18MB)
-https://mc-public.yynews.com.cn/18190128032392_hd.mp4?width=1280&height=720&isVertical=0&fsize=18800792&duration=52.0
-#EXTINF:-1 tvg-id="YY-6fb442232d1f" tvg-name="重型货车应急车道违停被处罚" group-title="余姚 · 点播",重型货车应急车道违停被处罚 (1:16, 24MB)
-https://mc-public.yynews.com.cn/18190126914632_hd.mp4?width=1280&height=720&isVertical=0&fsize=25022763&duration=76.0
-#EXTINF:-1 tvg-id="YY-9ae98926f494" tvg-name="宪法宣传进社区" group-title="余姚 · 点播",宪法宣传进社区 (0:33, 10MB)
-https://mc-public.yynews.com.cn/18190122610884_hd.mp4?width=1280&height=720&isVertical=0&fsize=10156641&duration=33.0
-#EXTINF:-1 tvg-id="YY-0631ab4fde91" tvg-name="我市举行庆祝第35个国际残疾人日暨“融爱同行 共向阳光”助残公益活动启动仪式" group-title="余姚 · 点播",我市举行庆祝第35个国际残疾人日暨“融爱同行 共向阳光”助残公益活动启动仪式 (2:22, 46MB)
-https://mc-public.yynews.com.cn/18190121895428_hd.mp4?width=1280&height=720&isVertical=0&fsize=48270552&duration=142.0
-#EXTINF:-1 tvg-id="YY-6fcbe3ae7b16" tvg-name="我市5.8万亩小麦播种有序推进" group-title="余姚 · 点播",我市5.8万亩小麦播种有序推进 (1:54, 38MB)
-https://mc-public.yynews.com.cn/18190117062984_hd.mp4?width=1280&height=720&isVertical=0&fsize=39664644&duration=114.0
