@@ -6,6 +6,22 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-2aba291d0c06" tvg-name="疲劳驾驶酿事故 多方联动紧急施救" group-title="余姚 · 点播",疲劳驾驶酿事故 多方联动紧急施救 (1:04, 20MB)
+https://mc-public.yynews.com.cn/18217818210756_hd.mp4?width=1280&height=720&isVertical=0&fsize=21344862&duration=64.0
+#EXTINF:-1 tvg-id="YY-362e80e17a99" tvg-name="市舜建水务公司举办消防灭火技能比武大赛" group-title="余姚 · 点播",市舜建水务公司举办消防灭火技能比武大赛 (0:50, 15MB)
+https://mc-public.yynews.com.cn/18217810149508_hd.mp4?width=1280&height=720&isVertical=0&fsize=15685230&duration=50.0
+#EXTINF:-1 tvg-id="YY-11d95a5bfbd0" tvg-name="巡回审判进校园" group-title="余姚 · 点播",巡回审判进校园 (0:51, 16MB)
+https://mc-public.yynews.com.cn/18217804809480_hd.mp4?width=1280&height=720&isVertical=0&fsize=16628118&duration=51.0
+#EXTINF:-1 tvg-id="YY-1eba76894a40" tvg-name="市市场监管局开展叉车安全专项检查" group-title="余姚 · 点播",市市场监管局开展叉车安全专项检查 (1:46, 34MB)
+https://mc-public.yynews.com.cn/18217799563912_hd.mp4?width=1280&height=720&isVertical=0&fsize=35604289&duration=106.0
+#EXTINF:-1 tvg-id="YY-23158bc5eadd" tvg-name="企业开设“共富生产线” 暖心举措助力少数民族员工安心就业" group-title="余姚 · 点播",企业开设“共富生产线” 暖心举措助力少数民族员工安心就业 (1:56, 37MB)
+https://mc-public.yynews.com.cn/18217795973896_hd.mp4?width=1280&height=720&isVertical=0&fsize=38914186&duration=116.0
+#EXTINF:-1 tvg-id="YY-f431976af1d7" tvg-name="敞开发展之门 厚植开放沃土 为高质量发展积蓄强劲动能" group-title="余姚 · 点播",敞开发展之门 厚植开放沃土 为高质量发展积蓄强劲动能 (3:40, 72MB)
+https://mc-public.yynews.com.cn/18217785366916_hd.mp4?width=1280&height=720&isVertical=0&fsize=75420887&duration=220.0
+#EXTINF:-1 tvg-id="YY-2fbd1a802287" tvg-name="市十八届人大常委会举行第三十八次会议" group-title="余姚 · 点播",市十八届人大常委会举行第三十八次会议 (0:39, 13MB)
+https://mc-public.yynews.com.cn/18217777083652_hd.mp4?width=1280&height=720&isVertical=0&fsize=13459211&duration=39.0
+#EXTINF:-1 tvg-id="YY-02ce3869f90c" tvg-name="沃勇特调研文化产业发展工作" group-title="余姚 · 点播",沃勇特调研文化产业发展工作 (2:37, 48MB)
+https://mc-public.yynews.com.cn/18217773470340_hd.mp4?width=1280&height=720&isVertical=0&fsize=50704370&duration=157.0
 #EXTINF:-1 tvg-id="YY-c2521b575351" tvg-name="我市将迎来强冷空气" group-title="余姚 · 点播",我市将迎来强冷空气 (1:18, 25MB)
 https://mc-public.yynews.com.cn/18212288720388_hd.mp4?width=1280&height=720&isVertical=0&fsize=26164194&duration=78.0
 #EXTINF:-1 tvg-id="YY-fa7e90003fc7" tvg-name="余姚队客场0:4不敌海曙队" group-title="余姚 · 点播",余姚队客场0:4不敌海曙队 (1:47, 34MB)
@@ -28,19 +44,3 @@ https://mc-public.yynews.com.cn/18201263958344_hd.mp4?width=1280&height=720&isVe
 https://mc-public.yynews.com.cn/18201259203396_hd.mp4?width=1280&height=720&isVertical=0&fsize=34477020&duration=97.0
 #EXTINF:-1 tvg-id="YY-17dd89dd3a64" tvg-name="市老年大学：打造实用型Al课堂 特色课程受追捧" group-title="余姚 · 点播",市老年大学：打造实用型Al课堂 特色课程受追捧 (2:49, 57MB)
 https://mc-public.yynews.com.cn/18201252436360_hd.mp4?width=1280&height=720&isVertical=0&fsize=59445683&duration=169.0
-#EXTINF:-1 tvg-id="YY-bf44fb491f25" tvg-name="德智尚汽车零部件：创新驱动 驶入智能底盘新赛道" group-title="余姚 · 点播",德智尚汽车零部件：创新驱动 驶入智能底盘新赛道 (2:48, 53MB)
-https://mc-public.yynews.com.cn/18201245180808_hd.mp4?width=1280&height=720&isVertical=0&fsize=55668856&duration=168.0
-#EXTINF:-1 tvg-id="YY-4da142a2182f" tvg-name="旅客突发腹痛 保安暖心相助" group-title="余姚 · 点播",旅客突发腹痛 保安暖心相助 (0:48, 14MB)
-https://mc-public.yynews.com.cn/18196068831112_hd.mp4?width=1280&height=720&isVertical=0&fsize=14626300&duration=48.0
-#EXTINF:-1 tvg-id="YY-43831adf2b10" tvg-name="12月罕见大回暖 周末赏秋要抓紧" group-title="余姚 · 点播",12月罕见大回暖 周末赏秋要抓紧 (0:58, 19MB)
-https://mc-public.yynews.com.cn/18196048770948_hd.mp4?width=1280&height=720&isVertical=0&fsize=20284787&duration=58.0
-#EXTINF:-1 tvg-id="YY-1c70dff32a75" tvg-name="宪法宣传进校园" group-title="余姚 · 点播",宪法宣传进校园 (1:39, 31MB)
-https://mc-public.yynews.com.cn/18196043326084_hd.mp4?width=1280&height=720&isVertical=0&fsize=32922187&duration=99.0
-#EXTINF:-1 tvg-id="YY-4305e0b18ed9" tvg-name="兰江街道新增两处口袋公园" group-title="余姚 · 点播",兰江街道新增两处口袋公园 (0:57, 18MB)
-https://mc-public.yynews.com.cn/18196037762628_hd.mp4?width=1280&height=720&isVertical=0&fsize=19186028&duration=57.0
-#EXTINF:-1 tvg-id="YY-eb40ad3da2e7" tvg-name="低塘街道河悦府小区：持续整治提升居住品质守护安居梦" group-title="余姚 · 点播",低塘街道河悦府小区：持续整治提升居住品质守护安居梦 (1:59, 39MB)
-https://mc-public.yynews.com.cn/18196033049028_hd.mp4?width=1280&height=720&isVertical=0&fsize=41259889&duration=119.0
-#EXTINF:-1 tvg-id="YY-73904e986957" tvg-name="宁波市食品生产领域“小个专”党建试点成果展示现场会在我市举行" group-title="余姚 · 点播",宁波市食品生产领域“小个专”党建试点成果展示现场会在我市举行 (2:01, 39MB)
-https://mc-public.yynews.com.cn/18196026641732_hd.mp4?width=1280&height=720&isVertical=0&fsize=40710469&duration=121.0
-#EXTINF:-1 tvg-id="YY-822de05895bc" tvg-name="市数据局：以数字政府建设激活治理现代化新动能" group-title="余姚 · 点播",市数据局：以数字政府建设激活治理现代化新动能 (2:45, 55MB)
-https://mc-public.yynews.com.cn/18196019874056_hd.mp4?width=1280&height=720&isVertical=0&fsize=57537112&duration=165.0
