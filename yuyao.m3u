@@ -6,6 +6,22 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-d6c5618d0e58" tvg-name="女孩右手套进塑料瓶被卡 消防紧急处置" group-title="余姚 · 点播",女孩右手套进塑料瓶被卡 消防紧急处置 (0:56, 18MB)
+https://mc-public.yynews.com.cn/18228847502148_hd.mp4?width=1280&height=720&isVertical=0&fsize=18962895&duration=56.0
+#EXTINF:-1 tvg-id="YY-9714eafbb7c1" tvg-name="登山事故频发 多方合力营救" group-title="余姚 · 点播",登山事故频发 多方合力营救 (1:48, 35MB)
+https://mc-public.yynews.com.cn/18228847037192_hd.mp4?width=1280&height=720&isVertical=0&fsize=37052452&duration=108.0
+#EXTINF:-1 tvg-id="YY-322e0821fde9" tvg-name="秋冬呼吸道疾病高发 科学预防守护健康" group-title="余姚 · 点播",秋冬呼吸道疾病高发 科学预防守护健康 (1:30, 30MB)
+https://mc-public.yynews.com.cn/18228841375044_hd.mp4?width=1280&height=720&isVertical=0&fsize=31339296&duration=90.0
+#EXTINF:-1 tvg-id="YY-2432920e591d" tvg-name="裕丰花园小区：从“住有所居”迈向“住有宜居”" group-title="余姚 · 点播",裕丰花园小区：从“住有所居”迈向“住有宜居” (1:38, 32MB)
+https://mc-public.yynews.com.cn/18228836821704_hd.mp4?width=1280&height=720&isVertical=0&fsize=33387093&duration=98.0
+#EXTINF:-1 tvg-id="YY-6a706eed68f4" tvg-name="大岚水厂新建工程土建标段通过验收" group-title="余姚 · 点播",大岚水厂新建工程土建标段通过验收 (0:41, 13MB)
+https://mc-public.yynews.com.cn/18228832550788_hd.mp4?width=1280&height=720&isVertical=0&fsize=13916571&duration=41.0
+#EXTINF:-1 tvg-id="YY-5c686b7498c7" tvg-name="我市秋收冬种工作全面结束" group-title="余姚 · 点播",我市秋收冬种工作全面结束 (1:49, 35MB)
+https://mc-public.yynews.com.cn/18228829228548_hd.mp4?width=1280&height=720&isVertical=0&fsize=36553090&duration=109.0
+#EXTINF:-1 tvg-id="YY-db061df85068" tvg-name="明讯实业：持续提升制造能级 创新驱动谱新篇" group-title="余姚 · 点播",明讯实业：持续提升制造能级 创新驱动谱新篇 (2:19, 45MB)
+https://mc-public.yynews.com.cn/18228824828360_hd.mp4?width=1280&height=720&isVertical=0&fsize=47591035&duration=139.0
+#EXTINF:-1 tvg-id="YY-e303d29f58eb" tvg-name="邦威泵业：以创新破解高难度流体输送难题 持续拓展增量市场空间" group-title="余姚 · 点播",邦威泵业：以创新破解高难度流体输送难题 持续拓展增量市场空间 (2:51, 53MB)
+https://mc-public.yynews.com.cn/18228817623112_hd.mp4?width=1280&height=720&isVertical=0&fsize=55297178&duration=171.0
 #EXTINF:-1 tvg-id="YY-e0859d7dd901" tvg-name="芝林村：民生实事落地见效 绘就共富崭新图景" group-title="余姚 · 点播",芝林村：民生实事落地见效 绘就共富崭新图景 (1:32, 29MB)
 https://mc-public.yynews.com.cn/18223350609028_hd.mp4?width=1280&height=720&isVertical=0&fsize=30719452&duration=92.0
 #EXTINF:-1 tvg-id="YY-41e0d3c5839e" tvg-name="嵌入式户外惠民体育阵地完善我市城乡“15分钟健身圈”" group-title="余姚 · 点播",嵌入式户外惠民体育阵地完善我市城乡“15分钟健身圈” (2:04, 40MB)
@@ -30,17 +46,3 @@ https://mc-public.yynews.com.cn/18217795973896_hd.mp4?width=1280&height=720&isVe
 https://mc-public.yynews.com.cn/18217785366916_hd.mp4?width=1280&height=720&isVertical=0&fsize=75420887&duration=220.0
 #EXTINF:-1 tvg-id="YY-2fbd1a802287" tvg-name="市十八届人大常委会举行第三十八次会议" group-title="余姚 · 点播",市十八届人大常委会举行第三十八次会议 (0:39, 13MB)
 https://mc-public.yynews.com.cn/18217777083652_hd.mp4?width=1280&height=720&isVertical=0&fsize=13459211&duration=39.0
-#EXTINF:-1 tvg-id="YY-02ce3869f90c" tvg-name="沃勇特调研文化产业发展工作" group-title="余姚 · 点播",沃勇特调研文化产业发展工作 (2:37, 48MB)
-https://mc-public.yynews.com.cn/18217773470340_hd.mp4?width=1280&height=720&isVertical=0&fsize=50704370&duration=157.0
-#EXTINF:-1 tvg-id="YY-c2521b575351" tvg-name="我市将迎来强冷空气" group-title="余姚 · 点播",我市将迎来强冷空气 (1:18, 25MB)
-https://mc-public.yynews.com.cn/18212288720388_hd.mp4?width=1280&height=720&isVertical=0&fsize=26164194&duration=78.0
-#EXTINF:-1 tvg-id="YY-fa7e90003fc7" tvg-name="余姚队客场0:4不敌海曙队" group-title="余姚 · 点播",余姚队客场0:4不敌海曙队 (1:47, 34MB)
-https://mc-public.yynews.com.cn/18212285355464_hd.mp4?width=1280&height=720&isVertical=0&fsize=35786932&duration=107.0
-#EXTINF:-1 tvg-id="YY-9a75f3e53a5b" tvg-name="北师大余姚实验学校科创中心揭牌" group-title="余姚 · 点播",北师大余姚实验学校科创中心揭牌 (2:25, 47MB)
-https://mc-public.yynews.com.cn/18212278298696_hd.mp4?width=1280&height=720&isVertical=0&fsize=49423834&duration=145.0
-#EXTINF:-1 tvg-id="YY-abe7fc2a1d35" tvg-name="公园添绿 绿道连心 我市织密“绿色幸福网”" group-title="余姚 · 点播",公园添绿 绿道连心 我市织密“绿色幸福网” (2:00, 39MB)
-https://mc-public.yynews.com.cn/18212271381320_hd.mp4?width=1280&height=720&isVertical=0&fsize=40707548&duration=120.0
-#EXTINF:-1 tvg-id="YY-8e21457a6e19" tvg-name="丈亭镇：深耕三大赛道 绘就农文旅全域融合新图景" group-title="余姚 · 点播",丈亭镇：深耕三大赛道 绘就农文旅全域融合新图景 (3:00, 57MB)
-https://mc-public.yynews.com.cn/18212262355652_hd.mp4?width=1280&height=720&isVertical=0&fsize=60241532&duration=180.0
-#EXTINF:-1 tvg-id="YY-20924fd6d8e8" tvg-name="浩嘉电器：创新迭代拓赛道 开足马力冲刺“全年红”" group-title="余姚 · 点播",浩嘉电器：创新迭代拓赛道 开足马力冲刺“全年红” (2:35, 51MB)
-https://mc-public.yynews.com.cn/18212254789000_hd.mp4?width=1280&height=720&isVertical=0&fsize=53792092&duration=155.0
