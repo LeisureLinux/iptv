@@ -6,6 +6,20 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-9858ce811a0e" tvg-name="乘客突然发病 公交司机及时救助" group-title="余姚 · 点播",乘客突然发病 公交司机及时救助 (1:12, 23MB)
+https://mc-public.yynews.com.cn/18234737847812_hd.mp4?width=1280&height=720&isVertical=0&fsize=24191381&duration=72.0
+#EXTINF:-1 tvg-id="YY-d305e10c7bbb" tvg-name="未来一周我市以阴雨天气为主" group-title="余姚 · 点播",未来一周我市以阴雨天气为主 (0:48, 16MB)
+https://mc-public.yynews.com.cn/18234736799496_hd.mp4?width=1280&height=720&isVertical=0&fsize=16846214&duration=48.0
+#EXTINF:-1 tvg-id="YY-2d2b34a627fa" tvg-name="市职业教育产学研协同发展工作座谈会举行" group-title="余姚 · 点播",市职业教育产学研协同发展工作座谈会举行 (1:50, 36MB)
+https://mc-public.yynews.com.cn/18234735228612_hd.mp4?width=1280&height=720&isVertical=0&fsize=37669240&duration=110.0
+#EXTINF:-1 tvg-id="YY-d4704d008fdf" tvg-name="河姆渡镇：激活存量资源 跑出产业焕新加速度" group-title="余姚 · 点播",河姆渡镇：激活存量资源 跑出产业焕新加速度 (2:57, 54MB)
+https://mc-public.yynews.com.cn/18234734488008_hd.mp4?width=1280&height=720&isVertical=0&fsize=57136583&duration=177.0
+#EXTINF:-1 tvg-id="YY-1d8a4d1b1d4d" tvg-name="市政府举行第71次常务会议" group-title="余姚 · 点播",市政府举行第71次常务会议 (2:45, 49MB)
+https://mc-public.yynews.com.cn/18234733341640_hd.mp4?width=1280&height=720&isVertical=0&fsize=51177994&duration=165.0
+#EXTINF:-1 tvg-id="YY-004359273134" tvg-name="市委理论学习中心组举行学习会" group-title="余姚 · 点播",市委理论学习中心组举行学习会 (2:09, 42MB)
+https://mc-public.yynews.com.cn/18234732844164_hd.mp4?width=1280&height=720&isVertical=0&fsize=44518957&duration=129.0
+#EXTINF:-1 tvg-id="YY-6ec1d7f42614" tvg-name="市委常委会会议召开" group-title="余姚 · 点播",市委常委会会议召开 (1:40, 33MB)
+https://mc-public.yynews.com.cn/18234662018056_hd.mp4?width=1280&height=720&isVertical=0&fsize=35064524&duration=100.0
 #EXTINF:-1 tvg-id="YY-d6c5618d0e58" tvg-name="女孩右手套进塑料瓶被卡 消防紧急处置" group-title="余姚 · 点播",女孩右手套进塑料瓶被卡 消防紧急处置 (0:56, 18MB)
 https://mc-public.yynews.com.cn/18228847502148_hd.mp4?width=1280&height=720&isVertical=0&fsize=18962895&duration=56.0
 #EXTINF:-1 tvg-id="YY-9714eafbb7c1" tvg-name="登山事故频发 多方合力营救" group-title="余姚 · 点播",登山事故频发 多方合力营救 (1:48, 35MB)
@@ -32,17 +46,3 @@ https://mc-public.yynews.com.cn/18223346567880_hd.mp4?width=1280&height=720&isVe
 https://mc-public.yynews.com.cn/18223340410888_hd.mp4?width=1280&height=720&isVertical=0&fsize=69683515&duration=202.0
 #EXTINF:-1 tvg-id="YY-f0ee8ef20df9" tvg-name="学习贯彻党的二十届五中全会精神宁波市委宣讲团报告会在姚举行" group-title="余姚 · 点播",学习贯彻党的二十届五中全会精神宁波市委宣讲团报告会在姚举行 (2:03, 41MB)
 https://mc-public.yynews.com.cn/18223329602184_hd.mp4?width=1280&height=720&isVertical=0&fsize=42695419&duration=123.0
-#EXTINF:-1 tvg-id="YY-2aba291d0c06" tvg-name="疲劳驾驶酿事故 多方联动紧急施救" group-title="余姚 · 点播",疲劳驾驶酿事故 多方联动紧急施救 (1:04, 20MB)
-https://mc-public.yynews.com.cn/18217818210756_hd.mp4?width=1280&height=720&isVertical=0&fsize=21344862&duration=64.0
-#EXTINF:-1 tvg-id="YY-362e80e17a99" tvg-name="市舜建水务公司举办消防灭火技能比武大赛" group-title="余姚 · 点播",市舜建水务公司举办消防灭火技能比武大赛 (0:50, 15MB)
-https://mc-public.yynews.com.cn/18217810149508_hd.mp4?width=1280&height=720&isVertical=0&fsize=15685230&duration=50.0
-#EXTINF:-1 tvg-id="YY-11d95a5bfbd0" tvg-name="巡回审判进校园" group-title="余姚 · 点播",巡回审判进校园 (0:51, 16MB)
-https://mc-public.yynews.com.cn/18217804809480_hd.mp4?width=1280&height=720&isVertical=0&fsize=16628118&duration=51.0
-#EXTINF:-1 tvg-id="YY-1eba76894a40" tvg-name="市市场监管局开展叉车安全专项检查" group-title="余姚 · 点播",市市场监管局开展叉车安全专项检查 (1:46, 34MB)
-https://mc-public.yynews.com.cn/18217799563912_hd.mp4?width=1280&height=720&isVertical=0&fsize=35604289&duration=106.0
-#EXTINF:-1 tvg-id="YY-23158bc5eadd" tvg-name="企业开设“共富生产线” 暖心举措助力少数民族员工安心就业" group-title="余姚 · 点播",企业开设“共富生产线” 暖心举措助力少数民族员工安心就业 (1:56, 37MB)
-https://mc-public.yynews.com.cn/18217795973896_hd.mp4?width=1280&height=720&isVertical=0&fsize=38914186&duration=116.0
-#EXTINF:-1 tvg-id="YY-f431976af1d7" tvg-name="敞开发展之门 厚植开放沃土 为高质量发展积蓄强劲动能" group-title="余姚 · 点播",敞开发展之门 厚植开放沃土 为高质量发展积蓄强劲动能 (3:40, 72MB)
-https://mc-public.yynews.com.cn/18217785366916_hd.mp4?width=1280&height=720&isVertical=0&fsize=75420887&duration=220.0
-#EXTINF:-1 tvg-id="YY-2fbd1a802287" tvg-name="市十八届人大常委会举行第三十八次会议" group-title="余姚 · 点播",市十八届人大常委会举行第三十八次会议 (0:39, 13MB)
-https://mc-public.yynews.com.cn/18217777083652_hd.mp4?width=1280&height=720&isVertical=0&fsize=13459211&duration=39.0
