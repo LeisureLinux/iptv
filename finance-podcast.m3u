@@ -10,6 +10,8 @@
 
 
 # ===== Reuters World News =====
+#EXTINF:-1 tvg-id="PC-157d03e7262d" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-13] Serbia blasts， Louisiana Republicans and AI mathematics
+https://pdst.fm/e/traffic.megaphone.fm/THRH8314964535.mp3
 #EXTINF:-1 tvg-id="PC-74145d1a4d96" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-12] Senate votes to avert shutdown， Serbia explosion and Alice Huang
 https://pdst.fm/e/traffic.megaphone.fm/THRH3025265225.mp3
 #EXTINF:-1 tvg-id="PC-1eca9d6482b7" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-11] Kyiv car bomb， Eisenkot and cannabis drinks (Updated)
@@ -32,8 +34,6 @@ https://pdst.fm/e/traffic.megaphone.fm/THRH2371175244.mp3
 https://pdst.fm/e/traffic.megaphone.fm/THRH8184113053.mp3
 #EXTINF:-1 tvg-id="PC-9295d0db9996" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-02] Supreme Court， Epstein bill， Buffett remembered (Updated)
 https://pdst.fm/e/traffic.megaphone.fm/THRH4991205130.mp3
-#EXTINF:-1 tvg-id="PC-58fa0bbb551f" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-01] Huang testifies， Eisenkot coalition， Michael Caine dies (Updated)
-https://pdst.fm/e/traffic.megaphone.fm/THRH2255172579.mp3
 
 # ===== WSJ The Journal =====
 #EXTINF:-1 tvg-id="PC-98c28d8ee774" tvg-name="WSJ The Journal" group-title="播客 · WSJ 华尔街日报",WSJ The Journal: [2026-12-11] Mamdani vs. Amazon
@@ -62,6 +62,8 @@ https://pdst.fm/e/traffic.megaphone.fm/WSJ3614630096.mp3
 https://pdst.fm/e/traffic.megaphone.fm/WSJ3580341608.mp3
 
 # ===== WSJ What's News =====
+#EXTINF:-1 tvg-id="PC-9fc4667efc19" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-13] A New Era Is Coming for Psychedelic Drugs
+https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/3a7c2304-83fe-467b-ada8-5b8ddf32e607/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=3a7c2304-83fe-467b-ada8-5b8ddf32e607&feed=BA5QWI2p
 #EXTINF:-1 tvg-id="PC-972541931daa" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-12] What’s News in Markets: Nvidia’s Rut， Musk’s Failed Mega Merger， Amazon vs. Mamdani
 https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/bd0d3f8e-64ac-4538-9c3a-1b7ba59b6bda/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=bd0d3f8e-64ac-4538-9c3a-1b7ba59b6bda&feed=BA5QWI2p
 #EXTINF:-1 tvg-id="PC-6b1840868e76" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-11] New York Is Confronting Amazon. Other Cities Want to Do It Too.
@@ -84,8 +86,6 @@ https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episod
 https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/d863e075-09a4-4c70-9262-94cfe0ba4f8b/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=d863e075-09a4-4c70-9262-94cfe0ba4f8b&feed=BA5QWI2p
 #EXTINF:-1 tvg-id="PC-6501af267143" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-07] The End of the Road for Netanyahu?
 https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/25fb23f2-1e85-46e2-9429-57090115ba84/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=25fb23f2-1e85-46e2-9429-57090115ba84&feed=BA5QWI2p
-#EXTINF:-1 tvg-id="PC-33699d97816e" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-06] The Stories Behind Years of Covering Warren Buffett
-https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/abc23333-3c76-411e-a7ac-98b612a8e648/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=abc23333-3c76-411e-a7ac-98b612a8e648&feed=BA5QWI2p
 
 # ===== WSJ Tech News Briefing =====
 #EXTINF:-1 tvg-id="PC-c1aa78706102" tvg-name="WSJ Tech News Briefing" group-title="播客 · WSJ 华尔街日报",WSJ Tech News Briefing: [2026-12-11] Hair Driers， Stickers and Dummy Servers: Inside The Megaspeed-Linked Chip-Smuggling Case
@@ -114,6 +114,8 @@ https://dowjones.simplecastaudio.com/ad7cb3e1-19c4-4670-984f-a03f333022e4/episod
 https://dowjones.simplecastaudio.com/ad7cb3e1-19c4-4670-984f-a03f333022e4/episodes/573dd297-45b8-4f13-9903-329b69c75b0b/audio/128/default.mp3?aid=rss_feed&awCollectionId=ad7cb3e1-19c4-4670-984f-a03f333022e4&awEpisodeId=573dd297-45b8-4f13-9903-329b69c75b0b&feed=ui_HbBma
 
 # ===== WSJ Take On the Week =====
+#EXTINF:-1 tvg-id="PC-9373469edd8a" tvg-name="WSJ Take On the Week" group-title="播客 · WSJ 华尔街日报",WSJ Take On the Week: [2026-12-13] No Google， Amazon or Nvidia: Why One Value Investor Looks Abroad
+https://dowjones.simplecastaudio.com/8cfa56e8-ca91-4ad0-8646-29fcc7c757cd/episodes/0f93b221-9a9b-48d9-a1a1-6a7c27e23816/audio/128/default.mp3?aid=rss_feed&awCollectionId=8cfa56e8-ca91-4ad0-8646-29fcc7c757cd&awEpisodeId=0f93b221-9a9b-48d9-a1a1-6a7c27e23816&feed=4LDzav57
 #EXTINF:-1 tvg-id="PC-d521515e1b5d" tvg-name="WSJ Take On the Week" group-title="播客 · WSJ 华尔街日报",WSJ Take On the Week: [2026-12-06] What Democrats’ Blue Wave Means for Markets
 https://dowjones.simplecastaudio.com/8cfa56e8-ca91-4ad0-8646-29fcc7c757cd/episodes/b7bdcc98-a896-4e26-ad75-36f9950d1138/audio/128/default.mp3?aid=rss_feed&awCollectionId=8cfa56e8-ca91-4ad0-8646-29fcc7c757cd&awEpisodeId=b7bdcc98-a896-4e26-ad75-36f9950d1138&feed=4LDzav57
 #EXTINF:-1 tvg-id="PC-9259b4b671b8" tvg-name="WSJ Take On the Week" group-title="播客 · WSJ 华尔街日报",WSJ Take On the Week: [2026-11-25] Brewers Owner Mark Attanasio on Sports Investing—and MLB’s Lockout
@@ -136,8 +138,6 @@ https://dowjones.simplecastaudio.com/8cfa56e8-ca91-4ad0-8646-29fcc7c757cd/episod
 https://dowjones.simplecastaudio.com/8cfa56e8-ca91-4ad0-8646-29fcc7c757cd/episodes/a8cc6bbf-a644-48f3-92da-e7eb402b6aed/audio/128/default.mp3?aid=rss_feed&awCollectionId=8cfa56e8-ca91-4ad0-8646-29fcc7c757cd&awEpisodeId=a8cc6bbf-a644-48f3-92da-e7eb402b6aed&feed=4LDzav57
 #EXTINF:-1 tvg-id="PC-89f82a7b9ab7" tvg-name="WSJ Take On the Week" group-title="播客 · WSJ 华尔街日报",WSJ Take On the Week: [2026-09-27] Making Sense of Sky-High Treasury Yields
 https://dowjones.simplecastaudio.com/8cfa56e8-ca91-4ad0-8646-29fcc7c757cd/episodes/76c873e4-1ba4-4a70-8d56-0f6d0fe1e17b/audio/128/default.mp3?aid=rss_feed&awCollectionId=8cfa56e8-ca91-4ad0-8646-29fcc7c757cd&awEpisodeId=76c873e4-1ba4-4a70-8d56-0f6d0fe1e17b&feed=4LDzav57
-#EXTINF:-1 tvg-id="PC-9fcb82351243" tvg-name="WSJ Take On the Week" group-title="播客 · WSJ 华尔街日报",WSJ Take On the Week: [2026-09-20] Will Real Estate Protect Your Portfolio if the AI Bubble Bursts?
-https://dowjones.simplecastaudio.com/8cfa56e8-ca91-4ad0-8646-29fcc7c757cd/episodes/c1549f0e-267d-46a7-85db-7ae8559744b8/audio/128/default.mp3?aid=rss_feed&awCollectionId=8cfa56e8-ca91-4ad0-8646-29fcc7c757cd&awEpisodeId=c1549f0e-267d-46a7-85db-7ae8559744b8&feed=4LDzav57
 
 # ===== FT News Briefing =====
 #EXTINF:-1 tvg-id="PC-6c0fb83e294a" tvg-name="FT News Briefing" group-title="播客 · FT 金融时报 [需代理]",FT News Briefing: [2026-12-11] Israel ousts Netanyahu as prime minister
@@ -166,6 +166,8 @@ https://sphinx.acast.com/p/acast/s/ftnewsbriefing/e/6b088d5b184190a8181dab1b/med
 https://sphinx.acast.com/p/acast/s/ftnewsbriefing/e/6b060ed238d4dce5270099a8/media.mp3
 
 # ===== Bloomberg Big Take =====
+#EXTINF:-1 tvg-id="PC-a39e4278fe00" tvg-name="Bloomberg Big Take" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Big Take: [2026-12-13] The 'Humongous' Ramifications of the Jensen Huang Hearings in DC
+https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/825d4e29-b616-46f4-afd7-ae2b0013005c/ebcb6260-97ec-4530-b0bf-b51f00f6c917/audio.mp3?utm_source=Podcast&in_playlist=8b1dd624-a026-43e9-8b57-ae2b00130066
 #EXTINF:-1 tvg-id="PC-6bad443d5601" tvg-name="Bloomberg Big Take" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Big Take: [2026-12-11] The Robot ‘Children’ Replacing Caretakers in Japan
 https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/825d4e29-b616-46f4-afd7-ae2b0013005c/249fcca8-7a6c-4364-bd42-b51d003d5ac8/audio.mp3?utm_source=Podcast&in_playlist=8b1dd624-a026-43e9-8b57-ae2b00130066
 #EXTINF:-1 tvg-id="PC-afd8906bd05f" tvg-name="Bloomberg Big Take" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Big Take: [2026-12-10] What Nvidia’s 10-Q Filing Tells Us About the AI Industry's Circular Financing
@@ -188,8 +190,6 @@ https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu
 https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/825d4e29-b616-46f4-afd7-ae2b0013005c/45deea08-877a-4093-96df-b513016eeaa6/audio.mp3?utm_source=Podcast&in_playlist=8b1dd624-a026-43e9-8b57-ae2b00130066
 #EXTINF:-1 tvg-id="PC-acceef2c8b1e" tvg-name="Bloomberg Big Take" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Big Take: [2026-11-30] Nvidia Survived a CEO Scandal. Can It Keep Chip Competitors At Bay?
 https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/825d4e29-b616-46f4-afd7-ae2b0013005c/83b5d938-3042-4bc3-8706-b51201675168/audio.mp3?utm_source=Podcast&in_playlist=8b1dd624-a026-43e9-8b57-ae2b00130066
-#EXTINF:-1 tvg-id="PC-6862ae64ed9d" tvg-name="Bloomberg Big Take" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Big Take: [2026-11-29] Weekend Listen: AI Is Reshaping Everyday Life in China
-https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/825d4e29-b616-46f4-afd7-ae2b0013005c/7530e964-f8d6-45b7-8b82-b51100f71f04/audio.mp3?utm_source=Podcast&in_playlist=8b1dd624-a026-43e9-8b57-ae2b00130066
 
 # ===== Bloomberg Odd Lots =====
 #EXTINF:-1 tvg-id="PC-4d84bd8b0d20" tvg-name="Bloomberg Odd Lots" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Odd Lots: [2026-12-11] How Expropriation Is Creating a New Age of State Capitalism
