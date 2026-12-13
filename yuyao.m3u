@@ -6,6 +6,18 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-e6a95f0cf6c3" tvg-name="一周新闻回顾" group-title="余姚 · 点播",一周新闻回顾 (3:52, 76MB)
+https://mc-public.yynews.com.cn/18240356556292_hd.mp4?width=1280&height=720&isVertical=0&fsize=79553035&duration=232.0
+#EXTINF:-1 tvg-id="YY-090b3a14136d" tvg-name="货车爆胎侧翻 群众热心营救" group-title="余姚 · 点播",货车爆胎侧翻 群众热心营救 (1:22, 27MB)
+https://mc-public.yynews.com.cn/18240349113988_hd.mp4?width=1280&height=720&isVertical=0&fsize=28391719&duration=82.0
+#EXTINF:-1 tvg-id="YY-941d5a5d2602" tvg-name="余姚技师学院12名学生获浙江省技工院校省政府奖学金" group-title="余姚 · 点播",余姚技师学院12名学生获浙江省技工院校省政府奖学金 (1:42, 33MB)
+https://mc-public.yynews.com.cn/18240344825028_hd.mp4?width=1280&height=720&isVertical=0&fsize=34513840&duration=102.0
+#EXTINF:-1 tvg-id="YY-28a8d4b2d2ae" tvg-name="大隐水厂升级改造工程顺利通过中间结构验收" group-title="余姚 · 点播",大隐水厂升级改造工程顺利通过中间结构验收 (0:45, 14MB)
+https://mc-public.yynews.com.cn/18240343653768_hd.mp4?width=1280&height=720&isVertical=0&fsize=14746177&duration=45.0
+#EXTINF:-1 tvg-id="YY-51d7bd4146a0" tvg-name="杨梅越冬管护正当时" group-title="余姚 · 点播",杨梅越冬管护正当时 (2:11, 43MB)
+https://mc-public.yynews.com.cn/18240336277640_hd.mp4?width=1280&height=720&isVertical=0&fsize=45146973&duration=131.0
+#EXTINF:-1 tvg-id="YY-f549787c8325" tvg-name="欧贝电器：深耕“小而美”厨电赛道 创新产品抢占海外市场" group-title="余姚 · 点播",欧贝电器：深耕“小而美”厨电赛道 创新产品抢占海外市场 (2:24, 48MB)
+https://mc-public.yynews.com.cn/18240329280072_hd.mp4?width=1280&height=720&isVertical=0&fsize=50273761&duration=144.0
 #EXTINF:-1 tvg-id="YY-9858ce811a0e" tvg-name="乘客突然发病 公交司机及时救助" group-title="余姚 · 点播",乘客突然发病 公交司机及时救助 (1:12, 23MB)
 https://mc-public.yynews.com.cn/18234737847812_hd.mp4?width=1280&height=720&isVertical=0&fsize=24191381&duration=72.0
 #EXTINF:-1 tvg-id="YY-d305e10c7bbb" tvg-name="未来一周我市以阴雨天气为主" group-title="余姚 · 点播",未来一周我市以阴雨天气为主 (0:48, 16MB)
@@ -32,17 +44,3 @@ https://mc-public.yynews.com.cn/18228836821704_hd.mp4?width=1280&height=720&isVe
 https://mc-public.yynews.com.cn/18228832550788_hd.mp4?width=1280&height=720&isVertical=0&fsize=13916571&duration=41.0
 #EXTINF:-1 tvg-id="YY-5c686b7498c7" tvg-name="我市秋收冬种工作全面结束" group-title="余姚 · 点播",我市秋收冬种工作全面结束 (1:49, 35MB)
 https://mc-public.yynews.com.cn/18228829228548_hd.mp4?width=1280&height=720&isVertical=0&fsize=36553090&duration=109.0
-#EXTINF:-1 tvg-id="YY-db061df85068" tvg-name="明讯实业：持续提升制造能级 创新驱动谱新篇" group-title="余姚 · 点播",明讯实业：持续提升制造能级 创新驱动谱新篇 (2:19, 45MB)
-https://mc-public.yynews.com.cn/18228824828360_hd.mp4?width=1280&height=720&isVertical=0&fsize=47591035&duration=139.0
-#EXTINF:-1 tvg-id="YY-e303d29f58eb" tvg-name="邦威泵业：以创新破解高难度流体输送难题 持续拓展增量市场空间" group-title="余姚 · 点播",邦威泵业：以创新破解高难度流体输送难题 持续拓展增量市场空间 (2:51, 53MB)
-https://mc-public.yynews.com.cn/18228817623112_hd.mp4?width=1280&height=720&isVertical=0&fsize=55297178&duration=171.0
-#EXTINF:-1 tvg-id="YY-e0859d7dd901" tvg-name="芝林村：民生实事落地见效 绘就共富崭新图景" group-title="余姚 · 点播",芝林村：民生实事落地见效 绘就共富崭新图景 (1:32, 29MB)
-https://mc-public.yynews.com.cn/18223350609028_hd.mp4?width=1280&height=720&isVertical=0&fsize=30719452&duration=92.0
-#EXTINF:-1 tvg-id="YY-41e0d3c5839e" tvg-name="嵌入式户外惠民体育阵地完善我市城乡“15分钟健身圈”" group-title="余姚 · 点播",嵌入式户外惠民体育阵地完善我市城乡“15分钟健身圈” (2:04, 40MB)
-https://mc-public.yynews.com.cn/18223349963656_hd.mp4?width=1280&height=720&isVertical=0&fsize=42030500&duration=124.0
-#EXTINF:-1 tvg-id="YY-f3f9b604b08c" tvg-name="三七市镇：以城镇更新绘就全域美丽新图景" group-title="余姚 · 点播",三七市镇：以城镇更新绘就全域美丽新图景 (2:49, 53MB)
-https://mc-public.yynews.com.cn/18223346567880_hd.mp4?width=1280&height=720&isVertical=0&fsize=55443517&duration=169.0
-#EXTINF:-1 tvg-id="YY-04b90e96c0a0" tvg-name="民生提质持续发力 群众幸福感稳步攀升" group-title="余姚 · 点播",民生提质持续发力 群众幸福感稳步攀升 (3:22, 66MB)
-https://mc-public.yynews.com.cn/18223340410888_hd.mp4?width=1280&height=720&isVertical=0&fsize=69683515&duration=202.0
-#EXTINF:-1 tvg-id="YY-f0ee8ef20df9" tvg-name="学习贯彻党的二十届五中全会精神宁波市委宣讲团报告会在姚举行" group-title="余姚 · 点播",学习贯彻党的二十届五中全会精神宁波市委宣讲团报告会在姚举行 (2:03, 41MB)
-https://mc-public.yynews.com.cn/18223329602184_hd.mp4?width=1280&height=720&isVertical=0&fsize=42695419&duration=123.0
