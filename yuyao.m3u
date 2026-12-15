@@ -6,6 +6,20 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-0eb1903a1c88" tvg-name="小学有了陶艺课 动手实践真快乐" group-title="余姚 · 点播",小学有了陶艺课 动手实践真快乐 (1:19, 25MB)
+https://mc-public.yynews.com.cn/18250957369288_hd.mp4?width=1280&height=720&isVertical=0&fsize=26204825&duration=79.0
+#EXTINF:-1 tvg-id="YY-fc1e9d52025f" tvg-name="民意清单逐项落地 丰南公寓小区迎来新变化" group-title="余姚 · 点播",民意清单逐项落地 丰南公寓小区迎来新变化 (2:31, 50MB)
+https://mc-public.yynews.com.cn/18250956442052_hd.mp4?width=1280&height=720&isVertical=0&fsize=52344284&duration=151.0
+#EXTINF:-1 tvg-id="YY-63180e40d79a" tvg-name="余姚队2:3惜败奉化队" group-title="余姚 · 点播",余姚队2:3惜败奉化队 (1:51, 36MB)
+https://mc-public.yynews.com.cn/18250951090504_hd.mp4?width=1280&height=720&isVertical=0&fsize=38139989&duration=111.0
+#EXTINF:-1 tvg-id="YY-124d4b141fcd" tvg-name="我市一村庄入选2027年度省美丽宜居村庄建设项目名单" group-title="余姚 · 点播",我市一村庄入选2027年度省美丽宜居村庄建设项目名单 (1:14, 24MB)
+https://mc-public.yynews.com.cn/18250941181704_hd.mp4?width=1280&height=720&isVertical=0&fsize=24759103&duration=74.0
+#EXTINF:-1 tvg-id="YY-d4b0f0831943" tvg-name="小曹娥镇：“项目+服务”双轮驱动 工业经济稳进提质迈出新步伐" group-title="余姚 · 点播",小曹娥镇：“项目+服务”双轮驱动 工业经济稳进提质迈出新步伐 (2:36, 49MB)
+https://mc-public.yynews.com.cn/18250940617800_hd.mp4?width=1280&height=720&isVertical=0&fsize=51784197&duration=156.0
+#EXTINF:-1 tvg-id="YY-143d54e3cd56" tvg-name="城添新景致 乡展好光景 城乡品质提升托起民生幸福" group-title="余姚 · 点播",城添新景致 乡展好光景 城乡品质提升托起民生幸福 (3:48, 72MB)
+https://mc-public.yynews.com.cn/18250934369860_hd.mp4?width=1280&height=720&isVertical=0&fsize=75503591&duration=228.0
+#EXTINF:-1 tvg-id="YY-7ba67f244b59" tvg-name="我市今日正式入冬" group-title="余姚 · 点播",我市今日正式入冬 (0:26, 8MB)
+https://mc-public.yynews.com.cn/18250943641540_hd.mp4?width=1280&height=720&isVertical=0&fsize=8887763&duration=26.0
 #EXTINF:-1 tvg-id="YY-e6a95f0cf6c3" tvg-name="一周新闻回顾" group-title="余姚 · 点播",一周新闻回顾 (3:52, 76MB)
 https://mc-public.yynews.com.cn/18240356556292_hd.mp4?width=1280&height=720&isVertical=0&fsize=79553035&duration=232.0
 #EXTINF:-1 tvg-id="YY-090b3a14136d" tvg-name="货车爆胎侧翻 群众热心营救" group-title="余姚 · 点播",货车爆胎侧翻 群众热心营救 (1:22, 27MB)
@@ -30,17 +44,3 @@ https://mc-public.yynews.com.cn/18234734488008_hd.mp4?width=1280&height=720&isVe
 https://mc-public.yynews.com.cn/18234733341640_hd.mp4?width=1280&height=720&isVertical=0&fsize=51177994&duration=165.0
 #EXTINF:-1 tvg-id="YY-004359273134" tvg-name="市委理论学习中心组举行学习会" group-title="余姚 · 点播",市委理论学习中心组举行学习会 (2:09, 42MB)
 https://mc-public.yynews.com.cn/18234732844164_hd.mp4?width=1280&height=720&isVertical=0&fsize=44518957&duration=129.0
-#EXTINF:-1 tvg-id="YY-6ec1d7f42614" tvg-name="市委常委会会议召开" group-title="余姚 · 点播",市委常委会会议召开 (1:40, 33MB)
-https://mc-public.yynews.com.cn/18234662018056_hd.mp4?width=1280&height=720&isVertical=0&fsize=35064524&duration=100.0
-#EXTINF:-1 tvg-id="YY-d6c5618d0e58" tvg-name="女孩右手套进塑料瓶被卡 消防紧急处置" group-title="余姚 · 点播",女孩右手套进塑料瓶被卡 消防紧急处置 (0:56, 18MB)
-https://mc-public.yynews.com.cn/18228847502148_hd.mp4?width=1280&height=720&isVertical=0&fsize=18962895&duration=56.0
-#EXTINF:-1 tvg-id="YY-9714eafbb7c1" tvg-name="登山事故频发 多方合力营救" group-title="余姚 · 点播",登山事故频发 多方合力营救 (1:48, 35MB)
-https://mc-public.yynews.com.cn/18228847037192_hd.mp4?width=1280&height=720&isVertical=0&fsize=37052452&duration=108.0
-#EXTINF:-1 tvg-id="YY-322e0821fde9" tvg-name="秋冬呼吸道疾病高发 科学预防守护健康" group-title="余姚 · 点播",秋冬呼吸道疾病高发 科学预防守护健康 (1:30, 30MB)
-https://mc-public.yynews.com.cn/18228841375044_hd.mp4?width=1280&height=720&isVertical=0&fsize=31339296&duration=90.0
-#EXTINF:-1 tvg-id="YY-2432920e591d" tvg-name="裕丰花园小区：从“住有所居”迈向“住有宜居”" group-title="余姚 · 点播",裕丰花园小区：从“住有所居”迈向“住有宜居” (1:38, 32MB)
-https://mc-public.yynews.com.cn/18228836821704_hd.mp4?width=1280&height=720&isVertical=0&fsize=33387093&duration=98.0
-#EXTINF:-1 tvg-id="YY-6a706eed68f4" tvg-name="大岚水厂新建工程土建标段通过验收" group-title="余姚 · 点播",大岚水厂新建工程土建标段通过验收 (0:41, 13MB)
-https://mc-public.yynews.com.cn/18228832550788_hd.mp4?width=1280&height=720&isVertical=0&fsize=13916571&duration=41.0
-#EXTINF:-1 tvg-id="YY-5c686b7498c7" tvg-name="我市秋收冬种工作全面结束" group-title="余姚 · 点播",我市秋收冬种工作全面结束 (1:49, 35MB)
-https://mc-public.yynews.com.cn/18228829228548_hd.mp4?width=1280&height=720&isVertical=0&fsize=36553090&duration=109.0
