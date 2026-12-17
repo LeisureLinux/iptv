@@ -6,6 +6,20 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-bc23c9107646" tvg-name="管道天然气工业公建用户扩面提质" group-title="余姚 · 点播",管道天然气工业公建用户扩面提质 (1:35, 31MB)
+https://mc-public.yynews.com.cn/18262097046664_hd.mp4?width=1280&height=720&isVertical=0&fsize=32948933&duration=95.0
+#EXTINF:-1 tvg-id="YY-858fcb6ff757" tvg-name="春澜璟园：智治有方护安宁 慧享生活暖人心" group-title="余姚 · 点播",春澜璟园：智治有方护安宁 慧享生活暖人心 (2:41, 53MB)
+https://mc-public.yynews.com.cn/18262095456132_hd.mp4?width=1280&height=720&isVertical=0&fsize=55284348&duration=161.0
+#EXTINF:-1 tvg-id="YY-bb1193826996" tvg-name="姚剧70周年主题晚会举行" group-title="余姚 · 点播",姚剧70周年主题晚会举行 (1:47, 33MB)
+https://mc-public.yynews.com.cn/18262093715012_hd.mp4?width=1280&height=720&isVertical=0&fsize=35033829&duration=107.0
+#EXTINF:-1 tvg-id="YY-ab9ecb4c7c5b" tvg-name="基层巡讲活动走进企业一线" group-title="余姚 · 点播",基层巡讲活动走进企业一线 (1:06, 21MB)
+https://mc-public.yynews.com.cn/18262066924104_hd.mp4?width=1280&height=720&isVertical=0&fsize=22452178&duration=66.0
+#EXTINF:-1 tvg-id="YY-134981e1fa88" tvg-name="我市优化营商环境做法获评全国新时代“枫桥经验”优秀案例" group-title="余姚 · 点播",我市优化营商环境做法获评全国新时代“枫桥经验”优秀案例 (1:16, 24MB)
+https://mc-public.yynews.com.cn/18262059915528_hd.mp4?width=1280&height=720&isVertical=0&fsize=25135497&duration=76.0
+#EXTINF:-1 tvg-id="YY-99618c6ec6ed" tvg-name="临山镇：项目攻坚抢进度 创新赋能强产业" group-title="余姚 · 点播",临山镇：项目攻坚抢进度 创新赋能强产业 (2:48, 55MB)
+https://mc-public.yynews.com.cn/18262055116804_hd.mp4?width=1280&height=720&isVertical=0&fsize=57424840&duration=168.0
+#EXTINF:-1 tvg-id="YY-ff3378856422" tvg-name="市委常委会（扩大）会议召开" group-title="余姚 · 点播",市委常委会（扩大）会议召开 (2:44, 53MB)
+https://mc-public.yynews.com.cn/18262040791880_hd.mp4?width=1280&height=720&isVertical=0&fsize=56085285&duration=164.0
 #EXTINF:-1 tvg-id="YY-bcf8585fa0d2" tvg-name="女子关门手被夹住 消防员到场紧急施救" group-title="余姚 · 点播",女子关门手被夹住 消防员到场紧急施救 (0:33, 11MB)
 https://mc-public.yynews.com.cn/18256521017992_hd.mp4?width=1280&height=720&isVertical=0&fsize=11301091&duration=33.0
 #EXTINF:-1 tvg-id="YY-377a1bcb571c" tvg-name="先贤文化进假日学校主题活动走进龙泉社区" group-title="余姚 · 点播",先贤文化进假日学校主题活动走进龙泉社区 (0:46, 15MB)
@@ -32,15 +46,3 @@ https://mc-public.yynews.com.cn/18250956442052_hd.mp4?width=1280&height=720&isVe
 https://mc-public.yynews.com.cn/18250951090504_hd.mp4?width=1280&height=720&isVertical=0&fsize=38139989&duration=111.0
 #EXTINF:-1 tvg-id="YY-124d4b141fcd" tvg-name="我市一村庄入选2027年度省美丽宜居村庄建设项目名单" group-title="余姚 · 点播",我市一村庄入选2027年度省美丽宜居村庄建设项目名单 (1:14, 24MB)
 https://mc-public.yynews.com.cn/18250941181704_hd.mp4?width=1280&height=720&isVertical=0&fsize=24759103&duration=74.0
-#EXTINF:-1 tvg-id="YY-d4b0f0831943" tvg-name="小曹娥镇：“项目+服务”双轮驱动 工业经济稳进提质迈出新步伐" group-title="余姚 · 点播",小曹娥镇：“项目+服务”双轮驱动 工业经济稳进提质迈出新步伐 (2:36, 49MB)
-https://mc-public.yynews.com.cn/18250940617800_hd.mp4?width=1280&height=720&isVertical=0&fsize=51784197&duration=156.0
-#EXTINF:-1 tvg-id="YY-143d54e3cd56" tvg-name="城添新景致 乡展好光景 城乡品质提升托起民生幸福" group-title="余姚 · 点播",城添新景致 乡展好光景 城乡品质提升托起民生幸福 (3:48, 72MB)
-https://mc-public.yynews.com.cn/18250934369860_hd.mp4?width=1280&height=720&isVertical=0&fsize=75503591&duration=228.0
-#EXTINF:-1 tvg-id="YY-7ba67f244b59" tvg-name="我市今日正式入冬" group-title="余姚 · 点播",我市今日正式入冬 (0:26, 8MB)
-https://mc-public.yynews.com.cn/18250943641540_hd.mp4?width=1280&height=720&isVertical=0&fsize=8887763&duration=26.0
-#EXTINF:-1 tvg-id="YY-e6a95f0cf6c3" tvg-name="一周新闻回顾" group-title="余姚 · 点播",一周新闻回顾 (3:52, 76MB)
-https://mc-public.yynews.com.cn/18240356556292_hd.mp4?width=1280&height=720&isVertical=0&fsize=79553035&duration=232.0
-#EXTINF:-1 tvg-id="YY-090b3a14136d" tvg-name="货车爆胎侧翻 群众热心营救" group-title="余姚 · 点播",货车爆胎侧翻 群众热心营救 (1:22, 27MB)
-https://mc-public.yynews.com.cn/18240349113988_hd.mp4?width=1280&height=720&isVertical=0&fsize=28391719&duration=82.0
-#EXTINF:-1 tvg-id="YY-941d5a5d2602" tvg-name="余姚技师学院12名学生获浙江省技工院校省政府奖学金" group-title="余姚 · 点播",余姚技师学院12名学生获浙江省技工院校省政府奖学金 (1:42, 33MB)
-https://mc-public.yynews.com.cn/18240344825028_hd.mp4?width=1280&height=720&isVertical=0&fsize=34513840&duration=102.0
