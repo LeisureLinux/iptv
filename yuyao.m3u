@@ -6,6 +6,18 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-6dfff17d2d70" tvg-name="女孩手指被卡 消防紧急处置" group-title="余姚 · 点播",女孩手指被卡 消防紧急处置 (1:05, 21MB)
+https://mc-public.yynews.com.cn/18267595791880_hd.mp4?width=1280&height=720&isVertical=0&fsize=21986746&duration=65.0
+#EXTINF:-1 tvg-id="YY-55c864a03928" tvg-name="中医支招冬季养生" group-title="余姚 · 点播",中医支招冬季养生 (1:57, 39MB)
+https://mc-public.yynews.com.cn/18267593865796_hd.mp4?width=1280&height=720&isVertical=0&fsize=40734171&duration=117.0
+#EXTINF:-1 tvg-id="YY-839be53cde15" tvg-name="昭觉学子直播推介家乡好物" group-title="余姚 · 点播",昭觉学子直播推介家乡好物 (2:13, 45MB)
+https://mc-public.yynews.com.cn/18267588981512_hd.mp4?width=1280&height=720&isVertical=0&fsize=47416022&duration=133.0
+#EXTINF:-1 tvg-id="YY-5d9782287dbe" tvg-name="深耕沃野绘新卷 乡村蝶变焕新颜" group-title="余姚 · 点播",深耕沃野绘新卷 乡村蝶变焕新颜 (3:46, 74MB)
+https://mc-public.yynews.com.cn/18267581018052_hd.mp4?width=1280&height=720&isVertical=0&fsize=77097418&duration=226.0
+#EXTINF:-1 tvg-id="YY-4bf8e8ac0392" tvg-name="沃勇特走访调研我市部分智能物联产业链企业" group-title="余姚 · 点播",沃勇特走访调研我市部分智能物联产业链企业 (2:23, 45MB)
+https://mc-public.yynews.com.cn/18267573873928_hd.mp4?width=1280&height=720&isVertical=0&fsize=47669002&duration=143.0
+#EXTINF:-1 tvg-id="YY-7cdbd9b39a2b" tvg-name="市领导参加市人大代表换届选举投票" group-title="余姚 · 点播",市领导参加市人大代表换届选举投票 (1:04, 21MB)
+https://mc-public.yynews.com.cn/18267569414472_hd.mp4?width=1280&height=720&isVertical=0&fsize=21527612&duration=64.0
 #EXTINF:-1 tvg-id="YY-bc23c9107646" tvg-name="管道天然气工业公建用户扩面提质" group-title="余姚 · 点播",管道天然气工业公建用户扩面提质 (1:35, 31MB)
 https://mc-public.yynews.com.cn/18262097046664_hd.mp4?width=1280&height=720&isVertical=0&fsize=32948933&duration=95.0
 #EXTINF:-1 tvg-id="YY-858fcb6ff757" tvg-name="春澜璟园：智治有方护安宁 慧享生活暖人心" group-title="余姚 · 点播",春澜璟园：智治有方护安宁 慧享生活暖人心 (2:41, 53MB)
@@ -34,15 +46,3 @@ https://mc-public.yynews.com.cn/18256500485832_hd.mp4?width=1280&height=720&isVe
 https://mc-public.yynews.com.cn/18256496310088_hd.mp4?width=1280&height=720&isVertical=0&fsize=22230272&duration=63.0
 #EXTINF:-1 tvg-id="YY-28b617293771" tvg-name="我市西蓝花进入采收旺季" group-title="余姚 · 点播",我市西蓝花进入采收旺季 (2:04, 40MB)
 https://mc-public.yynews.com.cn/18256493255048_hd.mp4?width=1280&height=720&isVertical=0&fsize=41520911&duration=124.0
-#EXTINF:-1 tvg-id="YY-5d4c592c3203" tvg-name="世茂铜业：深挖节能降碳潜力 夯实绿色工厂建设基础" group-title="余姚 · 点播",世茂铜业：深挖节能降碳潜力 夯实绿色工厂建设基础 (2:23, 46MB)
-https://mc-public.yynews.com.cn/18256488190852_hd.mp4?width=1280&height=720&isVertical=0&fsize=48635114&duration=143.0
-#EXTINF:-1 tvg-id="YY-388cc2963b1d" tvg-name="半农云耕：AI技术为农业生产装上“智慧大脑”" group-title="余姚 · 点播",半农云耕：AI技术为农业生产装上“智慧大脑” (2:34, 49MB)
-https://mc-public.yynews.com.cn/18256474303240_hd.mp4?width=1280&height=720&isVertical=0&fsize=51753266&duration=154.0
-#EXTINF:-1 tvg-id="YY-0eb1903a1c88" tvg-name="小学有了陶艺课 动手实践真快乐" group-title="余姚 · 点播",小学有了陶艺课 动手实践真快乐 (1:19, 25MB)
-https://mc-public.yynews.com.cn/18250957369288_hd.mp4?width=1280&height=720&isVertical=0&fsize=26204825&duration=79.0
-#EXTINF:-1 tvg-id="YY-fc1e9d52025f" tvg-name="民意清单逐项落地 丰南公寓小区迎来新变化" group-title="余姚 · 点播",民意清单逐项落地 丰南公寓小区迎来新变化 (2:31, 50MB)
-https://mc-public.yynews.com.cn/18250956442052_hd.mp4?width=1280&height=720&isVertical=0&fsize=52344284&duration=151.0
-#EXTINF:-1 tvg-id="YY-63180e40d79a" tvg-name="余姚队2:3惜败奉化队" group-title="余姚 · 点播",余姚队2:3惜败奉化队 (1:51, 36MB)
-https://mc-public.yynews.com.cn/18250951090504_hd.mp4?width=1280&height=720&isVertical=0&fsize=38139989&duration=111.0
-#EXTINF:-1 tvg-id="YY-124d4b141fcd" tvg-name="我市一村庄入选2027年度省美丽宜居村庄建设项目名单" group-title="余姚 · 点播",我市一村庄入选2027年度省美丽宜居村庄建设项目名单 (1:14, 24MB)
-https://mc-public.yynews.com.cn/18250941181704_hd.mp4?width=1280&height=720&isVertical=0&fsize=24759103&duration=74.0
