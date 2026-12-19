@@ -6,6 +6,20 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-f992d05aa52b" tvg-name="市天然气公司完成年度燃气用户入户安检" group-title="余姚 · 点播",市天然气公司完成年度燃气用户入户安检 (0:47, 23MB)
+https://mc-public.yynews.com.cn/18273219849096_or.mp4?width=1920&height=1080&isVertical=0&fsize=24309906&duration=47.0
+#EXTINF:-1 tvg-id="YY-805ad9f36c83" tvg-name="市中医医院90后医师全国大赛获奖" group-title="余姚 · 点播",市中医医院90后医师全国大赛获奖 (1:57, 56MB)
+https://mc-public.yynews.com.cn/18273219397316_or.mp4?width=1920&height=1080&isVertical=0&fsize=58751484&duration=117.0
+#EXTINF:-1 tvg-id="YY-d7f9502e6d9c" tvg-name="下周晴好天气将上线" group-title="余姚 · 点播",下周晴好天气将上线 (0:50, 22MB)
+https://mc-public.yynews.com.cn/18273218915652_or.mp4?width=1920&height=1080&isVertical=0&fsize=23459293&duration=50.0
+#EXTINF:-1 tvg-id="YY-e0051009aa2a" tvg-name="228国道余姚南北两段工程建设同步推进" group-title="余姚 · 点播",228国道余姚南北两段工程建设同步推进 (1:44, 50MB)
+https://mc-public.yynews.com.cn/18273218019464_or.mp4?width=1920&height=1080&isVertical=0&fsize=52113223&duration=104.0
+#EXTINF:-1 tvg-id="YY-2deec6529201" tvg-name="黄家埠镇：盘活低效存量地 激活发展新动能 工业用地二次开发冲刺“全年红”" group-title="余姚 · 点播",黄家埠镇：盘活低效存量地 激活发展新动能 工业用地二次开发冲刺“全年红” (2:56, 84MB)
+https://mc-public.yynews.com.cn/18273217483528_or.mp4?width=1920&height=1080&isVertical=0&fsize=87899892&duration=176.0
+#EXTINF:-1 tvg-id="YY-592e2f102573" tvg-name="全市人大工作务虚会召开" group-title="余姚 · 点播",全市人大工作务虚会召开 (3:12, 90MB)
+https://mc-public.yynews.com.cn/18273216941064_or.mp4?width=1920&height=1080&isVertical=0&fsize=94846564&duration=192.0
+#EXTINF:-1 tvg-id="YY-911ebd9b41c3" tvg-name="沃勇特检查企业安全生产工作" group-title="余姚 · 点播",沃勇特检查企业安全生产工作 (2:17, 67MB)
+https://mc-public.yynews.com.cn/18273216195908_or.mp4?width=1920&height=1080&isVertical=0&fsize=70596584&duration=137.0
 #EXTINF:-1 tvg-id="YY-6dfff17d2d70" tvg-name="女孩手指被卡 消防紧急处置" group-title="余姚 · 点播",女孩手指被卡 消防紧急处置 (1:05, 21MB)
 https://mc-public.yynews.com.cn/18267595791880_hd.mp4?width=1280&height=720&isVertical=0&fsize=21986746&duration=65.0
 #EXTINF:-1 tvg-id="YY-55c864a03928" tvg-name="中医支招冬季养生" group-title="余姚 · 点播",中医支招冬季养生 (1:57, 39MB)
@@ -32,17 +46,3 @@ https://mc-public.yynews.com.cn/18262059915528_hd.mp4?width=1280&height=720&isVe
 https://mc-public.yynews.com.cn/18262055116804_hd.mp4?width=1280&height=720&isVertical=0&fsize=57424840&duration=168.0
 #EXTINF:-1 tvg-id="YY-ff3378856422" tvg-name="市委常委会（扩大）会议召开" group-title="余姚 · 点播",市委常委会（扩大）会议召开 (2:44, 53MB)
 https://mc-public.yynews.com.cn/18262040791880_hd.mp4?width=1280&height=720&isVertical=0&fsize=56085285&duration=164.0
-#EXTINF:-1 tvg-id="YY-bcf8585fa0d2" tvg-name="女子关门手被夹住 消防员到场紧急施救" group-title="余姚 · 点播",女子关门手被夹住 消防员到场紧急施救 (0:33, 11MB)
-https://mc-public.yynews.com.cn/18256521017992_hd.mp4?width=1280&height=720&isVertical=0&fsize=11301091&duration=33.0
-#EXTINF:-1 tvg-id="YY-377a1bcb571c" tvg-name="先贤文化进假日学校主题活动走进龙泉社区" group-title="余姚 · 点播",先贤文化进假日学校主题活动走进龙泉社区 (0:46, 15MB)
-https://mc-public.yynews.com.cn/18256517872520_hd.mp4?width=1280&height=720&isVertical=0&fsize=15436529&duration=46.0
-#EXTINF:-1 tvg-id="YY-93fe603b8413" tvg-name="万振宾：双十二快递高峰到来 每小时经手近1700件包裹" group-title="余姚 · 点播",万振宾：双十二快递高峰到来 每小时经手近1700件包裹 (1:30, 30MB)
-https://mc-public.yynews.com.cn/18256513133060_hd.mp4?width=1280&height=720&isVertical=0&fsize=31385807&duration=90.0
-#EXTINF:-1 tvg-id="YY-1c1888c06d28" tvg-name="宁波“加装电梯”小程序上线" group-title="余姚 · 点播",宁波“加装电梯”小程序上线 (1:03, 21MB)
-https://mc-public.yynews.com.cn/18256508981700_hd.mp4?width=1280&height=720&isVertical=0&fsize=22403522&duration=63.0
-#EXTINF:-1 tvg-id="YY-8a0acc50a664" tvg-name="市中医医院：持续深耕医疗服务 用心打磨就医细节" group-title="余姚 · 点播",市中医医院：持续深耕医疗服务 用心打磨就医细节 (1:52, 37MB)
-https://mc-public.yynews.com.cn/18256500485832_hd.mp4?width=1280&height=720&isVertical=0&fsize=38332837&duration=112.0
-#EXTINF:-1 tvg-id="YY-f4cb08a19ac3" tvg-name="我市今年再生水供水量突破540万吨" group-title="余姚 · 点播",我市今年再生水供水量突破540万吨 (1:03, 21MB)
-https://mc-public.yynews.com.cn/18256496310088_hd.mp4?width=1280&height=720&isVertical=0&fsize=22230272&duration=63.0
-#EXTINF:-1 tvg-id="YY-28b617293771" tvg-name="我市西蓝花进入采收旺季" group-title="余姚 · 点播",我市西蓝花进入采收旺季 (2:04, 40MB)
-https://mc-public.yynews.com.cn/18256493255048_hd.mp4?width=1280&height=720&isVertical=0&fsize=41520911&duration=124.0
