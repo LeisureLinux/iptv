@@ -10,6 +10,8 @@
 
 
 # ===== Reuters World News =====
+#EXTINF:-1 tvg-id="PC-5194c528db78" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-19] Luigi Mangione， Rubio moves to deport Somali refugees and AI squeezes young workers
+https://pdst.fm/e/traffic.megaphone.fm/THRH8113970538.mp3
 #EXTINF:-1 tvg-id="PC-f21c032b6bc6" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-19] Mangione sentenced， Chef 'Jacky' funeral， 'Dunesday' (Updated)
 https://pdst.fm/e/traffic.megaphone.fm/THRH3110665782.mp3
 #EXTINF:-1 tvg-id="PC-40e692547f62" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-17] Congress overrides Trump's Epstein veto， Lutnick grilled， TikTok fine (Updated)
@@ -32,8 +34,6 @@ https://pdst.fm/e/traffic.megaphone.fm/THRH2237438513.mp3
 https://pdst.fm/e/traffic.megaphone.fm/THRH5032881446.mp3
 #EXTINF:-1 tvg-id="PC-37440ec7a738" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-08] AOC Senate bid， Germany's far right， Trump's arch plan (Updated)
 https://pdst.fm/e/traffic.megaphone.fm/THRH7333699955.mp3
-#EXTINF:-1 tvg-id="PC-e032718244cb" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-07] Tesla and SpaceX， Eisenkot government， Golden Globe nominations (Updated)
-https://pdst.fm/e/traffic.megaphone.fm/THRH6878612833.mp3
 
 # ===== WSJ The Journal =====
 #EXTINF:-1 tvg-id="PC-c745b17fc388" tvg-name="WSJ The Journal" group-title="播客 · WSJ 华尔街日报",WSJ The Journal: [2026-12-18] China， Chips and Howard Lutnick
@@ -62,6 +62,8 @@ https://pdst.fm/e/traffic.megaphone.fm/WSJ1430249812.mp3
 https://pdst.fm/e/traffic.megaphone.fm/WSJ7465099142.mp3
 
 # ===== WSJ What's News =====
+#EXTINF:-1 tvg-id="PC-f44af3681642" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-19] The Movies Actually Worth Your Time This 2026 Holiday Season
+https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/66e5bf80-cdae-461a-a42d-22fb2d71db42/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=66e5bf80-cdae-461a-a42d-22fb2d71db42&feed=BA5QWI2p
 #EXTINF:-1 tvg-id="PC-e27c182c4fd4" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-18] Luigi Mangione Sentenced to 35 Years in Prison
 https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/99a9d04e-f699-4e8e-b1bd-39ead4661460/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=99a9d04e-f699-4e8e-b1bd-39ead4661460&feed=BA5QWI2p
 #EXTINF:-1 tvg-id="PC-88eef179f5c4" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-18] Cyberattacks Are Knocking Out State Unemployment Systems
@@ -84,8 +86,6 @@ https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episod
 https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/b393940e-3b2a-4ab0-a9fb-4bff57f855fc/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=b393940e-3b2a-4ab0-a9fb-4bff57f855fc&feed=BA5QWI2p
 #EXTINF:-1 tvg-id="PC-9fc4667efc19" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-13] A New Era Is Coming for Psychedelic Drugs
 https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/3a7c2304-83fe-467b-ada8-5b8ddf32e607/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=3a7c2304-83fe-467b-ada8-5b8ddf32e607&feed=BA5QWI2p
-#EXTINF:-1 tvg-id="PC-972541931daa" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-12] What’s News in Markets: Nvidia’s Rut， Musk’s Failed Mega Merger， Amazon vs. Mamdani
-https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/bd0d3f8e-64ac-4538-9c3a-1b7ba59b6bda/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=bd0d3f8e-64ac-4538-9c3a-1b7ba59b6bda&feed=BA5QWI2p
 
 # ===== WSJ Tech News Briefing =====
 #EXTINF:-1 tvg-id="PC-6154682ae9bf" tvg-name="WSJ Tech News Briefing" group-title="播客 · WSJ 华尔街日报",WSJ Tech News Briefing: [2026-12-18] Why Finding a Job Feels Impossible in the AI Era
@@ -218,6 +218,8 @@ https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu
 https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/84bd57a3-7784-4f39-9716-b50d01106c9e/audio.mp3?utm_source=Podcast&in_playlist=982f5071-765c-403d-969d-ae27003a8d83
 
 # ===== Bloomberg Surveillance =====
+#EXTINF:-1 tvg-id="PC-589958afceb1" tvg-name="Bloomberg Surveillance" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Surveillance: [2026-12-19] Bloomberg Money: AI's Impact on Holiday Shopping; How Not To Get 'Shaken Out' Amid Volatility
+https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/1b0c2805-9805-43e6-9662-b4ab0110f413/42b078c9-a991-4419-9630-b524017aa367/audio.mp3?utm_source=Podcast&in_playlist=9739700c-72c3-4176-ae55-ae27003e2b96
 #EXTINF:-1 tvg-id="PC-63a71deeec13" tvg-name="Bloomberg Surveillance" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Surveillance: [2026-12-18] Bloomberg Surveillance TV: December 18th， 2026
 https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/8e704079-ca57-4eac-9741-ae27003e2b7f/de8833da-0e61-47bf-a5eb-b524011322ca/audio.mp3?utm_source=Podcast&in_playlist=9739700c-72c3-4176-ae55-ae27003e2b96
 #EXTINF:-1 tvg-id="PC-80a3f9b8fba7" tvg-name="Bloomberg Surveillance" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Surveillance: [2026-12-18] US Stock Rally Fades as Micron Tempers AI Optimism
@@ -240,8 +242,6 @@ https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu
 https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/8e704079-ca57-4eac-9741-ae27003e2b7f/5c2d1565-0514-48b8-baf2-b52000f3855f/audio.mp3?utm_source=Podcast&in_playlist=9739700c-72c3-4176-ae55-ae27003e2b96
 #EXTINF:-1 tvg-id="PC-19b1ed8ed1c4" tvg-name="Bloomberg Surveillance" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Surveillance: [2026-12-12] Chanos Warns of 'AI-Victims' Amid Nvidia Fallout; Private Credit's 'Reckoning'
 https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/1b0c2805-9805-43e6-9662-b4ab0110f413/225c009b-782c-4529-9d35-b51d01857792/audio.mp3?utm_source=Podcast&in_playlist=9739700c-72c3-4176-ae55-ae27003e2b96
-#EXTINF:-1 tvg-id="PC-23ed02bc20b4" tvg-name="Bloomberg Surveillance" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Surveillance: [2026-12-11] Bloomberg Surveillance TV: December 11th， 2026
-https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/8e704079-ca57-4eac-9741-ae27003e2b7f/492a9f47-b708-4996-917e-b51d011852a4/audio.mp3?utm_source=Podcast&in_playlist=9739700c-72c3-4176-ae55-ae27003e2b96
 
 # ===== The Economist: The Intelligence =====
 #EXTINF:-1 tvg-id="PC-6df476c3d2d0" tvg-name="The Economist: The Intelligence" group-title="播客 · The Economist 经济学人 [需代理]",The Economist: The Intelligence: [2026-12-18] The parent trap: jumping the queue at Disney
