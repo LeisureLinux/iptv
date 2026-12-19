@@ -10,7 +10,7 @@
 
 
 # ===== Reuters World News =====
-#EXTINF:-1 tvg-id="PC-f21c032b6bc6" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-18] Republican defiance， Lutnick's blame game， UK's House of Lords and 'Dunesday'
+#EXTINF:-1 tvg-id="PC-f21c032b6bc6" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-19] Mangione sentenced， Chef 'Jacky' funeral， 'Dunesday' (Updated)
 https://pdst.fm/e/traffic.megaphone.fm/THRH3110665782.mp3
 #EXTINF:-1 tvg-id="PC-40e692547f62" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-17] Congress overrides Trump's Epstein veto， Lutnick grilled， TikTok fine (Updated)
 https://pdst.fm/e/traffic.megaphone.fm/THRH5513705277.mp3
@@ -36,6 +36,8 @@ https://pdst.fm/e/traffic.megaphone.fm/THRH7333699955.mp3
 https://pdst.fm/e/traffic.megaphone.fm/THRH6878612833.mp3
 
 # ===== WSJ The Journal =====
+#EXTINF:-1 tvg-id="PC-c745b17fc388" tvg-name="WSJ The Journal" group-title="播客 · WSJ 华尔街日报",WSJ The Journal: [2026-12-18] China， Chips and Howard Lutnick
+https://pdst.fm/e/traffic.megaphone.fm/WSJ1417832027.mp3
 #EXTINF:-1 tvg-id="PC-fb0085acb623" tvg-name="WSJ The Journal" group-title="播客 · WSJ 华尔街日报",WSJ The Journal: [2026-12-17] Is This the Worst Job in America?
 https://pdst.fm/e/traffic.megaphone.fm/WSJ3845105531.mp3
 #EXTINF:-1 tvg-id="PC-291646dce03d" tvg-name="WSJ The Journal" group-title="播客 · WSJ 华尔街日报",WSJ The Journal: [2026-12-16] Google’s $1 Billion Settlement to Restrict AI for Kids
@@ -58,10 +60,10 @@ https://pdst.fm/e/traffic.megaphone.fm/WSJ9424700207.mp3
 https://pdst.fm/e/traffic.megaphone.fm/WSJ1430249812.mp3
 #EXTINF:-1 tvg-id="PC-6a3662dace30" tvg-name="WSJ The Journal" group-title="播客 · WSJ 华尔街日报",WSJ The Journal: [2026-12-03] War Has Changed. Can The Army Keep Up?
 https://pdst.fm/e/traffic.megaphone.fm/WSJ7465099142.mp3
-#EXTINF:-1 tvg-id="PC-bd646b1956b8" tvg-name="WSJ The Journal" group-title="播客 · WSJ 华尔街日报",WSJ The Journal: [2026-12-02] The Wisdom of Warren Buffett
-https://pdst.fm/e/traffic.megaphone.fm/WSJ8621026845.mp3
 
 # ===== WSJ What's News =====
+#EXTINF:-1 tvg-id="PC-e27c182c4fd4" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-18] Luigi Mangione Sentenced to 35 Years in Prison
+https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/99a9d04e-f699-4e8e-b1bd-39ead4661460/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=99a9d04e-f699-4e8e-b1bd-39ead4661460&feed=BA5QWI2p
 #EXTINF:-1 tvg-id="PC-88eef179f5c4" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-18] Cyberattacks Are Knocking Out State Unemployment Systems
 https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/23b1a759-a701-40c6-b029-5f17028d7df4/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=23b1a759-a701-40c6-b029-5f17028d7df4&feed=BA5QWI2p
 #EXTINF:-1 tvg-id="PC-4a3f65e31f78" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-17] Lutnick Blames Everyone Else for AI Chip Smuggling Lapses
@@ -84,8 +86,6 @@ https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episod
 https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/3a7c2304-83fe-467b-ada8-5b8ddf32e607/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=3a7c2304-83fe-467b-ada8-5b8ddf32e607&feed=BA5QWI2p
 #EXTINF:-1 tvg-id="PC-972541931daa" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-12] What’s News in Markets: Nvidia’s Rut， Musk’s Failed Mega Merger， Amazon vs. Mamdani
 https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/bd0d3f8e-64ac-4538-9c3a-1b7ba59b6bda/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=bd0d3f8e-64ac-4538-9c3a-1b7ba59b6bda&feed=BA5QWI2p
-#EXTINF:-1 tvg-id="PC-6b1840868e76" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-11] New York Is Confronting Amazon. Other Cities Want to Do It Too.
-https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/b7cdf6ba-aada-4f24-ab26-cba8848842a5/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=b7cdf6ba-aada-4f24-ab26-cba8848842a5&feed=BA5QWI2p
 
 # ===== WSJ Tech News Briefing =====
 #EXTINF:-1 tvg-id="PC-6154682ae9bf" tvg-name="WSJ Tech News Briefing" group-title="播客 · WSJ 华尔街日报",WSJ Tech News Briefing: [2026-12-18] Why Finding a Job Feels Impossible in the AI Era
@@ -296,6 +296,8 @@ https://sphinx.acast.com/p/open/s/d556eb54-6160-4c85-95f4-47d9f5216c49/a/theecon
 https://sphinx.acast.com/p/open/s/d556eb54-6160-4c85-95f4-47d9f5216c49/a/theeconomistallaudio/e/6b11a83dc67dfb838014b215/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=Sm5-VPLuhXX7m2q3BwckO5TX5jqXV1XYSzPO7JeLweM
 
 # ===== CNBC Mad Money =====
+#EXTINF:-1 tvg-id="PC-037082165ba1" tvg-name="CNBC Mad Money" group-title="播客 · CNBC",CNBC Mad Money: [2026-12-19] Mad Money w/ Jim Cramer 12/18/26
+https://mgln.ai/e/2/dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/9e7e94dd-0e87-46ac-9860-c63be80507ed/episodes/246eec11-8f40-47ee-8f19-d6ff163a95be/audio/128/default.mp3?aid=rss_feed&awCollectionId=9e7e94dd-0e87-46ac-9860-c63be80507ed&awEpisodeId=246eec11-8f40-47ee-8f19-d6ff163a95be&feed=TkQfZXMD
 #EXTINF:-1 tvg-id="PC-0068138c672c" tvg-name="CNBC Mad Money" group-title="播客 · CNBC",CNBC Mad Money: [2026-12-18] Cramer on Nvidia， Amazon's Breakout Potential， & the Challenges Facing Rideshare Companies
 https://mgln.ai/e/2/dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/9e7e94dd-0e87-46ac-9860-c63be80507ed/episodes/2812eb15-6ab3-4345-b9e0-b803b794a45d/audio/128/default.mp3?aid=rss_feed&awCollectionId=9e7e94dd-0e87-46ac-9860-c63be80507ed&awEpisodeId=2812eb15-6ab3-4345-b9e0-b803b794a45d&feed=TkQfZXMD
 #EXTINF:-1 tvg-id="PC-08131dfdb696" tvg-name="CNBC Mad Money" group-title="播客 · CNBC",CNBC Mad Money: [2026-12-17] Cramer on Anthropic's Post-IPO Gains & the Companies Profiting from AI
@@ -318,10 +320,10 @@ https://mgln.ai/e/2/dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/9e7e94
 https://mgln.ai/e/2/dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/9e7e94dd-0e87-46ac-9860-c63be80507ed/episodes/0f4d1e3a-586f-4ac9-a29f-5e0fd6188aa7/audio/128/default.mp3?aid=rss_feed&awCollectionId=9e7e94dd-0e87-46ac-9860-c63be80507ed&awEpisodeId=0f4d1e3a-586f-4ac9-a29f-5e0fd6188aa7&feed=TkQfZXMD
 #EXTINF:-1 tvg-id="PC-c82d9ae1d5c7" tvg-name="CNBC Mad Money" group-title="播客 · CNBC",CNBC Mad Money: [2026-12-04] Investing Suitability: Jim Cramer on Risk， Age and Stock Picking
 https://mgln.ai/e/2/dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/9e7e94dd-0e87-46ac-9860-c63be80507ed/episodes/360d9a95-b390-40d5-b50b-11ea70243d49/audio/128/default.mp3?aid=rss_feed&awCollectionId=9e7e94dd-0e87-46ac-9860-c63be80507ed&awEpisodeId=360d9a95-b390-40d5-b50b-11ea70243d49&feed=TkQfZXMD
-#EXTINF:-1 tvg-id="PC-690b1d592bdb" tvg-name="CNBC Mad Money" group-title="播客 · CNBC",CNBC Mad Money: [2026-12-03] Warren Buffett Lessons， CrowdStrike & Snowflake Earnings
-https://mgln.ai/e/2/dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/9e7e94dd-0e87-46ac-9860-c63be80507ed/episodes/410481f8-3f0a-41c6-a365-285e75925041/audio/128/default.mp3?aid=rss_feed&awCollectionId=9e7e94dd-0e87-46ac-9860-c63be80507ed&awEpisodeId=410481f8-3f0a-41c6-a365-285e75925041&feed=TkQfZXMD
 
 # ===== CNBC Fast Money =====
+#EXTINF:-1 tvg-id="PC-5ac507debe3f" tvg-name="CNBC Fast Money" group-title="播客 · CNBC",CNBC Fast Money: [2026-12-19] Stocks Rebound as Fed Rate Risk， AI CapEx and Nike Weigh
+https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/b7b89f33-e5b5-46a6-9e42-7f843e9567e5/episodes/92cb0a4e-4528-49a9-b823-beaa27375256/audio/128/default.mp3?aid=rss_feed&awCollectionId=b7b89f33-e5b5-46a6-9e42-7f843e9567e5&awEpisodeId=92cb0a4e-4528-49a9-b823-beaa27375256&feed=szW8tJ16
 #EXTINF:-1 tvg-id="PC-41692c930e7d" tvg-name="CNBC Fast Money" group-title="播客 · CNBC",CNBC Fast Money: [2026-12-17] Tech Rally， Micron Earnings， Nike Miss and Nvidia Scrutiny
 https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/b7b89f33-e5b5-46a6-9e42-7f843e9567e5/episodes/1af4bae7-8588-4aab-81c6-59852ac959b2/audio/128/default.mp3?aid=rss_feed&awCollectionId=b7b89f33-e5b5-46a6-9e42-7f843e9567e5&awEpisodeId=1af4bae7-8588-4aab-81c6-59852ac959b2&feed=szW8tJ16
 #EXTINF:-1 tvg-id="PC-46086e1e0129" tvg-name="CNBC Fast Money" group-title="播客 · CNBC",CNBC Fast Money: [2026-12-16] AI Sell-Off， Nike Earnings， Private Credit and 24-Hour Trading
@@ -344,10 +346,12 @@ https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/b7b89f33-e5b5-46a6
 https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/b7b89f33-e5b5-46a6-9e42-7f843e9567e5/episodes/aaf22a86-798d-4555-a4c8-3502b831cc2c/audio/128/default.mp3?aid=rss_feed&awCollectionId=b7b89f33-e5b5-46a6-9e42-7f843e9567e5&awEpisodeId=aaf22a86-798d-4555-a4c8-3502b831cc2c&feed=szW8tJ16
 #EXTINF:-1 tvg-id="PC-db36d4a378d7" tvg-name="CNBC Fast Money" group-title="播客 · CNBC",CNBC Fast Money: [2026-12-04] Nvidia Hearing， NSA AI Warning and Robinhood’s 24/7 Trading Push
 https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/b7b89f33-e5b5-46a6-9e42-7f843e9567e5/episodes/b81d2ff8-823e-4a66-9c7d-a1bafd0dade6/audio/128/default.mp3?aid=rss_feed&awCollectionId=b7b89f33-e5b5-46a6-9e42-7f843e9567e5&awEpisodeId=b81d2ff8-823e-4a66-9c7d-a1bafd0dade6&feed=szW8tJ16
-#EXTINF:-1 tvg-id="PC-be65de8cddcd" tvg-name="CNBC Fast Money" group-title="播客 · CNBC",CNBC Fast Money: [2026-12-03] NVIDIA Hearing Fallout， Salesforce Drop and Safety Trades
-https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/b7b89f33-e5b5-46a6-9e42-7f843e9567e5/episodes/3be0f242-8bc0-4bd5-a319-4cf7ef47587a/audio/128/default.mp3?aid=rss_feed&awCollectionId=b7b89f33-e5b5-46a6-9e42-7f843e9567e5&awEpisodeId=3be0f242-8bc0-4bd5-a319-4cf7ef47587a&feed=szW8tJ16
 
 # ===== CNBC Closing Bell =====
+#EXTINF:-1 tvg-id="PC-3c9494740fdd" tvg-name="CNBC Closing Bell" group-title="播客 · CNBC",CNBC Closing Bell: [2026-12-18] Market Rally， Fed Risks and AI Trade Outlook
+https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/d13412e5-373f-49ef-b0d3-745a4f74427f/episodes/febbc70a-e758-4316-8de5-61d1ed454c91/audio/128/default.mp3?aid=rss_feed&awCollectionId=d13412e5-373f-49ef-b0d3-745a4f74427f&awEpisodeId=febbc70a-e758-4316-8de5-61d1ed454c91&feed=Nh1wIaXT
+#EXTINF:-1 tvg-id="PC-d21ccb913f1c" tvg-name="CNBC Closing Bell" group-title="播客 · CNBC",CNBC Closing Bell: [2026-12-18] Fed Hawkishness， AI Capex and the 2027 Market Playbook
+https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/d13412e5-373f-49ef-b0d3-745a4f74427f/episodes/53192da9-3d4f-4eb8-a792-e26e86757de4/audio/128/default.mp3?aid=rss_feed&awCollectionId=d13412e5-373f-49ef-b0d3-745a4f74427f&awEpisodeId=53192da9-3d4f-4eb8-a792-e26e86757de4&feed=Nh1wIaXT
 #EXTINF:-1 tvg-id="PC-fe95fa734736" tvg-name="CNBC Closing Bell" group-title="播客 · CNBC",CNBC Closing Bell: [2026-12-17] Tech Rally， Micron Earnings and AI Chip Export Controls Shake Markets
 https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/d13412e5-373f-49ef-b0d3-745a4f74427f/episodes/2210a6b9-8ffb-4307-9432-b811f77a8c47/audio/128/default.mp3?aid=rss_feed&awCollectionId=d13412e5-373f-49ef-b0d3-745a4f74427f&awEpisodeId=2210a6b9-8ffb-4307-9432-b811f77a8c47&feed=Nh1wIaXT
 #EXTINF:-1 tvg-id="PC-9715251260bc" tvg-name="CNBC Closing Bell" group-title="播客 · CNBC",CNBC Closing Bell: [2026-12-17] Market Rebound， Fed Fears and the AI Trade Outlook
@@ -368,10 +372,6 @@ https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/d13412e5-373f-49ef
 https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/d13412e5-373f-49ef-b0d3-745a4f74427f/episodes/bf70e93c-58ff-4cd2-a252-58739347e444/audio/128/default.mp3?aid=rss_feed&awCollectionId=d13412e5-373f-49ef-b0d3-745a4f74427f&awEpisodeId=bf70e93c-58ff-4cd2-a252-58739347e444&feed=Nh1wIaXT
 #EXTINF:-1 tvg-id="PC-ae82f25910c6" tvg-name="CNBC Closing Bell" group-title="播客 · CNBC",CNBC Closing Bell: [2026-12-11] Fed Collar， Oil Sell-Off， Cyber Risk and AI Market Stress in 2027
 https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/d13412e5-373f-49ef-b0d3-745a4f74427f/episodes/f74a4f7a-c481-40f7-aee5-b06792377fa2/audio/128/default.mp3?aid=rss_feed&awCollectionId=d13412e5-373f-49ef-b0d3-745a4f74427f&awEpisodeId=f74a4f7a-c481-40f7-aee5-b06792377fa2&feed=Nh1wIaXT
-#EXTINF:-1 tvg-id="PC-85ef009d8ee7" tvg-name="CNBC Closing Bell" group-title="播客 · CNBC",CNBC Closing Bell: [2026-12-10] Stock Sell-Off Deepens as AI Debt Fears Hit Nvidia， Banks and Industrials
-https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/d13412e5-373f-49ef-b0d3-745a4f74427f/episodes/7da6359f-66a1-4c68-9f82-eeb55d9fb474/audio/128/default.mp3?aid=rss_feed&awCollectionId=d13412e5-373f-49ef-b0d3-745a4f74427f&awEpisodeId=7da6359f-66a1-4c68-9f82-eeb55d9fb474&feed=Nh1wIaXT
-#EXTINF:-1 tvg-id="PC-2a3c2e92e600" tvg-name="CNBC Closing Bell" group-title="播客 · CNBC",CNBC Closing Bell: [2026-12-10] Stocks Slide on Fed， CPI and AI Data Center Worries
-https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/d13412e5-373f-49ef-b0d3-745a4f74427f/episodes/9a586519-5309-4314-9a2c-e40ba1e01c67/audio/128/default.mp3?aid=rss_feed&awCollectionId=d13412e5-373f-49ef-b0d3-745a4f74427f&awEpisodeId=9a586519-5309-4314-9a2c-e40ba1e01c67&feed=Nh1wIaXT
 
 # ===== CNBC Power Lunch =====
 #EXTINF:-1 tvg-id="PC-a68ba13a7605" tvg-name="CNBC Power Lunch" group-title="播客 · CNBC",CNBC Power Lunch: [2026-12-17] Nvidia Rally， Amazon Delivery Fight and AI Credit Squeeze
