@@ -6,6 +6,8 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-c1faeb32722e" tvg-name="大隐镇：产业文旅齐发力 奏响共富交响曲" group-title="余姚 · 点播",大隐镇：产业文旅齐发力 奏响共富交响曲 (2:56, 62MB)
+https://mc-public.yynews.com.cn/18286071381252_hd.mp4?width=1280&height=720&isVertical=0&fsize=65319225&duration=176.0
 #EXTINF:-1 tvg-id="YY-e6a95f0cf6c3" tvg-name="一周新闻回顾" group-title="余姚 · 点播",一周新闻回顾 (3:46, 106MB)
 https://mc-public.yynews.com.cn/18278822451144_or.mp4?width=1920&height=1080&isVertical=0&fsize=111445515&duration=226.0
 #EXTINF:-1 tvg-id="YY-cc3e365b86de" tvg-name="市公安局交管大队加强山区道路巡查" group-title="余姚 · 点播",市公安局交管大队加强山区道路巡查 (1:23, 41MB)
@@ -44,5 +46,3 @@ https://mc-public.yynews.com.cn/18267581018052_hd.mp4?width=1280&height=720&isVe
 https://mc-public.yynews.com.cn/18267573873928_hd.mp4?width=1280&height=720&isVertical=0&fsize=47669002&duration=143.0
 #EXTINF:-1 tvg-id="YY-7cdbd9b39a2b" tvg-name="市领导参加市人大代表换届选举投票" group-title="余姚 · 点播",市领导参加市人大代表换届选举投票 (1:04, 21MB)
 https://mc-public.yynews.com.cn/18267569414472_hd.mp4?width=1280&height=720&isVertical=0&fsize=21527612&duration=64.0
-#EXTINF:-1 tvg-id="YY-bc23c9107646" tvg-name="管道天然气工业公建用户扩面提质" group-title="余姚 · 点播",管道天然气工业公建用户扩面提质 (1:35, 31MB)
-https://mc-public.yynews.com.cn/18262097046664_hd.mp4?width=1280&height=720&isVertical=0&fsize=32948933&duration=95.0
