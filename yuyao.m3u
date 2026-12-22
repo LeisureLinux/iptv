@@ -6,8 +6,20 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
-#EXTINF:-1 tvg-id="YY-c1faeb32722e" tvg-name="大隐镇：产业文旅齐发力 奏响共富交响曲" group-title="余姚 · 点播",大隐镇：产业文旅齐发力 奏响共富交响曲 (2:56, 62MB)
-https://mc-public.yynews.com.cn/18286071381252_hd.mp4?width=1280&height=720&isVertical=0&fsize=65319225&duration=176.0
+#EXTINF:-1 tvg-id="YY-8668f3fab332" tvg-name="高速断电不报警 司机徒手推车险象环生" group-title="余姚 · 点播",高速断电不报警 司机徒手推车险象环生 (1:20, 26MB)
+https://mc-public.yynews.com.cn/18289715992004_hd.mp4?width=1280&height=720&isVertical=0&fsize=27683303&duration=80.0
+#EXTINF:-1 tvg-id="YY-ab42d0f6a21d" tvg-name="余姚队客场憾负象山队" group-title="余姚 · 点播",余姚队客场憾负象山队 (1:53, 38MB)
+https://mc-public.yynews.com.cn/18289712090888_hd.mp4?width=1280&height=720&isVertical=0&fsize=39681834&duration=113.0
+#EXTINF:-1 tvg-id="YY-07373db32a17" tvg-name="《阳明诗赋编年笺证》新书推介会举行" group-title="余姚 · 点播",《阳明诗赋编年笺证》新书推介会举行 (1:18, 25MB)
+https://mc-public.yynews.com.cn/18289706006916_hd.mp4?width=1280&height=720&isVertical=0&fsize=26284682&duration=78.0
+#EXTINF:-1 tvg-id="YY-89c3070222a2" tvg-name="“文润浙疆在宁波遇见龟兹”甬库文化交流巡演走进余姚" group-title="余姚 · 点播",“文润浙疆在宁波遇见龟兹”甬库文化交流巡演走进余姚 (1:38, 32MB)
+https://mc-public.yynews.com.cn/18289698968584_hd.mp4?width=1280&height=720&isVertical=0&fsize=33551427&duration=98.0
+#EXTINF:-1 tvg-id="YY-5525c88abb7d" tvg-name="供电部门多轮特巡保用电" group-title="余姚 · 点播",供电部门多轮特巡保用电 (1:23, 28MB)
+https://mc-public.yynews.com.cn/18289694130824_hd.mp4?width=1280&height=720&isVertical=0&fsize=29833142&duration=83.0
+#EXTINF:-1 tvg-id="YY-296b3cf1a021" tvg-name="交通部门全力做好除雪保畅通工作" group-title="余姚 · 点播",交通部门全力做好除雪保畅通工作 (1:33, 29MB)
+https://mc-public.yynews.com.cn/18289690546376_hd.mp4?width=1280&height=720&isVertical=0&fsize=30701357&duration=93.0
+#EXTINF:-1 tvg-id="YY-aad2c6cf51ac" tvg-name="四明山区迎来强降雪 部分道路实施封道管控" group-title="余姚 · 点播",四明山区迎来强降雪 部分道路实施封道管控 (1:26, 28MB)
+https://mc-public.yynews.com.cn/18289685312264_hd.mp4?width=1280&height=720&isVertical=0&fsize=29786539&duration=86.0
 #EXTINF:-1 tvg-id="YY-e6a95f0cf6c3" tvg-name="一周新闻回顾" group-title="余姚 · 点播",一周新闻回顾 (3:46, 106MB)
 https://mc-public.yynews.com.cn/18278822451144_or.mp4?width=1920&height=1080&isVertical=0&fsize=111445515&duration=226.0
 #EXTINF:-1 tvg-id="YY-cc3e365b86de" tvg-name="市公安局交管大队加强山区道路巡查" group-title="余姚 · 点播",市公安局交管大队加强山区道路巡查 (1:23, 41MB)
@@ -30,19 +42,3 @@ https://mc-public.yynews.com.cn/18273218915652_or.mp4?width=1920&height=1080&isV
 https://mc-public.yynews.com.cn/18273218019464_or.mp4?width=1920&height=1080&isVertical=0&fsize=52113223&duration=104.0
 #EXTINF:-1 tvg-id="YY-2deec6529201" tvg-name="黄家埠镇：盘活低效存量地 激活发展新动能 工业用地二次开发冲刺“全年红”" group-title="余姚 · 点播",黄家埠镇：盘活低效存量地 激活发展新动能 工业用地二次开发冲刺“全年红” (2:56, 84MB)
 https://mc-public.yynews.com.cn/18273217483528_or.mp4?width=1920&height=1080&isVertical=0&fsize=87899892&duration=176.0
-#EXTINF:-1 tvg-id="YY-592e2f102573" tvg-name="全市人大工作务虚会召开" group-title="余姚 · 点播",全市人大工作务虚会召开 (3:12, 90MB)
-https://mc-public.yynews.com.cn/18273216941064_or.mp4?width=1920&height=1080&isVertical=0&fsize=94846564&duration=192.0
-#EXTINF:-1 tvg-id="YY-911ebd9b41c3" tvg-name="沃勇特检查企业安全生产工作" group-title="余姚 · 点播",沃勇特检查企业安全生产工作 (2:17, 67MB)
-https://mc-public.yynews.com.cn/18273216195908_or.mp4?width=1920&height=1080&isVertical=0&fsize=70596584&duration=137.0
-#EXTINF:-1 tvg-id="YY-6dfff17d2d70" tvg-name="女孩手指被卡 消防紧急处置" group-title="余姚 · 点播",女孩手指被卡 消防紧急处置 (1:05, 21MB)
-https://mc-public.yynews.com.cn/18267595791880_hd.mp4?width=1280&height=720&isVertical=0&fsize=21986746&duration=65.0
-#EXTINF:-1 tvg-id="YY-55c864a03928" tvg-name="中医支招冬季养生" group-title="余姚 · 点播",中医支招冬季养生 (1:57, 39MB)
-https://mc-public.yynews.com.cn/18267593865796_hd.mp4?width=1280&height=720&isVertical=0&fsize=40734171&duration=117.0
-#EXTINF:-1 tvg-id="YY-839be53cde15" tvg-name="昭觉学子直播推介家乡好物" group-title="余姚 · 点播",昭觉学子直播推介家乡好物 (2:13, 45MB)
-https://mc-public.yynews.com.cn/18267588981512_hd.mp4?width=1280&height=720&isVertical=0&fsize=47416022&duration=133.0
-#EXTINF:-1 tvg-id="YY-5d9782287dbe" tvg-name="深耕沃野绘新卷 乡村蝶变焕新颜" group-title="余姚 · 点播",深耕沃野绘新卷 乡村蝶变焕新颜 (3:46, 74MB)
-https://mc-public.yynews.com.cn/18267581018052_hd.mp4?width=1280&height=720&isVertical=0&fsize=77097418&duration=226.0
-#EXTINF:-1 tvg-id="YY-4bf8e8ac0392" tvg-name="沃勇特走访调研我市部分智能物联产业链企业" group-title="余姚 · 点播",沃勇特走访调研我市部分智能物联产业链企业 (2:23, 45MB)
-https://mc-public.yynews.com.cn/18267573873928_hd.mp4?width=1280&height=720&isVertical=0&fsize=47669002&duration=143.0
-#EXTINF:-1 tvg-id="YY-7cdbd9b39a2b" tvg-name="市领导参加市人大代表换届选举投票" group-title="余姚 · 点播",市领导参加市人大代表换届选举投票 (1:04, 21MB)
-https://mc-public.yynews.com.cn/18267569414472_hd.mp4?width=1280&height=720&isVertical=0&fsize=21527612&duration=64.0
