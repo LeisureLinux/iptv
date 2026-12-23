@@ -6,6 +6,16 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-7518ed38d668" tvg-name="88件“城市好礼”亮相梨洲文献馆" group-title="余姚 · 点播",88件“城市好礼”亮相梨洲文献馆 (1:43, 32MB)
+https://mc-public.yynews.com.cn/18295230784008_hd.mp4?width=1280&height=720&isVertical=0&fsize=33835318&duration=103.0
+#EXTINF:-1 tvg-id="YY-e32a7be2f7e8" tvg-name="系列报道《五彩梁弄建设》（一）：红脉铸魂 根深致远" group-title="余姚 · 点播",系列报道《五彩梁弄建设》（一）：红脉铸魂 根深致远 (4:00, 76MB)
+https://mc-public.yynews.com.cn/18295228923464_hd.mp4?width=1280&height=720&isVertical=0&fsize=79783020&duration=240.0
+#EXTINF:-1 tvg-id="YY-4fc1593e5f08" tvg-name="深化全域旅游 建设“余山姚水名城”" group-title="余姚 · 点播",深化全域旅游 建设“余山姚水名城” (2:51, 58MB)
+https://mc-public.yynews.com.cn/18295227000004_hd.mp4?width=1280&height=720&isVertical=0&fsize=61064447&duration=171.0
+#EXTINF:-1 tvg-id="YY-6edebad4172e" tvg-name="市人大常委会召开工作报告意见征求座谈会" group-title="余姚 · 点播",市人大常委会召开工作报告意见征求座谈会 (2:26, 49MB)
+https://mc-public.yynews.com.cn/18295225106244_hd.mp4?width=1280&height=720&isVertical=0&fsize=51774287&duration=146.0
+#EXTINF:-1 tvg-id="YY-33771a537b91" tvg-name="市政府举行第72次常务会议" group-title="余姚 · 点播",市政府举行第72次常务会议 (2:54, 52MB)
+https://mc-public.yynews.com.cn/18295218850696_hd.mp4?width=1280&height=720&isVertical=0&fsize=54185138&duration=174.0
 #EXTINF:-1 tvg-id="YY-8668f3fab332" tvg-name="高速断电不报警 司机徒手推车险象环生" group-title="余姚 · 点播",高速断电不报警 司机徒手推车险象环生 (1:20, 26MB)
 https://mc-public.yynews.com.cn/18289715992004_hd.mp4?width=1280&height=720&isVertical=0&fsize=27683303&duration=80.0
 #EXTINF:-1 tvg-id="YY-ab42d0f6a21d" tvg-name="余姚队客场憾负象山队" group-title="余姚 · 点播",余姚队客场憾负象山队 (1:53, 38MB)
@@ -32,13 +42,3 @@ https://mc-public.yynews.com.cn/18278805987080_or.mp4?width=1920&height=1080&isV
 https://mc-public.yynews.com.cn/18278773436676_or.mp4?width=1920&height=1080&isVertical=0&fsize=72828040&duration=146.0
 #EXTINF:-1 tvg-id="YY-e617c8b84c22" tvg-name="市委广泛征求对市第十七次党代会报告的意见建议" group-title="余姚 · 点播",市委广泛征求对市第十七次党代会报告的意见建议 (2:21, 68MB)
 https://mc-public.yynews.com.cn/18278755352712_or.mp4?width=1920&height=1080&isVertical=0&fsize=71186690&duration=141.0
-#EXTINF:-1 tvg-id="YY-f992d05aa52b" tvg-name="市天然气公司完成年度燃气用户入户安检" group-title="余姚 · 点播",市天然气公司完成年度燃气用户入户安检 (0:47, 23MB)
-https://mc-public.yynews.com.cn/18273219849096_or.mp4?width=1920&height=1080&isVertical=0&fsize=24309906&duration=47.0
-#EXTINF:-1 tvg-id="YY-805ad9f36c83" tvg-name="市中医医院90后医师全国大赛获奖" group-title="余姚 · 点播",市中医医院90后医师全国大赛获奖 (1:57, 56MB)
-https://mc-public.yynews.com.cn/18273219397316_or.mp4?width=1920&height=1080&isVertical=0&fsize=58751484&duration=117.0
-#EXTINF:-1 tvg-id="YY-d7f9502e6d9c" tvg-name="下周晴好天气将上线" group-title="余姚 · 点播",下周晴好天气将上线 (0:50, 22MB)
-https://mc-public.yynews.com.cn/18273218915652_or.mp4?width=1920&height=1080&isVertical=0&fsize=23459293&duration=50.0
-#EXTINF:-1 tvg-id="YY-e0051009aa2a" tvg-name="228国道余姚南北两段工程建设同步推进" group-title="余姚 · 点播",228国道余姚南北两段工程建设同步推进 (1:44, 50MB)
-https://mc-public.yynews.com.cn/18273218019464_or.mp4?width=1920&height=1080&isVertical=0&fsize=52113223&duration=104.0
-#EXTINF:-1 tvg-id="YY-2deec6529201" tvg-name="黄家埠镇：盘活低效存量地 激活发展新动能 工业用地二次开发冲刺“全年红”" group-title="余姚 · 点播",黄家埠镇：盘活低效存量地 激活发展新动能 工业用地二次开发冲刺“全年红” (2:56, 84MB)
-https://mc-public.yynews.com.cn/18273217483528_or.mp4?width=1920&height=1080&isVertical=0&fsize=87899892&duration=176.0
