@@ -6,6 +6,8 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-d3b4216c9e6a" tvg-name="大岚镇：“产村融合”激活全域增收 奋力打造“缩差共富”山区样板" group-title="余姚 · 点播",大岚镇：“产村融合”激活全域增收 奋力打造“缩差共富”山区样板 (2:43, 51MB)
+https://mc-public.yynews.com.cn/18297452079620_hd.mp4?width=1280&height=720&isVertical=0&fsize=53824668&duration=163.0
 #EXTINF:-1 tvg-id="YY-7518ed38d668" tvg-name="88件“城市好礼”亮相梨洲文献馆" group-title="余姚 · 点播",88件“城市好礼”亮相梨洲文献馆 (1:43, 32MB)
 https://mc-public.yynews.com.cn/18295230784008_hd.mp4?width=1280&height=720&isVertical=0&fsize=33835318&duration=103.0
 #EXTINF:-1 tvg-id="YY-e32a7be2f7e8" tvg-name="系列报道《五彩梁弄建设》（一）：红脉铸魂 根深致远" group-title="余姚 · 点播",系列报道《五彩梁弄建设》（一）：红脉铸魂 根深致远 (4:00, 76MB)
@@ -40,5 +42,3 @@ https://mc-public.yynews.com.cn/18278814289988_or.mp4?width=1920&height=1080&isV
 https://mc-public.yynews.com.cn/18278805987080_or.mp4?width=1920&height=1080&isVertical=0&fsize=85571723&duration=171.0
 #EXTINF:-1 tvg-id="YY-24c86863e526" tvg-name="红蓝机械：设备升级释产能 创新壁炉拓市场" group-title="余姚 · 点播",红蓝机械：设备升级释产能 创新壁炉拓市场 (2:26, 69MB)
 https://mc-public.yynews.com.cn/18278773436676_or.mp4?width=1920&height=1080&isVertical=0&fsize=72828040&duration=146.0
-#EXTINF:-1 tvg-id="YY-e617c8b84c22" tvg-name="市委广泛征求对市第十七次党代会报告的意见建议" group-title="余姚 · 点播",市委广泛征求对市第十七次党代会报告的意见建议 (2:21, 68MB)
-https://mc-public.yynews.com.cn/18278755352712_or.mp4?width=1920&height=1080&isVertical=0&fsize=71186690&duration=141.0
