@@ -6,6 +6,20 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-97ad90d634f0" tvg-name="树木涂白过冬 防冻防虫两不误" group-title="余姚 · 点播",树木涂白过冬 防冻防虫两不误 (0:44, 14MB)
+https://mc-public.yynews.com.cn/18306334165576_hd.mp4?width=1280&height=720&isVertical=0&fsize=14769878&duration=44.0
+#EXTINF:-1 tvg-id="YY-b5235e0fa185" tvg-name="黄映：一只油盐麦果 传承乡土味道" group-title="余姚 · 点播",黄映：一只油盐麦果 传承乡土味道 (1:54, 36MB)
+https://mc-public.yynews.com.cn/18306330776392_hd.mp4?width=1280&height=720&isVertical=0&fsize=37585228&duration=114.0
+#EXTINF:-1 tvg-id="YY-aae4e4db4fc6" tvg-name="四明山国家森林公园入选省级雾凇观赏地" group-title="余姚 · 点播",四明山国家森林公园入选省级雾凇观赏地 (1:14, 23MB)
+https://mc-public.yynews.com.cn/18306326629956_hd.mp4?width=1280&height=720&isVertical=0&fsize=24624854&duration=74.0
+#EXTINF:-1 tvg-id="YY-647df8093329" tvg-name="“共同富裕·幸福余姚”民生实事成果新闻发布会举行" group-title="余姚 · 点播",“共同富裕·幸福余姚”民生实事成果新闻发布会举行 (2:01, 40MB)
+https://mc-public.yynews.com.cn/18306308959880_hd.mp4?width=1280&height=720&isVertical=0&fsize=41928272&duration=121.0
+#EXTINF:-1 tvg-id="YY-7440fc668485" tvg-name="系列报道《五彩梁弄建设》（三）：金脉绵延 共富成链" group-title="余姚 · 点播",系列报道《五彩梁弄建设》（三）：金脉绵延 共富成链 (2:49, 53MB)
+https://mc-public.yynews.com.cn/18306307960068_hd.mp4?width=1280&height=720&isVertical=0&fsize=55747303&duration=169.0
+#EXTINF:-1 tvg-id="YY-5e6094243664" tvg-name="党旗领航强根基 红土铸魂促发展" group-title="余姚 · 点播",党旗领航强根基 红土铸魂促发展 (3:19, 65MB)
+https://mc-public.yynews.com.cn/18306300079880_hd.mp4?width=1280&height=720&isVertical=0&fsize=67649839&duration=199.0
+#EXTINF:-1 tvg-id="YY-004359273134" tvg-name="市委理论学习中心组举行学习会" group-title="余姚 · 点播",市委理论学习中心组举行学习会 (1:55, 38MB)
+https://mc-public.yynews.com.cn/18306295108232_hd.mp4?width=1280&height=720&isVertical=0&fsize=39662304&duration=115.0
 #EXTINF:-1 tvg-id="YY-64b42a692e95" tvg-name="玻璃门突发爆裂 消防及时处置" group-title="余姚 · 点播",玻璃门突发爆裂 消防及时处置 (0:47, 16MB)
 https://mc-public.yynews.com.cn/18300768354756_hd.mp4?width=1280&height=720&isVertical=0&fsize=16497148&duration=47.0
 #EXTINF:-1 tvg-id="YY-e4584d6ade53" tvg-name="陆曙天：匠心传技 让非遗灯工“触手可及”" group-title="余姚 · 点播",陆曙天：匠心传技 让非遗灯工“触手可及” (1:42, 32MB)
@@ -32,17 +46,3 @@ https://mc-public.yynews.com.cn/18295225106244_hd.mp4?width=1280&height=720&isVe
 https://mc-public.yynews.com.cn/18295218850696_hd.mp4?width=1280&height=720&isVertical=0&fsize=54185138&duration=174.0
 #EXTINF:-1 tvg-id="YY-8668f3fab332" tvg-name="高速断电不报警 司机徒手推车险象环生" group-title="余姚 · 点播",高速断电不报警 司机徒手推车险象环生 (1:20, 26MB)
 https://mc-public.yynews.com.cn/18289715992004_hd.mp4?width=1280&height=720&isVertical=0&fsize=27683303&duration=80.0
-#EXTINF:-1 tvg-id="YY-ab42d0f6a21d" tvg-name="余姚队客场憾负象山队" group-title="余姚 · 点播",余姚队客场憾负象山队 (1:53, 38MB)
-https://mc-public.yynews.com.cn/18289712090888_hd.mp4?width=1280&height=720&isVertical=0&fsize=39681834&duration=113.0
-#EXTINF:-1 tvg-id="YY-07373db32a17" tvg-name="《阳明诗赋编年笺证》新书推介会举行" group-title="余姚 · 点播",《阳明诗赋编年笺证》新书推介会举行 (1:18, 25MB)
-https://mc-public.yynews.com.cn/18289706006916_hd.mp4?width=1280&height=720&isVertical=0&fsize=26284682&duration=78.0
-#EXTINF:-1 tvg-id="YY-89c3070222a2" tvg-name="“文润浙疆在宁波遇见龟兹”甬库文化交流巡演走进余姚" group-title="余姚 · 点播",“文润浙疆在宁波遇见龟兹”甬库文化交流巡演走进余姚 (1:38, 32MB)
-https://mc-public.yynews.com.cn/18289698968584_hd.mp4?width=1280&height=720&isVertical=0&fsize=33551427&duration=98.0
-#EXTINF:-1 tvg-id="YY-5525c88abb7d" tvg-name="供电部门多轮特巡保用电" group-title="余姚 · 点播",供电部门多轮特巡保用电 (1:23, 28MB)
-https://mc-public.yynews.com.cn/18289694130824_hd.mp4?width=1280&height=720&isVertical=0&fsize=29833142&duration=83.0
-#EXTINF:-1 tvg-id="YY-296b3cf1a021" tvg-name="交通部门全力做好除雪保畅通工作" group-title="余姚 · 点播",交通部门全力做好除雪保畅通工作 (1:33, 29MB)
-https://mc-public.yynews.com.cn/18289690546376_hd.mp4?width=1280&height=720&isVertical=0&fsize=30701357&duration=93.0
-#EXTINF:-1 tvg-id="YY-aad2c6cf51ac" tvg-name="四明山区迎来强降雪 部分道路实施封道管控" group-title="余姚 · 点播",四明山区迎来强降雪 部分道路实施封道管控 (1:26, 28MB)
-https://mc-public.yynews.com.cn/18289685312264_hd.mp4?width=1280&height=720&isVertical=0&fsize=29786539&duration=86.0
-#EXTINF:-1 tvg-id="YY-c1faeb32722e" tvg-name="大隐镇：产业文旅齐发力 奏响共富交响曲" group-title="余姚 · 点播",大隐镇：产业文旅齐发力 奏响共富交响曲 (2:56, 60MB)
-https://mc-public.yynews.com.cn/18289680146888_hd.mp4?width=1280&height=720&isVertical=0&fsize=62441500&duration=176.0
