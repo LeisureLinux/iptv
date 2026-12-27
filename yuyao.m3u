@@ -6,6 +6,18 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-fec256b92cb9" tvg-name="一男一女超市内多次逃单被抓" group-title="余姚 · 点播",一男一女超市内多次逃单被抓 (1:16, 25MB)
+https://mc-public.yynews.com.cn/18317541351428_hd.mp4?width=1280&height=720&isVertical=0&fsize=26424481&duration=76.0
+#EXTINF:-1 tvg-id="YY-d23d51cf6fd0" tvg-name="我市中职教师在2026年中等职业学校教师教学设计交流活动中喜获佳绩" group-title="余姚 · 点播",我市中职教师在2026年中等职业学校教师教学设计交流活动中喜获佳绩 (0:51, 15MB)
+https://mc-public.yynews.com.cn/18317533981256_hd.mp4?width=1280&height=720&isVertical=0&fsize=16128137&duration=51.0
+#EXTINF:-1 tvg-id="YY-e6a95f0cf6c3" tvg-name="一周新闻回顾" group-title="余姚 · 点播",一周新闻回顾 (3:04, 61MB)
+https://mc-public.yynews.com.cn/18317528241032_hd.mp4?width=1280&height=720&isVertical=0&fsize=63914348&duration=184.0
+#EXTINF:-1 tvg-id="YY-4a43ea089bca" tvg-name="系列报道《五彩梁弄建设》(五)：蓝脉长流 岸有新为" group-title="余姚 · 点播",系列报道《五彩梁弄建设》(五)：蓝脉长流 岸有新为 (2:45, 56MB)
+https://mc-public.yynews.com.cn/18317506782536_hd.mp4?width=1280&height=720&isVertical=0&fsize=58315936&duration=165.0
+#EXTINF:-1 tvg-id="YY-8f2c09a5d734" tvg-name="市十八届人大常委会举行第三十九次会议" group-title="余姚 · 点播",市十八届人大常委会举行第三十九次会议 (3:22, 65MB)
+https://mc-public.yynews.com.cn/18317498339080_hd.mp4?width=1280&height=720&isVertical=0&fsize=68578730&duration=202.0
+#EXTINF:-1 tvg-id="YY-ac5c3c0870dc" tvg-name="市委十六届十二次全体会议举行" group-title="余姚 · 点播",市委十六届十二次全体会议举行 (2:10, 42MB)
+https://mc-public.yynews.com.cn/18317488934980_hd.mp4?width=1280&height=720&isVertical=0&fsize=43926000&duration=130.0
 #EXTINF:-1 tvg-id="YY-931872dd5361" tvg-name="儿童反锁被困屋内 消防施救化险为夷" group-title="余姚 · 点播",儿童反锁被困屋内 消防施救化险为夷 (1:18, 25MB)
 https://mc-public.yynews.com.cn/18312992875656_hd.mp4?width=1280&height=720&isVertical=0&fsize=26098294&duration=78.0
 #EXTINF:-1 tvg-id="YY-ad08be417887" tvg-name="新一轮强冷空气影响我市" group-title="余姚 · 点播",新一轮强冷空气影响我市 (0:50, 16MB)
@@ -32,15 +44,3 @@ https://mc-public.yynews.com.cn/18306307960068_hd.mp4?width=1280&height=720&isVe
 https://mc-public.yynews.com.cn/18306300079880_hd.mp4?width=1280&height=720&isVertical=0&fsize=67649839&duration=199.0
 #EXTINF:-1 tvg-id="YY-004359273134" tvg-name="市委理论学习中心组举行学习会" group-title="余姚 · 点播",市委理论学习中心组举行学习会 (1:55, 38MB)
 https://mc-public.yynews.com.cn/18306295108232_hd.mp4?width=1280&height=720&isVertical=0&fsize=39662304&duration=115.0
-#EXTINF:-1 tvg-id="YY-64b42a692e95" tvg-name="玻璃门突发爆裂 消防及时处置" group-title="余姚 · 点播",玻璃门突发爆裂 消防及时处置 (0:47, 16MB)
-https://mc-public.yynews.com.cn/18300768354756_hd.mp4?width=1280&height=720&isVertical=0&fsize=16497148&duration=47.0
-#EXTINF:-1 tvg-id="YY-e4584d6ade53" tvg-name="陆曙天：匠心传技 让非遗灯工“触手可及”" group-title="余姚 · 点播",陆曙天：匠心传技 让非遗灯工“触手可及” (1:42, 32MB)
-https://mc-public.yynews.com.cn/18300764659908_hd.mp4?width=1280&height=720&isVertical=0&fsize=34074846&duration=102.0
-#EXTINF:-1 tvg-id="YY-e7fe259aac7d" tvg-name="青创社区人才公寓建设完工" group-title="余姚 · 点播",青创社区人才公寓建设完工 (1:19, 27MB)
-https://mc-public.yynews.com.cn/18300758824264_hd.mp4?width=1280&height=720&isVertical=0&fsize=27791466&duration=79.0
-#EXTINF:-1 tvg-id="YY-5667ef8c20d0" tvg-name="我市开展“名邑青治·知行践悟”青年志愿活动" group-title="余姚 · 点播",我市开展“名邑青治·知行践悟”青年志愿活动 (2:10, 41MB)
-https://mc-public.yynews.com.cn/18300752095364_hd.mp4?width=1280&height=720&isVertical=0&fsize=42725612&duration=130.0
-#EXTINF:-1 tvg-id="YY-edeaedfa5f61" tvg-name="系列报道《五彩梁弄建设》（二）：绿脉生金 智耕沃野" group-title="余姚 · 点播",系列报道《五彩梁弄建设》（二）：绿脉生金 智耕沃野 (3:06, 60MB)
-https://mc-public.yynews.com.cn/18300744401288_hd.mp4?width=1280&height=720&isVertical=0&fsize=63397079&duration=186.0
-#EXTINF:-1 tvg-id="YY-c68ccd0c2f43" tvg-name="市政协十四届常委会举行第二十七次会议" group-title="余姚 · 点播",市政协十四届常委会举行第二十七次会议 (2:47, 54MB)
-https://mc-public.yynews.com.cn/18300737074184_hd.mp4?width=1280&height=720&isVertical=0&fsize=56430425&duration=167.0
