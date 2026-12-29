@@ -6,6 +6,16 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-f0c290831c87" tvg-name="中国共产党余姚市第十七次代表大会隆重开幕" group-title="余姚 · 点播",中国共产党余姚市第十七次代表大会隆重开幕 (11:57, 227MB)
+https://mc-public.yynews.com.cn/18328413052936_hd.mp4?width=1280&height=720&isVertical=0&fsize=237845993&duration=717.0
+#EXTINF:-1 tvg-id="YY-e0aff3e5547a" tvg-name="城铁牟山站今起试运营" group-title="余姚 · 点播",城铁牟山站今起试运营 (1:56, 37MB)
+https://mc-public.yynews.com.cn/18328408883272_hd.mp4?width=1280&height=720&isVertical=0&fsize=39250800&duration=116.0
+#EXTINF:-1 tvg-id="YY-0354c16aa8ee" tvg-name="各代表团分组审议市委报告和市纪委工作报告" group-title="余姚 · 点播",各代表团分组审议市委报告和市纪委工作报告 (2:19, 45MB)
+https://mc-public.yynews.com.cn/18328406409480_hd.mp4?width=1280&height=720&isVertical=0&fsize=47415616&duration=139.0
+#EXTINF:-1 tvg-id="YY-2dc93b616105" tvg-name="市领导参观发展成就图片展" group-title="余姚 · 点播",市领导参观发展成就图片展 (1:56, 39MB)
+https://mc-public.yynews.com.cn/18328401829508_hd.mp4?width=1280&height=720&isVertical=0&fsize=40581505&duration=116.0
+#EXTINF:-1 tvg-id="YY-8a08c77a7f32" tvg-name="市第十七次党代会主席团举行第二次会议" group-title="余姚 · 点播",市第十七次党代会主席团举行第二次会议 (0:52, 17MB)
+https://mc-public.yynews.com.cn/18328397512452_hd.mp4?width=1280&height=720&isVertical=0&fsize=18217106&duration=52.0
 #EXTINF:-1 tvg-id="YY-d9415327b858" tvg-name="寒潮来袭 农技人员护航杨梅安全越冬" group-title="余姚 · 点播",寒潮来袭 农技人员护航杨梅安全越冬 (1:50, 35MB)
 https://mc-public.yynews.com.cn/18322945062920_hd.mp4?width=1280&height=720&isVertical=0&fsize=37152880&duration=110.0
 #EXTINF:-1 tvg-id="YY-c5a3510eb60b" tvg-name="收官战余姚队2:3不敌江北队" group-title="余姚 · 点播",收官战余姚队2:3不敌江北队 (1:48, 34MB)
@@ -36,11 +46,3 @@ https://mc-public.yynews.com.cn/18317498339080_hd.mp4?width=1280&height=720&isVe
 https://mc-public.yynews.com.cn/18317488934980_hd.mp4?width=1280&height=720&isVertical=0&fsize=43926000&duration=130.0
 #EXTINF:-1 tvg-id="YY-931872dd5361" tvg-name="儿童反锁被困屋内 消防施救化险为夷" group-title="余姚 · 点播",儿童反锁被困屋内 消防施救化险为夷 (1:18, 25MB)
 https://mc-public.yynews.com.cn/18312992875656_hd.mp4?width=1280&height=720&isVertical=0&fsize=26098294&duration=78.0
-#EXTINF:-1 tvg-id="YY-ad08be417887" tvg-name="新一轮强冷空气影响我市" group-title="余姚 · 点播",新一轮强冷空气影响我市 (0:50, 16MB)
-https://mc-public.yynews.com.cn/18312987472328_hd.mp4?width=1280&height=720&isVertical=0&fsize=17002302&duration=50.0
-#EXTINF:-1 tvg-id="YY-5905d1132236" tvg-name="我市天然气年度供气量首破2亿立方米" group-title="余姚 · 点播",我市天然气年度供气量首破2亿立方米 (1:22, 26MB)
-https://mc-public.yynews.com.cn/18312981183748_hd.mp4?width=1280&height=720&isVertical=0&fsize=27034767&duration=82.0
-#EXTINF:-1 tvg-id="YY-2b2f8d04f262" tvg-name="系列报道《五彩梁弄建设》（四)：古脉千年 活化传薪" group-title="余姚 · 点播",系列报道《五彩梁弄建设》（四)：古脉千年 活化传薪 (2:48, 54MB)
-https://mc-public.yynews.com.cn/18312973114244_hd.mp4?width=1280&height=720&isVertical=0&fsize=56142324&duration=168.0
-#EXTINF:-1 tvg-id="YY-e2f2e09db63f" tvg-name="沃勇特检查市第十七次党代会筹备工作" group-title="余姚 · 点播",沃勇特检查市第十七次党代会筹备工作 (2:00, 39MB)
-https://mc-public.yynews.com.cn/18312953450756_hd.mp4?width=1280&height=720&isVertical=0&fsize=40927219&duration=120.0
