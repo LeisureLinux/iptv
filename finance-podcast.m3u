@@ -36,6 +36,8 @@ https://pdst.fm/e/traffic.megaphone.fm/THRH3110665782.mp3
 https://pdst.fm/e/traffic.megaphone.fm/THRH5513705277.mp3
 
 # ===== WSJ The Journal =====
+#EXTINF:-1 tvg-id="PC-6f9e0e844a63" tvg-name="WSJ The Journal" group-title="播客 · WSJ 华尔街日报",WSJ The Journal: [2026-12-29] Wars， AI and the Knicks: Looking Back on 2026
+https://pdst.fm/e/traffic.megaphone.fm/WSJ2119988622.mp3
 #EXTINF:-1 tvg-id="PC-76fda12dc336" tvg-name="WSJ The Journal" group-title="播客 · WSJ 华尔街日报",WSJ The Journal: [2026-12-28] The U.S. Strikes Cuba
 https://pdst.fm/e/traffic.megaphone.fm/WSJ5068920899.mp3
 #EXTINF:-1 tvg-id="PC-56d27ce7c4f6" tvg-name="WSJ The Journal" group-title="播客 · WSJ 华尔街日报",WSJ The Journal: [2026-12-23] The Year AI Got Out of Control: Part 2， The Defenders
@@ -58,8 +60,6 @@ https://pdst.fm/e/traffic.megaphone.fm/WSJ2009696197.mp3
 https://pdst.fm/e/traffic.megaphone.fm/WSJ7965758375.mp3
 #EXTINF:-1 tvg-id="PC-894cf42f921e" tvg-name="WSJ The Journal" group-title="播客 · WSJ 华尔街日报",WSJ The Journal: [2026-12-10] Blue Goo and the Mystery of the Failing Airplanes
 https://pdst.fm/e/traffic.megaphone.fm/WSJ3761814963.mp3
-#EXTINF:-1 tvg-id="PC-b37f81831586" tvg-name="WSJ The Journal" group-title="播客 · WSJ 华尔街日报",WSJ The Journal: [2026-12-09] Congrats! You Have an Offer to Play College Football. Is It Fake?
-https://pdst.fm/e/traffic.megaphone.fm/WSJ1705878950.mp3
 
 # ===== WSJ What's News =====
 #EXTINF:-1 tvg-id="PC-7ca127f41096" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-28] The U.S. Strikes Cuba. Is There More to Come?
@@ -88,6 +88,8 @@ https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episod
 https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/66e5bf80-cdae-461a-a42d-22fb2d71db42/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=66e5bf80-cdae-461a-a42d-22fb2d71db42&feed=BA5QWI2p
 
 # ===== WSJ Tech News Briefing =====
+#EXTINF:-1 tvg-id="PC-7a82fbe6f2ac" tvg-name="WSJ Tech News Briefing" group-title="播客 · WSJ 华尔街日报",WSJ Tech News Briefing: [2026-12-29] Can Cybersecurity Defenders Keep Up With AI Hackers?
+https://dowjones.simplecastaudio.com/ad7cb3e1-19c4-4670-984f-a03f333022e4/episodes/8555f1be-b746-4d73-97f1-966523e2a03e/audio/128/default.mp3?aid=rss_feed&awCollectionId=ad7cb3e1-19c4-4670-984f-a03f333022e4&awEpisodeId=8555f1be-b746-4d73-97f1-966523e2a03e&feed=ui_HbBma
 #EXTINF:-1 tvg-id="PC-4291e0eb50c2" tvg-name="WSJ Tech News Briefing" group-title="播客 · WSJ 华尔街日报",WSJ Tech News Briefing: [2026-12-28] How New York City’s New Law Will Change The Way Amazon Delivers Packages
 https://dowjones.simplecastaudio.com/ad7cb3e1-19c4-4670-984f-a03f333022e4/episodes/ae3a9861-31e4-4f02-b8fa-b3049f814ba1/audio/128/default.mp3?aid=rss_feed&awCollectionId=ad7cb3e1-19c4-4670-984f-a03f333022e4&awEpisodeId=ae3a9861-31e4-4f02-b8fa-b3049f814ba1&feed=ui_HbBma
 #EXTINF:-1 tvg-id="PC-6cbd3514e740" tvg-name="WSJ Tech News Briefing" group-title="播客 · WSJ 华尔街日报",WSJ Tech News Briefing: [2026-12-28] AI’s Breakout Year and the Fight to Contain It
@@ -110,8 +112,6 @@ https://dowjones.simplecastaudio.com/ad7cb3e1-19c4-4670-984f-a03f333022e4/episod
 https://dowjones.simplecastaudio.com/ad7cb3e1-19c4-4670-984f-a03f333022e4/episodes/cd2798e6-ea30-4f71-84f4-417681647414/audio/128/default.mp3?aid=rss_feed&awCollectionId=ad7cb3e1-19c4-4670-984f-a03f333022e4&awEpisodeId=cd2798e6-ea30-4f71-84f4-417681647414&feed=ui_HbBma
 #EXTINF:-1 tvg-id="PC-c1aa78706102" tvg-name="WSJ Tech News Briefing" group-title="播客 · WSJ 华尔街日报",WSJ Tech News Briefing: [2026-12-11] Hair Driers， Stickers and Dummy Servers: Inside The Megaspeed-Linked Chip-Smuggling Case
 https://dowjones.simplecastaudio.com/ad7cb3e1-19c4-4670-984f-a03f333022e4/episodes/133c28e2-e22d-46d7-8f4a-7ef99688f98f/audio/128/default.mp3?aid=rss_feed&awCollectionId=ad7cb3e1-19c4-4670-984f-a03f333022e4&awEpisodeId=133c28e2-e22d-46d7-8f4a-7ef99688f98f&feed=ui_HbBma
-#EXTINF:-1 tvg-id="PC-5baaf8c8225d" tvg-name="WSJ Tech News Briefing" group-title="播客 · WSJ 华尔街日报",WSJ Tech News Briefing: [2026-12-10] A School Shooter Used ChatGPT to Plan Violence. Here’s What OpenAI Saw
-https://dowjones.simplecastaudio.com/ad7cb3e1-19c4-4670-984f-a03f333022e4/episodes/79a52805-a9b4-4b59-a66a-6455ca7aeff0/audio/128/default.mp3?aid=rss_feed&awCollectionId=ad7cb3e1-19c4-4670-984f-a03f333022e4&awEpisodeId=79a52805-a9b4-4b59-a66a-6455ca7aeff0&feed=ui_HbBma
 
 # ===== WSJ Take On the Week =====
 #EXTINF:-1 tvg-id="PC-7f70e8ef35d6" tvg-name="WSJ Take On the Week" group-title="播客 · WSJ 华尔街日报",WSJ Take On the Week: [2026-12-27] WSJ’s Take On the Year: Top Stocks & What Could Break Markets in 2027
@@ -140,6 +140,8 @@ https://dowjones.simplecastaudio.com/8cfa56e8-ca91-4ad0-8646-29fcc7c757cd/episod
 https://dowjones.simplecastaudio.com/8cfa56e8-ca91-4ad0-8646-29fcc7c757cd/episodes/7bcfeab4-cb21-43dc-b3cc-f92f54377895/audio/128/default.mp3?aid=rss_feed&awCollectionId=8cfa56e8-ca91-4ad0-8646-29fcc7c757cd&awEpisodeId=7bcfeab4-cb21-43dc-b3cc-f92f54377895&feed=4LDzav57
 
 # ===== FT News Briefing =====
+#EXTINF:-1 tvg-id="PC-350a7a94dfd8" tvg-name="FT News Briefing" group-title="播客 · FT 金融时报 [需代理]",FT News Briefing: [2026-12-29] An FT podcast pick: Try The Economics Show
+https://sphinx.acast.com/p/acast/s/ftnewsbriefing/e/6b2d37e01665a9e516dbde5e/media.mp3
 #EXTINF:-1 tvg-id="PC-41b396a2bb9a" tvg-name="FT News Briefing" group-title="播客 · FT 金融时报 [需代理]",FT News Briefing: [2026-12-28] An FT podcast pick: Try Political Fix
 https://sphinx.acast.com/p/acast/s/ftnewsbriefing/e/6b2d36b02daa8316e646cd30/media.mp3
 #EXTINF:-1 tvg-id="PC-a1c86aa39b57" tvg-name="FT News Briefing" group-title="播客 · FT 金融时报 [需代理]",FT News Briefing: [2026-12-24] This year’s stock market winners are…
@@ -162,8 +164,6 @@ https://sphinx.acast.com/p/acast/s/ftnewsbriefing/e/6b20736cd67fac720cb65d87/med
 https://sphinx.acast.com/p/acast/s/ftnewsbriefing/e/6b1ef9cc6e3c4d5ef90dbd1a/media.mp3
 #EXTINF:-1 tvg-id="PC-6c0fb83e294a" tvg-name="FT News Briefing" group-title="播客 · FT 金融时报 [需代理]",FT News Briefing: [2026-12-11] Israel ousts Netanyahu as prime minister
 https://sphinx.acast.com/p/acast/s/ftnewsbriefing/e/6b1b444a77a3c2538398d7bc/media.mp3
-#EXTINF:-1 tvg-id="PC-ccb6e81a5379" tvg-name="FT News Briefing" group-title="播客 · FT 金融时报 [需代理]",FT News Briefing: [2026-12-10] 285 days of war: How the plan to topple Iran’s regime fell apart
-https://sphinx.acast.com/p/acast/s/ftnewsbriefing/e/6b19f7bcf376a841f54ff2a3/media.mp3
 
 # ===== Bloomberg Big Take =====
 #EXTINF:-1 tvg-id="PC-12ba2c845dab" tvg-name="Bloomberg Big Take" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Big Take: [2026-12-28] The US Strike on Cuba and What’s Next
@@ -244,6 +244,8 @@ https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu
 https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/8e704079-ca57-4eac-9741-ae27003e2b7f/c7394d66-45fc-4c5f-be18-b52400f47ae1/audio.mp3?utm_source=Podcast&in_playlist=9739700c-72c3-4176-ae55-ae27003e2b96
 
 # ===== The Economist: The Intelligence =====
+#EXTINF:-1 tvg-id="PC-0228e09e5842" tvg-name="The Economist: The Intelligence" group-title="播客 · The Economist 经济学人 [需代理]",The Economist: The Intelligence: [2026-12-29] Ironing man: rise of the home robots
+https://sphinx.acast.com/p/acast/s/theintelligencepodcast/e/6b33956b07fa1cdf1b055ae7/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=ZBvEfgyOXzwM-CPQLkAMbn-DdV7NtTCn0c_RyyJDeK4
 #EXTINF:-1 tvg-id="PC-ce536c179886" tvg-name="The Economist: The Intelligence" group-title="播客 · The Economist 经济学人 [需代理]",The Economist: The Intelligence: [2026-12-28] Cuban ordeals: Trump launches strike
 https://sphinx.acast.com/p/acast/s/theintelligencepodcast/e/6b324417112fc83e7f3c1069/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=LCX5agGE5uDdqKyiKby0ibRi9-BIFBOpUtrUu5kIuzI
 #EXTINF:-1 tvg-id="PC-79c94216fbcf" tvg-name="The Economist: The Intelligence" group-title="播客 · The Economist 经济学人 [需代理]",The Economist: The Intelligence: [2026-12-24] Quizmas cheer: our annual showdown returns
@@ -266,10 +268,10 @@ https://sphinx.acast.com/p/acast/s/theintelligencepodcast/e/6b2114eac51cea3034d9
 https://sphinx.acast.com/p/acast/s/theintelligencepodcast/e/6b1fb823015392f23f9be080/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=vtFdBQ011Nm_VWp5jkQuYs-wQ5lmGxksBgWr4RtxlEY
 #EXTINF:-1 tvg-id="PC-ce8e4b1654f9" tvg-name="The Economist: The Intelligence" group-title="播客 · The Economist 经济学人 [需代理]",The Economist: The Intelligence: [2026-12-11] Hasta la vista， Bibi: Israel gets a new government
 https://sphinx.acast.com/p/acast/s/theintelligencepodcast/e/6b1bd31177a3c25383cfb894/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=5cZaGvlCnE8wpRspGsmetUNzTYhqSwRnAbpLKhBq08c
-#EXTINF:-1 tvg-id="PC-8644d5cf5b9f" tvg-name="The Economist: The Intelligence" group-title="播客 · The Economist 经济学人 [需代理]",The Economist: The Intelligence: [2026-12-10] Solve a problem， like Maria? Change in Venezuela
-https://sphinx.acast.com/p/acast/s/theintelligencepodcast/e/6b1a7b1a47dc059175576dc7/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=ZblyfHqKP10U_SDXOWh_enuI4T1RTvH7miNzoDfPShU
 
 # ===== The Economist: 综合（各栏目） =====
+#EXTINF:-1 tvg-id="PC-04c50cb25cef" tvg-name="The Economist: 综合（各栏目）" group-title="播客 · The Economist 经济学人 [需代理]",The Economist: 综合（各栏目）: [2026-12-29] Ironing man: rise of the home robots
+https://sphinx.acast.com/p/open/s/d556eb54-6160-4c85-95f4-47d9f5216c49/a/theeconomistallaudio/e/6b33956b07fa1cdf1b055ae7/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=3EFPcJXY-dsyFCNdOafBp71mBBXz1MO5MhBHK-vCCkU
 #EXTINF:-1 tvg-id="PC-b17ea2dd5148" tvg-name="The Economist: 综合（各栏目）" group-title="播客 · The Economist 经济学人 [需代理]",The Economist: 综合（各栏目）: [2026-12-28] Cuban ordeals: Trump launches strike
 https://sphinx.acast.com/p/open/s/d556eb54-6160-4c85-95f4-47d9f5216c49/a/theeconomistallaudio/e/6b324417112fc83e7f3c1069/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=a0NCeYq9u5yOFDgDCxjpb9Gaj3RSCzC239Klej-dfNY
 #EXTINF:-1 tvg-id="PC-17a0e4bf7c6e" tvg-name="The Economist: 综合（各栏目）" group-title="播客 · The Economist 经济学人 [需代理]",The Economist: 综合（各栏目）: [2026-12-24] Quizmas cheer: our annual showdown returns
@@ -292,10 +294,10 @@ https://sphinx.acast.com/p/open/s/d556eb54-6160-4c85-95f4-47d9f5216c49/a/theecon
 https://sphinx.acast.com/p/open/s/d556eb54-6160-4c85-95f4-47d9f5216c49/a/theeconomistallaudio/e/6b1fb823015392f23f9be080/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=dWn0G0RrM5MKmTp9Pzh3gd-Tlp4ozbmcMEV_gZvuEio
 #EXTINF:-1 tvg-id="PC-ebef01bd8da6" tvg-name="The Economist: 综合（各栏目）" group-title="播客 · The Economist 经济学人 [需代理]",The Economist: 综合（各栏目）: [2026-12-11] Hasta la vista， Bibi: Israel gets a new government
 https://sphinx.acast.com/p/open/s/d556eb54-6160-4c85-95f4-47d9f5216c49/a/theeconomistallaudio/e/6b1bd31177a3c25383cfb894/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=ZHhNvtEiwIZt3khsxUpPR0lVcGPMprBdNi5NRIug1ec
-#EXTINF:-1 tvg-id="PC-9aedb90e7412" tvg-name="The Economist: 综合（各栏目）" group-title="播客 · The Economist 经济学人 [需代理]",The Economist: 综合（各栏目）: [2026-12-10] Solve a problem， like Maria? Change in Venezuela
-https://sphinx.acast.com/p/open/s/d556eb54-6160-4c85-95f4-47d9f5216c49/a/theeconomistallaudio/e/6b1a7b1a47dc059175576dc7/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=449S5O74qe2Jj5YvtFBhGcIel-_ffjs1kj7od8323w0
 
 # ===== CNBC Mad Money =====
+#EXTINF:-1 tvg-id="PC-ea9db5210f71" tvg-name="CNBC Mad Money" group-title="播客 · CNBC",CNBC Mad Money: [2026-12-29] Cramer Shares His Framework For Investing
+https://mgln.ai/e/2/dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/9e7e94dd-0e87-46ac-9860-c63be80507ed/episodes/2e91df4f-5e26-480b-8f7a-9311b84d01e4/audio/128/default.mp3?aid=rss_feed&awCollectionId=9e7e94dd-0e87-46ac-9860-c63be80507ed&awEpisodeId=2e91df4f-5e26-480b-8f7a-9311b84d01e4&feed=TkQfZXMD
 #EXTINF:-1 tvg-id="PC-e35aee69fff9" tvg-name="CNBC Mad Money" group-title="播客 · CNBC",CNBC Mad Money: [2026-12-24] Cramer Looks Back on His Investing Journey
 https://mgln.ai/e/2/dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/9e7e94dd-0e87-46ac-9860-c63be80507ed/episodes/a38e56fc-45f6-4a0d-86c1-af2faf3891c6/audio/128/default.mp3?aid=rss_feed&awCollectionId=9e7e94dd-0e87-46ac-9860-c63be80507ed&awEpisodeId=a38e56fc-45f6-4a0d-86c1-af2faf3891c6&feed=TkQfZXMD
 #EXTINF:-1 tvg-id="PC-c2197d93161a" tvg-name="CNBC Mad Money" group-title="播客 · CNBC",CNBC Mad Money: [2026-12-23] Stocks to Gift Young Investors & Cramer’s Exclusive with Paychex
@@ -318,8 +320,6 @@ https://mgln.ai/e/2/dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/9e7e94
 https://mgln.ai/e/2/dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/9e7e94dd-0e87-46ac-9860-c63be80507ed/episodes/dd3c6111-ca0c-4bbc-950c-250b762e6074/audio/128/default.mp3?aid=rss_feed&awCollectionId=9e7e94dd-0e87-46ac-9860-c63be80507ed&awEpisodeId=dd3c6111-ca0c-4bbc-950c-250b762e6074&feed=TkQfZXMD
 #EXTINF:-1 tvg-id="PC-7503729c7f4e" tvg-name="CNBC Mad Money" group-title="播客 · CNBC",CNBC Mad Money: [2026-12-10] Cramer’s Exclusive with Tapestry & Simon Property Group， plus Fed Hike Reaction
 https://mgln.ai/e/2/dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/9e7e94dd-0e87-46ac-9860-c63be80507ed/episodes/42995b26-e879-4f19-9c56-4ace83386952/audio/128/default.mp3?aid=rss_feed&awCollectionId=9e7e94dd-0e87-46ac-9860-c63be80507ed&awEpisodeId=42995b26-e879-4f19-9c56-4ace83386952&feed=TkQfZXMD
-#EXTINF:-1 tvg-id="PC-77f8e9fabb78" tvg-name="CNBC Mad Money" group-title="播客 · CNBC",CNBC Mad Money: [2026-12-09] Cramer’s CEO Exclusives with Marvell Technology， Affirm & KeyCorp
-https://mgln.ai/e/2/dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/9e7e94dd-0e87-46ac-9860-c63be80507ed/episodes/bd2b8353-d7a6-4da0-9952-38a991dbc3aa/audio/128/default.mp3?aid=rss_feed&awCollectionId=9e7e94dd-0e87-46ac-9860-c63be80507ed&awEpisodeId=bd2b8353-d7a6-4da0-9952-38a991dbc3aa&feed=TkQfZXMD
 
 # ===== CNBC Fast Money =====
 #EXTINF:-1 tvg-id="PC-8d10226c7619" tvg-name="CNBC Fast Money" group-title="播客 · CNBC",CNBC Fast Money: [2026-12-28] Cuba Strike Market Impact， Chip Export Risks and Biotech M&A Outlook
