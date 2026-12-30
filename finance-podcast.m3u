@@ -10,6 +10,8 @@
 
 
 # ===== Reuters World News =====
+#EXTINF:-1 tvg-id="PC-d0526a7c6b34" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-30] Cuba， Israeli intelligence and a holy Chow
+https://pdst.fm/e/traffic.megaphone.fm/THRH2595309741.mp3
 #EXTINF:-1 tvg-id="PC-dfd202abf041" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-29] Fallout grows from US strikes on Cuba
 https://pdst.fm/e/traffic.megaphone.fm/THRH4744003212.mp3
 #EXTINF:-1 tvg-id="PC-15130cd8ad4e" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-28] US strikes Cuba
@@ -32,8 +34,6 @@ https://pdst.fm/e/traffic.megaphone.fm/THRH8868257397.mp3
 https://pdst.fm/e/traffic.megaphone.fm/THRH6523351811.mp3
 #EXTINF:-1 tvg-id="PC-5194c528db78" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-19] Luigi Mangione， Rubio moves to deport Somali refugees and AI squeezes young workers
 https://pdst.fm/e/traffic.megaphone.fm/THRH8113970538.mp3
-#EXTINF:-1 tvg-id="PC-f21c032b6bc6" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-19] Mangione sentenced， Chef 'Jacky' funeral， 'Dunesday' (Updated)
-https://pdst.fm/e/traffic.megaphone.fm/THRH3110665782.mp3
 
 # ===== WSJ The Journal =====
 #EXTINF:-1 tvg-id="PC-6f9e0e844a63" tvg-name="WSJ The Journal" group-title="播客 · WSJ 华尔街日报",WSJ The Journal: [2026-12-29] Wars， AI and the Knicks: Looking Back on 2026
@@ -62,6 +62,8 @@ https://pdst.fm/e/traffic.megaphone.fm/WSJ7965758375.mp3
 https://pdst.fm/e/traffic.megaphone.fm/WSJ3761814963.mp3
 
 # ===== WSJ What's News =====
+#EXTINF:-1 tvg-id="PC-046b484680fb" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-30] Investors Hunt for Clues About 2027’s Rate Hikes
+https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/31dc22c7-47ff-4ff0-8926-325bf5c77e32/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=31dc22c7-47ff-4ff0-8926-325bf5c77e32&feed=BA5QWI2p
 #EXTINF:-1 tvg-id="PC-4a679d033f52" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-29] The Strait of Hormuz Is Getting Deadlier
 https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/9556f34a-3c7d-48f9-98ee-a911eef8a3e7/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=9556f34a-3c7d-48f9-98ee-a911eef8a3e7&feed=BA5QWI2p
 #EXTINF:-1 tvg-id="PC-7ca127f41096" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-28] The U.S. Strikes Cuba. Is There More to Come?
@@ -84,8 +86,6 @@ https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episod
 https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/42988fda-f79e-4ad1-8c3c-cc7898f8d080/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=42988fda-f79e-4ad1-8c3c-cc7898f8d080&feed=BA5QWI2p
 #EXTINF:-1 tvg-id="PC-5311ee315502" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-21] Congress Breaks 65-Year Defense Bill Streak
 https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/a2c850e3-c130-48f4-853b-d819abf6a8ac/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=a2c850e3-c130-48f4-853b-d819abf6a8ac&feed=BA5QWI2p
-#EXTINF:-1 tvg-id="PC-071e20fbd9ec" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-20] A Third of Everything Is Now Made in China
-https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/f3a403bb-028b-4b70-96f9-99af6936f103/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=f3a403bb-028b-4b70-96f9-99af6936f103&feed=BA5QWI2p
 
 # ===== WSJ Tech News Briefing =====
 #EXTINF:-1 tvg-id="PC-27b35c530eca" tvg-name="WSJ Tech News Briefing" group-title="播客 · WSJ 华尔街日报",WSJ Tech News Briefing: [2026-12-30] Can the U.S. Keep Up With China in the Robot Race?
@@ -166,7 +166,9 @@ https://sphinx.acast.com/p/acast/s/ftnewsbriefing/e/6b20736cd67fac720cb65d87/med
 https://sphinx.acast.com/p/acast/s/ftnewsbriefing/e/6b1ef9cc6e3c4d5ef90dbd1a/media.mp3
 
 # ===== Bloomberg Big Take =====
-#EXTINF:-1 tvg-id="PC-cf9dbf50a8a1" tvg-name="Bloomberg Big Take" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Big Take: [2026-12-29] The US Prosecuted Two Chinese Nationals For Their Work in the Fentanyl Supply Chain
+#EXTINF:-1 tvg-id="PC-9bfa0e637b7c" tvg-name="Bloomberg Big Take" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Big Take: [2026-12-30] How Netflix’s Rough 2026 Could Change What You Watch
+https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/825d4e29-b616-46f4-afd7-ae2b0013005c/48994c09-7b67-4417-b004-b5300139b88d/audio.mp3?utm_source=Podcast&in_playlist=8b1dd624-a026-43e9-8b57-ae2b00130066
+#EXTINF:-1 tvg-id="PC-cf9dbf50a8a1" tvg-name="Bloomberg Big Take" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Big Take: [2026-12-29] The US Prosecuted Two Chinese Nationals for Their Work in the Fentanyl Supply Chain
 https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/825d4e29-b616-46f4-afd7-ae2b0013005c/ebf68036-5089-4f6a-a5c5-b52f010243c0/audio.mp3?utm_source=Podcast&in_playlist=8b1dd624-a026-43e9-8b57-ae2b00130066
 #EXTINF:-1 tvg-id="PC-12ba2c845dab" tvg-name="Bloomberg Big Take" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Big Take: [2026-12-28] The US Strike on Cuba and What’s Next
 https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/825d4e29-b616-46f4-afd7-ae2b0013005c/7d49a323-640b-41bd-92ca-b52e015157fc/audio.mp3?utm_source=Podcast&in_playlist=8b1dd624-a026-43e9-8b57-ae2b00130066
@@ -188,8 +190,6 @@ https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu
 https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/825d4e29-b616-46f4-afd7-ae2b0013005c/343cf63f-6a43-4f40-bf3d-b5220168069c/audio.mp3?utm_source=Podcast&in_playlist=8b1dd624-a026-43e9-8b57-ae2b00130066
 #EXTINF:-1 tvg-id="PC-f662aa0a3e36" tvg-name="Bloomberg Big Take" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Big Take: [2026-12-15] A Controversial Fix for Soaring Energy and AI Costs
 https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/825d4e29-b616-46f4-afd7-ae2b0013005c/aa332547-bc52-4318-a622-b521014dc9f1/audio.mp3?utm_source=Podcast&in_playlist=8b1dd624-a026-43e9-8b57-ae2b00130066
-#EXTINF:-1 tvg-id="PC-394d00befc35" tvg-name="Bloomberg Big Take" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Big Take: [2026-12-14] Falling Oil Prices Give Trump a Narrow Opening on Iran
-https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/825d4e29-b616-46f4-afd7-ae2b0013005c/cb4e112b-154f-492e-85c6-b520015d7664/audio.mp3?utm_source=Podcast&in_playlist=8b1dd624-a026-43e9-8b57-ae2b00130066
 
 # ===== Bloomberg Odd Lots =====
 #EXTINF:-1 tvg-id="PC-5eb1b3714f3b" tvg-name="Bloomberg Odd Lots" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Odd Lots: [2026-12-28] Why We're Still Learning From Perry Mehrling (1959-2026)
@@ -218,6 +218,10 @@ https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu
 https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/8a94442e-5a74-4fa2-8b8d-ae27003a8d6b/fab5200e-5b47-4f34-913a-b51500f073b7/audio.mp3?utm_source=Podcast&in_playlist=982f5071-765c-403d-969d-ae27003a8d83
 
 # ===== Bloomberg Surveillance =====
+#EXTINF:-1 tvg-id="PC-3b5c4dac4efd" tvg-name="Bloomberg Surveillance" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Surveillance: [2026-12-30] Bloomberg Surveillance TV: December 30th， 2026
+https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/8e704079-ca57-4eac-9741-ae27003e2b7f/b5d335df-d502-44de-adbc-b53000fd0f76/audio.mp3?utm_source=Podcast&in_playlist=9739700c-72c3-4176-ae55-ae27003e2b96
+#EXTINF:-1 tvg-id="PC-7eab3b8c7a52" tvg-name="Bloomberg Surveillance" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Surveillance: [2026-12-30] Markets， Minutes， and AI Hack Concerns
+https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/8e704079-ca57-4eac-9741-ae27003e2b7f/aed60978-acac-4f79-9f84-b53000f8c3f7/audio.mp3?utm_source=Podcast&in_playlist=9739700c-72c3-4176-ae55-ae27003e2b96
 #EXTINF:-1 tvg-id="PC-58ac8abfc177" tvg-name="Bloomberg Surveillance" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Surveillance: [2026-12-29] Bloomberg Surveillance TV: December 29th， 2026
 https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/8e704079-ca57-4eac-9741-ae27003e2b7f/20c90646-6456-4899-b22c-b52f00f5d257/audio.mp3?utm_source=Podcast&in_playlist=9739700c-72c3-4176-ae55-ae27003e2b96
 #EXTINF:-1 tvg-id="PC-95981d415ea3" tvg-name="Bloomberg Surveillance" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Surveillance: [2026-12-29] Market Fallout from Cuba Strike
@@ -238,12 +242,10 @@ https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu
 https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/8e704079-ca57-4eac-9741-ae27003e2b7f/e3a58b0d-88ad-4106-8e4a-b52800e787e9/audio.mp3?utm_source=Podcast&in_playlist=9739700c-72c3-4176-ae55-ae27003e2b96
 #EXTINF:-1 tvg-id="PC-0d252262339c" tvg-name="Bloomberg Surveillance" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Surveillance: [2026-12-22] Bloomberg Surveillance TV: December 21st， 2026
 https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/8e704079-ca57-4eac-9741-ae27003e2b7f/e1e2e639-8962-4c82-85cd-b52800a4efe0/audio.mp3?utm_source=Podcast&in_playlist=9739700c-72c3-4176-ae55-ae27003e2b96
-#EXTINF:-1 tvg-id="PC-931d77204031" tvg-name="Bloomberg Surveillance" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Surveillance: [2026-12-21] US Spending and the 2027 Eco Outlook
-https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/8e704079-ca57-4eac-9741-ae27003e2b7f/a58573c5-2b78-43b7-814d-b52700e75d40/audio.mp3?utm_source=Podcast&in_playlist=9739700c-72c3-4176-ae55-ae27003e2b96
-#EXTINF:-1 tvg-id="PC-589958afceb1" tvg-name="Bloomberg Surveillance" group-title="播客 · Bloomberg 彭博 [需代理]",Bloomberg Surveillance: [2026-12-19] Bloomberg Money: AI's Impact on Holiday Shopping; How Not To Get 'Shaken Out' Amid Volatility
-https://podtrac.com/pts/redirect.mp3/tracking.swap.fm/track/UVBrz8bN8aM2Xe47PEPu/traffic.omny.fm/d/clips/e73c998e-6e60-432f-8610-ae210140c5b1/1b0c2805-9805-43e6-9662-b4ab0110f413/42b078c9-a991-4419-9630-b524017aa367/audio.mp3?utm_source=Podcast&in_playlist=9739700c-72c3-4176-ae55-ae27003e2b96
 
 # ===== The Economist: The Intelligence =====
+#EXTINF:-1 tvg-id="PC-75c52ab4a22e" tvg-name="The Economist: The Intelligence" group-title="播客 · The Economist 经济学人 [需代理]",The Economist: The Intelligence: [2026-12-30] Island’s in the scheme: what next in Cuba?
+https://sphinx.acast.com/p/acast/s/theintelligencepodcast/e/6b34e5fbcd0a953c26465d1c/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=YUnF1MVPEuDMwreVR0YgvxHGDe8vAS3qHDnloTXuE04
 #EXTINF:-1 tvg-id="PC-0228e09e5842" tvg-name="The Economist: The Intelligence" group-title="播客 · The Economist 经济学人 [需代理]",The Economist: The Intelligence: [2026-12-29] Ironing man: rise of the home robots
 https://sphinx.acast.com/p/acast/s/theintelligencepodcast/e/6b33956b07fa1cdf1b055ae7/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=ZBvEfgyOXzwM-CPQLkAMbn-DdV7NtTCn0c_RyyJDeK4
 #EXTINF:-1 tvg-id="PC-ce536c179886" tvg-name="The Economist: The Intelligence" group-title="播客 · The Economist 经济学人 [需代理]",The Economist: The Intelligence: [2026-12-28] Cuban ordeals: Trump launches strike
@@ -266,10 +268,10 @@ https://sphinx.acast.com/p/acast/s/theintelligencepodcast/e/6b2269bd247fa09b0620
 https://sphinx.acast.com/p/acast/s/theintelligencepodcast/e/6b2114eac51cea3034d97356/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=FIXum5797eRh7-LADDNc_F31eQ678p1kUhHDep2OeR8
 #EXTINF:-1 tvg-id="PC-f0bcee9e9960" tvg-name="The Economist: The Intelligence" group-title="播客 · The Economist 经济学人 [需代理]",The Economist: The Intelligence: [2026-12-14] Cannes opener: Lisnard’s French-election surge
 https://sphinx.acast.com/p/acast/s/theintelligencepodcast/e/6b1fb823015392f23f9be080/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=vtFdBQ011Nm_VWp5jkQuYs-wQ5lmGxksBgWr4RtxlEY
-#EXTINF:-1 tvg-id="PC-ce8e4b1654f9" tvg-name="The Economist: The Intelligence" group-title="播客 · The Economist 经济学人 [需代理]",The Economist: The Intelligence: [2026-12-11] Hasta la vista， Bibi: Israel gets a new government
-https://sphinx.acast.com/p/acast/s/theintelligencepodcast/e/6b1bd31177a3c25383cfb894/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=5cZaGvlCnE8wpRspGsmetUNzTYhqSwRnAbpLKhBq08c
 
 # ===== The Economist: 综合（各栏目） =====
+#EXTINF:-1 tvg-id="PC-6c26d386befb" tvg-name="The Economist: 综合（各栏目）" group-title="播客 · The Economist 经济学人 [需代理]",The Economist: 综合（各栏目）: [2026-12-30] Island’s in the scheme: what next in Cuba?
+https://sphinx.acast.com/p/open/s/d556eb54-6160-4c85-95f4-47d9f5216c49/a/theeconomistallaudio/e/6b34e5fbcd0a953c26465d1c/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=2Ie_JQhoLbJH1lWS1wqOHFJHSOSiGpBkgezDlV4fmQg
 #EXTINF:-1 tvg-id="PC-d1b6001f590f" tvg-name="The Economist: 综合（各栏目）" group-title="播客 · The Economist 经济学人 [需代理]",The Economist: 综合（各栏目）: [2026-12-29] Drum Tower is taking a break
 https://sphinx.acast.com/p/open/s/633ebf6dfc7f5a0012acdc97/a/theeconomistallaudio/e/6b22749d91450651df4d177b/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=heiSw7WcEcEgUUqL6RWHH2b6z7JMm0GcZrbBT9ufe3w
 #EXTINF:-1 tvg-id="PC-04c50cb25cef" tvg-name="The Economist: 综合（各栏目）" group-title="播客 · The Economist 经济学人 [需代理]",The Economist: 综合（各栏目）: [2026-12-29] Ironing man: rise of the home robots
@@ -292,8 +294,6 @@ https://sphinx.acast.com/p/open/s/d556eb54-6160-4c85-95f4-47d9f5216c49/a/theecon
 https://sphinx.acast.com/p/open/s/d556eb54-6160-4c85-95f4-47d9f5216c49/a/theeconomistallaudio/e/6b2269bd247fa09b062095a7/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=tko9YT1hvrcdJsQ8aoK44873x5YSh7EQ9k2v_PCi1bM
 #EXTINF:-1 tvg-id="PC-a057b0e53d1e" tvg-name="The Economist: 综合（各栏目）" group-title="播客 · The Economist 经济学人 [需代理]",The Economist: 综合（各栏目）: [2026-12-15] Promises land: an inquiry into October 7th
 https://sphinx.acast.com/p/open/s/d556eb54-6160-4c85-95f4-47d9f5216c49/a/theeconomistallaudio/e/6b2114eac51cea3034d97356/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=HQ6nNFZO8ymoT-un4XbO2viIg4QjYm3FJnrB0K7CaHA
-#EXTINF:-1 tvg-id="PC-2f78d64308c9" tvg-name="The Economist: 综合（各栏目）" group-title="播客 · The Economist 经济学人 [需代理]",The Economist: 综合（各栏目）: [2026-12-14] Cannes opener: Lisnard’s French-election surge
-https://sphinx.acast.com/p/open/s/d556eb54-6160-4c85-95f4-47d9f5216c49/a/theeconomistallaudio/e/6b1fb823015392f23f9be080/media.mp3?tk=eyJ0ayI6ImRlZmF1bHQiLCJhZHMiOnRydWUsInNwb25zIjp0cnVlLCJzdGF0dXMiOiJwdWJsaWMifQ==&sig=dWn0G0RrM5MKmTp9Pzh3gd-Tlp4ozbmcMEV_gZvuEio
 
 # ===== CNBC Mad Money =====
 #EXTINF:-1 tvg-id="PC-d99d162c603d" tvg-name="CNBC Mad Money" group-title="播客 · CNBC",CNBC Mad Money: [2026-12-30] Cramer on Long-Term Investing， the Bond Market & Market Corrections
@@ -374,6 +374,10 @@ https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/d13412e5-373f-49ef
 https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/d13412e5-373f-49ef-b0d3-745a4f74427f/episodes/febbc70a-e758-4316-8de5-61d1ed454c91/audio/128/default.mp3?aid=rss_feed&awCollectionId=d13412e5-373f-49ef-b0d3-745a4f74427f&awEpisodeId=febbc70a-e758-4316-8de5-61d1ed454c91&feed=Nh1wIaXT
 
 # ===== CNBC Power Lunch =====
+#EXTINF:-1 tvg-id="PC-6a8f9d65bfd0" tvg-name="CNBC Power Lunch" group-title="播客 · CNBC",CNBC Power Lunch: [2026-12-30] Power Lunch: Hawkish Fed Minutes， AI Cyberattacks & Youth Basketball
+https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/9c1a7910-3bc1-4b12-9f5e-bd6526e7fe1d/episodes/0ee104c7-5f06-480b-b858-db57b234aab7/audio/128/default.mp3?aid=rss_feed&awCollectionId=9c1a7910-3bc1-4b12-9f5e-bd6526e7fe1d&awEpisodeId=0ee104c7-5f06-480b-b858-db57b234aab7&feed=_qvRgwME
+#EXTINF:-1 tvg-id="PC-fa813062cabe" tvg-name="CNBC Power Lunch" group-title="播客 · CNBC",CNBC Power Lunch: [2026-12-30] 2027 Market Outlook， Automobile Tariffs & Sweetgreen's Turnaround
+https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/9c1a7910-3bc1-4b12-9f5e-bd6526e7fe1d/episodes/d9070c8c-3a11-40c8-9238-93d4a5343635/audio/128/default.mp3?aid=rss_feed&awCollectionId=9c1a7910-3bc1-4b12-9f5e-bd6526e7fe1d&awEpisodeId=d9070c8c-3a11-40c8-9238-93d4a5343635&feed=_qvRgwME
 #EXTINF:-1 tvg-id="PC-9e7d006039ed" tvg-name="CNBC Power Lunch" group-title="播客 · CNBC",CNBC Power Lunch: [2026-12-28] U.S. Cuba Strikes， AI Chip Curbs and 2027 Market Risks
 https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/9c1a7910-3bc1-4b12-9f5e-bd6526e7fe1d/episodes/65028732-120f-4830-9f6e-25b76393639e/audio/128/default.mp3?aid=rss_feed&awCollectionId=9c1a7910-3bc1-4b12-9f5e-bd6526e7fe1d&awEpisodeId=65028732-120f-4830-9f6e-25b76393639e&feed=_qvRgwME
 #EXTINF:-1 tvg-id="PC-b442253823e0" tvg-name="CNBC Power Lunch" group-title="播客 · CNBC",CNBC Power Lunch: [2026-12-23] AI Financing Risks， Winter Storm Forecast and 2027 Stock Picks
@@ -394,12 +398,14 @@ https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/9c1a7910-3bc1-4b12
 https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/9c1a7910-3bc1-4b12-9f5e-bd6526e7fe1d/episodes/c9408a72-f77d-4d9c-a3a9-b63832bd574f/audio/128/default.mp3?aid=rss_feed&awCollectionId=9c1a7910-3bc1-4b12-9f5e-bd6526e7fe1d&awEpisodeId=c9408a72-f77d-4d9c-a3a9-b63832bd574f&feed=_qvRgwME
 #EXTINF:-1 tvg-id="PC-2bac64dcd87e" tvg-name="CNBC Power Lunch" group-title="播客 · CNBC",CNBC Power Lunch: [2026-12-11] Regional Banks， Cyber Risk， Oil Slide and AI Stock Picks
 https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/9c1a7910-3bc1-4b12-9f5e-bd6526e7fe1d/episodes/29179233-a469-48f6-94a5-c3969624a5eb/audio/128/default.mp3?aid=rss_feed&awCollectionId=9c1a7910-3bc1-4b12-9f5e-bd6526e7fe1d&awEpisodeId=29179233-a469-48f6-94a5-c3969624a5eb&feed=_qvRgwME
-#EXTINF:-1 tvg-id="PC-55f602c2573b" tvg-name="CNBC Power Lunch" group-title="播客 · CNBC",CNBC Power Lunch: [2026-12-10] AI Sell-Off， Palantir’s Alex Karp and Nscale Funding Fallout
-https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/9c1a7910-3bc1-4b12-9f5e-bd6526e7fe1d/episodes/f656e72d-b7e2-47ac-be9e-2733374ee113/audio/128/default.mp3?aid=rss_feed&awCollectionId=9c1a7910-3bc1-4b12-9f5e-bd6526e7fe1d&awEpisodeId=f656e72d-b7e2-47ac-be9e-2733374ee113&feed=_qvRgwME
-#EXTINF:-1 tvg-id="PC-8231c51bda9f" tvg-name="CNBC Power Lunch" group-title="播客 · CNBC",CNBC Power Lunch: [2026-12-09] Fed Rate Hike Reaction: Stocks Fall on Hawkish 2027 Outlook
-https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/9c1a7910-3bc1-4b12-9f5e-bd6526e7fe1d/episodes/102d9e26-dc2e-43bc-99d4-75dcfc3dea4d/audio/128/default.mp3?aid=rss_feed&awCollectionId=9c1a7910-3bc1-4b12-9f5e-bd6526e7fe1d&awEpisodeId=102d9e26-dc2e-43bc-99d4-75dcfc3dea4d&feed=_qvRgwME
 
 # ===== CNBC Squawk on the Street =====
+#EXTINF:-1 tvg-id="PC-c4e9bbb4cefc" tvg-name="CNBC Squawk on the Street" group-title="播客 · CNBC",CNBC Squawk on the Street: [2026-12-30] AI Cyber Risk， Fed Minutes Ahead and CRE Opportunities
+https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/772daf2b-4aa5-445b-9969-6ecd181231b1/episodes/7233196d-147e-497e-b1d1-eb62c5486dba/audio/128/default.mp3?aid=rss_feed&awCollectionId=772daf2b-4aa5-445b-9969-6ecd181231b1&awEpisodeId=7233196d-147e-497e-b1d1-eb62c5486dba&feed=GcylmXl7
+#EXTINF:-1 tvg-id="PC-5d822058cb68" tvg-name="CNBC Squawk on the Street" group-title="播客 · CNBC",CNBC Squawk on the Street: [2026-12-30] Top AI Voices Warn of Risks， Coinbase Chief Security Officer on Hack， Bunker Builder on AI Fears
+https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/772daf2b-4aa5-445b-9969-6ecd181231b1/episodes/a4360360-83d8-4854-8f1f-813152d17b13/audio/128/default.mp3?aid=rss_feed&awCollectionId=772daf2b-4aa5-445b-9969-6ecd181231b1&awEpisodeId=a4360360-83d8-4854-8f1f-813152d17b13&feed=GcylmXl7
+#EXTINF:-1 tvg-id="PC-3d81769b7b83" tvg-name="CNBC Squawk on the Street" group-title="播客 · CNBC",CNBC Squawk on the Street: [2026-12-30] AI Risk Warnings， Oracle’s Chip Financing and Market Crosscurrents
+https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/772daf2b-4aa5-445b-9969-6ecd181231b1/episodes/06b81a97-91f6-4ff4-84be-f9f43006bb9a/audio/128/default.mp3?aid=rss_feed&awCollectionId=772daf2b-4aa5-445b-9969-6ecd181231b1&awEpisodeId=06b81a97-91f6-4ff4-84be-f9f43006bb9a&feed=GcylmXl7
 #EXTINF:-1 tvg-id="PC-71123cb5d3ec" tvg-name="CNBC Squawk on the Street" group-title="播客 · CNBC",CNBC Squawk on the Street: [2026-12-29] 2027 Market Outlook: Bonds， AI CapEx， Tesla CyberCab and Cuba
 https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/772daf2b-4aa5-445b-9969-6ecd181231b1/episodes/fabc679f-8c90-4521-8e11-a0707a0a9369/audio/128/default.mp3?aid=rss_feed&awCollectionId=772daf2b-4aa5-445b-9969-6ecd181231b1&awEpisodeId=fabc679f-8c90-4521-8e11-a0707a0a9369&feed=GcylmXl7
 #EXTINF:-1 tvg-id="PC-74abf7ae2da3" tvg-name="CNBC Squawk on the Street" group-title="播客 · CNBC",CNBC Squawk on the Street: [2026-12-29] Squawk on the Street: Fed Collar， AI Hacks and Housing Outlook
@@ -418,12 +424,6 @@ https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/772daf2b-4aa5-445b
 https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/772daf2b-4aa5-445b-9969-6ecd181231b1/episodes/4988c7d4-f13b-4836-9e66-9ac51952f9f4/audio/128/default.mp3?aid=rss_feed&awCollectionId=772daf2b-4aa5-445b-9969-6ecd181231b1&awEpisodeId=4988c7d4-f13b-4836-9e66-9ac51952f9f4&feed=GcylmXl7
 #EXTINF:-1 tvg-id="PC-c4b80138e2a7" tvg-name="CNBC Squawk on the Street" group-title="播客 · CNBC",CNBC Squawk on the Street: [2026-12-24] U.S.-China Trade Truce， Altman's Push for AI Oversight and Santa Claus Rally Hopes
 https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/772daf2b-4aa5-445b-9969-6ecd181231b1/episodes/a89f221c-4425-4aec-b60d-3fe870739caf/audio/128/default.mp3?aid=rss_feed&awCollectionId=772daf2b-4aa5-445b-9969-6ecd181231b1&awEpisodeId=a89f221c-4425-4aec-b60d-3fe870739caf&feed=GcylmXl7
-#EXTINF:-1 tvg-id="PC-5fa2bdb581fd" tvg-name="CNBC Squawk on the Street" group-title="播客 · CNBC",CNBC Squawk on the Street: [2026-12-23] 2027 Tech Predictions， Former CEA Chair on Inflation & Oil Prices Fall
-https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/772daf2b-4aa5-445b-9969-6ecd181231b1/episodes/0daee86e-6674-48a5-9f62-201eb6b08c4c/audio/128/default.mp3?aid=rss_feed&awCollectionId=772daf2b-4aa5-445b-9969-6ecd181231b1&awEpisodeId=0daee86e-6674-48a5-9f62-201eb6b08c4c&feed=GcylmXl7
-#EXTINF:-1 tvg-id="PC-3217735a45a7" tvg-name="CNBC Squawk on the Street" group-title="播客 · CNBC",CNBC Squawk on the Street: [2026-12-23] AI Chip Export Controls， New Inflation Data and 2027 Oil Outlook
-https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/772daf2b-4aa5-445b-9969-6ecd181231b1/episodes/351a67ec-5154-45a2-9648-fe906b831b27/audio/128/default.mp3?aid=rss_feed&awCollectionId=772daf2b-4aa5-445b-9969-6ecd181231b1&awEpisodeId=351a67ec-5154-45a2-9648-fe906b831b27&feed=GcylmXl7
-#EXTINF:-1 tvg-id="PC-1f5f617ddde9" tvg-name="CNBC Squawk on the Street" group-title="播客 · CNBC",CNBC Squawk on the Street: [2026-12-23] Chips Extend Losses， Trump and AI Export Controls， NVIDIA Downgrade
-https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/772daf2b-4aa5-445b-9969-6ecd181231b1/episodes/22b65ece-f7f3-430b-b5db-5812c2033743/audio/128/default.mp3?aid=rss_feed&awCollectionId=772daf2b-4aa5-445b-9969-6ecd181231b1&awEpisodeId=22b65ece-f7f3-430b-b5db-5812c2033743&feed=GcylmXl7
 
 # ===== CNBC Halftime Report =====
 #EXTINF:-1 tvg-id="PC-73cc1a628799" tvg-name="CNBC Halftime Report" group-title="播客 · CNBC",CNBC Halftime Report: [2026-12-29] 2027 Market Playbook: Fed， AI， Bonds and Stocks
@@ -452,6 +452,8 @@ https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/26b7b638-4673-47c3
 https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/26b7b638-4673-47c3-a344-1eb24efbcfff/episodes/6a527d25-bd68-4d25-84a7-ecc252f0211f/audio/128/default.mp3?aid=rss_feed&awCollectionId=26b7b638-4673-47c3-a344-1eb24efbcfff&awEpisodeId=6a527d25-bd68-4d25-84a7-ecc252f0211f&feed=qltQrd_8
 
 # ===== CNBC Worldwide Exchange =====
+#EXTINF:-1 tvg-id="PC-eabad3d815a6" tvg-name="CNBC Worldwide Exchange" group-title="播客 · CNBC",CNBC Worldwide Exchange: [2026-12-30] Morning Call: Fed Minutes， AI Risk and 2027 Market Setup
+https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/04f0d741-80e7-4bb4-9be4-a4fcc61db758/episodes/f6250667-3024-432c-9426-5ccf79ecf4e9/audio/128/default.mp3?aid=rss_feed&awCollectionId=04f0d741-80e7-4bb4-9be4-a4fcc61db758&awEpisodeId=f6250667-3024-432c-9426-5ccf79ecf4e9&feed=Bt3ITxGl
 #EXTINF:-1 tvg-id="PC-3cdae1c395ff" tvg-name="CNBC Worldwide Exchange" group-title="播客 · CNBC",CNBC Worldwide Exchange: [2026-12-29] U.S.-China Chip Curbs， Space Investing and 2027 Market Outlook
 https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/04f0d741-80e7-4bb4-9be4-a4fcc61db758/episodes/f81b4a9a-62a4-485a-a9e1-b7669ed34d75/audio/128/default.mp3?aid=rss_feed&awCollectionId=04f0d741-80e7-4bb4-9be4-a4fcc61db758&awEpisodeId=f81b4a9a-62a4-485a-a9e1-b7669ed34d75&feed=Bt3ITxGl
 #EXTINF:-1 tvg-id="PC-a64bf8dcb740" tvg-name="CNBC Worldwide Exchange" group-title="播客 · CNBC",CNBC Worldwide Exchange: [2026-12-28] U.S. Strike on Cuba， Market Reaction and AI Chip Export Risks
@@ -474,10 +476,10 @@ https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/04f0d741-80e7-4bb4
 https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/04f0d741-80e7-4bb4-9be4-a4fcc61db758/episodes/dd73fdba-77a7-4342-b383-47c10e02fbb0/audio/128/default.mp3?aid=rss_feed&awCollectionId=04f0d741-80e7-4bb4-9be4-a4fcc61db758&awEpisodeId=dd73fdba-77a7-4342-b383-47c10e02fbb0&feed=Bt3ITxGl
 #EXTINF:-1 tvg-id="PC-9eece9c5dcbc" tvg-name="CNBC Worldwide Exchange" group-title="播客 · CNBC",CNBC Worldwide Exchange: [2026-12-14] AI Trade Stress， Palantir’s Sovereign AI and G20 Market Risks
 https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/04f0d741-80e7-4bb4-9be4-a4fcc61db758/episodes/92ddb5c9-5850-4612-a8da-13074326b50e/audio/128/default.mp3?aid=rss_feed&awCollectionId=04f0d741-80e7-4bb4-9be4-a4fcc61db758&awEpisodeId=92ddb5c9-5850-4612-a8da-13074326b50e&feed=Bt3ITxGl
-#EXTINF:-1 tvg-id="PC-d00140523c5c" tvg-name="CNBC Worldwide Exchange" group-title="播客 · CNBC",CNBC Worldwide Exchange: [2026-12-11] AI Sell-Off， Fed Hawks and Nvidia Credit Fears
-https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/04f0d741-80e7-4bb4-9be4-a4fcc61db758/episodes/b4e4d7e9-6b02-4038-890b-d7f5dd7f1bca/audio/128/default.mp3?aid=rss_feed&awCollectionId=04f0d741-80e7-4bb4-9be4-a4fcc61db758&awEpisodeId=b4e4d7e9-6b02-4038-890b-d7f5dd7f1bca&feed=Bt3ITxGl
 
 # ===== CNBC The Exchange =====
+#EXTINF:-1 tvg-id="PC-36d230051e2f" tvg-name="CNBC The Exchange" group-title="播客 · CNBC",CNBC The Exchange: [2026-12-30] AI Safety Warnings， Chip Deals and the Case for Stock Picking
+https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/6238655f-ae42-419d-a14c-edccbf577d8e/episodes/b877fdbe-2b6e-4f46-a9d9-fa22d592f446/audio/128/default.mp3?aid=rss_feed&awCollectionId=6238655f-ae42-419d-a14c-edccbf577d8e&awEpisodeId=b877fdbe-2b6e-4f46-a9d9-fa22d592f446&feed=tc4zxWgX
 #EXTINF:-1 tvg-id="PC-7f2ac8b18b3f" tvg-name="CNBC The Exchange" group-title="播客 · CNBC",CNBC The Exchange: [2026-12-29] AI Spending， Cuba Strikes and Oil Risk: 2027 Market Outlook
 https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/6238655f-ae42-419d-a14c-edccbf577d8e/episodes/61770b13-8b08-482c-b6ad-f374cb83fe60/audio/128/default.mp3?aid=rss_feed&awCollectionId=6238655f-ae42-419d-a14c-edccbf577d8e&awEpisodeId=61770b13-8b08-482c-b6ad-f374cb83fe60&feed=tc4zxWgX
 #EXTINF:-1 tvg-id="PC-1606d4ae8991" tvg-name="CNBC The Exchange" group-title="播客 · CNBC",CNBC The Exchange: [2026-12-28] U.S. Strikes Cuba， Chip Controls and AI Stock Risks
@@ -500,8 +502,6 @@ https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/6238655f-ae42-419d
 https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/6238655f-ae42-419d-a14c-edccbf577d8e/episodes/807b4d76-460b-48b3-a2d2-731b629c665b/audio/128/default.mp3?aid=rss_feed&awCollectionId=6238655f-ae42-419d-a14c-edccbf577d8e&awEpisodeId=807b4d76-460b-48b3-a2d2-731b629c665b&feed=tc4zxWgX
 #EXTINF:-1 tvg-id="PC-74900e1e16fc" tvg-name="CNBC The Exchange" group-title="播客 · CNBC",CNBC The Exchange: [2026-12-11] AI Data Center Scare， Nvidia Fallout and the Fed’s Hawkish Shift
 https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/6238655f-ae42-419d-a14c-edccbf577d8e/episodes/25221756-8985-43b0-ba1c-e60ec0b9ed7a/audio/128/default.mp3?aid=rss_feed&awCollectionId=6238655f-ae42-419d-a14c-edccbf577d8e&awEpisodeId=25221756-8985-43b0-ba1c-e60ec0b9ed7a&feed=tc4zxWgX
-#EXTINF:-1 tvg-id="PC-594406b23433" tvg-name="CNBC The Exchange" group-title="播客 · CNBC",CNBC The Exchange: [2026-12-11] AI Jitters， Nvidia Hearing and Cyber Threats
-https://dts.podtrac.com/redirect.mp3/cnbc.simplecastaudio.com/6238655f-ae42-419d-a14c-edccbf577d8e/episodes/fe9ec4b8-eb07-467c-b363-a9f9f928bab0/audio/128/default.mp3?aid=rss_feed&awCollectionId=6238655f-ae42-419d-a14c-edccbf577d8e&awEpisodeId=fe9ec4b8-eb07-467c-b363-a9f9f928bab0&feed=tc4zxWgX
 
 # ===== Barron's Streetwise =====
 #EXTINF:-1 tvg-id="PC-ec8e35cacfa0" tvg-name="Barron's Streetwise" group-title="播客 · Barron's 巴伦周刊",Barron's Streetwise: [2026-12-25] Ten Market Lessons for the New Year. Plus， How to Fix Everything.
