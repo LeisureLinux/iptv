@@ -76,6 +76,24 @@ https://iptv.freelamp.com/finance-podcast.m3u  财经播客（路透/WSJ/FT/彭�
 - 无 IPv6 字面量 URL（避免仅 IPv4 环境不可用）
 - 无超长行
 
+## 本地 VLC 播放方案（iPhone 5 / 荣耀 都已实测）
+
+两个一键脚本，都在 `scripts/`：
+
+| 目标 | 脚本 | 做法 |
+|---|---|---|
+| iPhone 5（iOS 10.3 / VLC 2.9） | `vlc_sync.sh` | 走 SSH。VLC 2.9 有“播放列表不能切台”的 bug（VideoLAN #22246），所以拆成**一个频道一个 m3u**，并且往它的 Core Data 里写 Show/Album（填满“电视节目/音乐”两个 tab）+ 290 张自制缩略图 |
+| Android（荣耀 畅玩 50 / MagicOS 8 / Android 14, VLC 3.7.2） | `vlc_sync_adb.sh` | 走 adb。Android 的 VLC 本来就能在一个播放列表里 ⏮⏭ 切台、也能读 EXTINF 的频道名，所以只需把分类目录 + 单频道 m3u + 「全部频道.m3u」推到 `/sdcard/Documents/IPTV/` |
+
+### 两个平台的关键差异
+
+- **Android 不需要那一套 Show/Album/缩略图敏强**：VLC Android 原生支持 playlist 切台。不过分类目录还是照搬了一份，方便按类翻阅。
+- **Android 14 分区存储**：VLC 首次会提示“无法访问您的所有文件”，要 `adb shell appops set org.videolan.vlc MANAGE_EXTERNAL_STORAGE allow`（或手动在设置里给“所有文件访问权限”）。
+- **Android 上 m3u 文件图标显示为警告三角形**（VLC 浏览器没给 `.m3u` 映射图标），不影响播放。
+- **iPhone 那边 VLC 的偏好**：`network-caching=500`（默认 999）在 App 容器的 `Library/Preferences/org.videolan.vlc-ios.custom.plist` 里；`AutomaticallyPlayNextItem` 默认就是 YES，靠它才能建起整季播放列表、让 ⏮⏭ 能切台。
+
+iPhone 5 上的详细踩坑记录见 `~/codex/fix-my-h3c-laptop/niri/docs/jailbrake-iphone5.md`（§7.6）。
+
 ## 更新
 
 ```bash
