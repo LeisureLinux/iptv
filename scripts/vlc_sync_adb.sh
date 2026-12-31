@@ -54,6 +54,12 @@ say "3/4 推送（先清空旧目录）"
 tar czf "$work/iptv.tar.gz" -C "$work/tree" .
 adb -s "$DEV" shell "mkdir -p '$DEST' && rm -rf '$DEST'/*"
 adb -s "$DEV" push "$work/全部频道.m3u" "$DEST/" >/dev/null
+# uu-player 自带的频道列表（assets/leisurelinux.m3u，67 个台，其中 50 个不在 all.m3u 里）
+UU="$ROOT/../uu-player/assets/leisurelinux.m3u"
+if [ -f "$UU" ]; then
+    adb -s "$DEV" push "$UU" "$DEST/uu-player.m3u" >/dev/null
+    echo "已附上 uu-player.m3u（$(grep -c '^#EXTINF' "$UU") 个频道）"
+fi
 adb -s "$DEV" push "$work/iptv.tar.gz" "$DEST/" >/dev/null
 adb -s "$DEV" shell "cd '$DEST' && tar xzf iptv.tar.gz && rm iptv.tar.gz"
 
@@ -70,4 +76,7 @@ cat <<'TIPS'
         adb shell appops set org.videolan.vlc MANAGE_EXTERNAL_STORAGE allow
   · VLC → 浏览 → 内部存储 → Documents → IPTV，点右上角 ♥ 可加到「收藏」
   · 「全部频道.m3u」是合并列表，播放后底部 ⏮ ⏭ 直接切台
+  · 若「播放列表」tab 是空的：VLC → 更多 → 设置 → 媒体库文件夹 →
+    内部存储 → Documents → 勾选 IPTV（VLC 只把媒体库扫到的 m3u 当播放列表）
+  · 「视频」tab 空着是正常的：那是视频文件（mp4/mkv）的媒体库，m3u 不算视频
 TIPS

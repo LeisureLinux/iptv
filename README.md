@@ -90,6 +90,12 @@ https://iptv.freelamp.com/finance-podcast.m3u  财经播客（路透/WSJ/FT/彭�
 - **Android 不需要那一套 Show/Album/缩略图敏强**：VLC Android 原生支持 playlist 切台。不过分类目录还是照搬了一份，方便按类翻阅。
 - **Android 14 分区存储**：VLC 首次会提示“无法访问您的所有文件”，要 `adb shell appops set org.videolan.vlc MANAGE_EXTERNAL_STORAGE allow`（或手动在设置里给“所有文件访问权限”）。
 - **Android 上 m3u 文件图标显示为警告三角形**（VLC 浏览器没给 `.m3u` 映射图标），不影响播放。
+- **VLC Android 的「视频」tab 为什么空**：那是**视频文件**（mp4/mkv/ts…）的媒体库，m3u 播放列表不算视频。看频道用「浏览」或「播放列表」。
+- **「播放列表」tab 一开始也是空的**：VLC 只把**媒体库文件夹扫到的** m3u 认作播放列表。要先去
+  **更多 → 设置 → 媒体库文件夹 → 内部存储 → Documents → 勾选 IPTV**，之后 290 个单频道播放列表
+  + 全部频道.m3u + uu-player.m3u 都会列在那里（每条显示「N 条轨道」）。
+- **uu-player 的频道列表也一并推了**：`uu-player/assets/leisurelinux.m3u`（67 个台，覆盖 44 地方 + 11 纪录 + 4 宁波 + 4 卫视 + 2 数字 + 2 央视），其中 50 个不在 all.m3u 里，落在 `/sdcard/Documents/IPTV/uu-player.m3u`。
+  而 `uu-player/vod-sources.json` 那套「影视采集接口」VLC 用不上——那是需要查 JSON API 的点播功能，只有 UU-Player 自己能做。
 - **iPhone 那边 VLC 的偏好**：`network-caching=500`（默认 999）在 App 容器的 `Library/Preferences/org.videolan.vlc-ios.custom.plist` 里；`AutomaticallyPlayNextItem` 默认就是 YES，靠它才能建起整季播放列表、让 ⏮⏭ 能切台。
 
 iPhone 5 上的详细踩坑记录见 `~/codex/fix-my-h3c-laptop/niri/docs/jailbrake-iphone5.md`（§7.6）。
