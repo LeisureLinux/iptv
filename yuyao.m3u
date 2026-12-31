@@ -6,6 +6,18 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-2471a6442ceb" tvg-name="深学笃行党代会精神 奋力建设“余山姚水名城 现代产业强市”" group-title="余姚 · 点播",深学笃行党代会精神 奋力建设“余山姚水名城 现代产业强市” (3:26, 65MB)
+https://mc-public.yynews.com.cn/18339499293508_hd.mp4?width=1280&height=720&isVertical=0&fsize=68075964&duration=206.0
+#EXTINF:-1 tvg-id="YY-9b9e66ea6363" tvg-name="市第十七次党代会主席团举行第六次会议" group-title="余姚 · 点播",市第十七次党代会主席团举行第六次会议 (0:24, 8MB)
+https://mc-public.yynews.com.cn/18339493732740_hd.mp4?width=1280&height=720&isVertical=0&fsize=7920994&duration=24.0
+#EXTINF:-1 tvg-id="YY-13616e9d94a5" tvg-name="市第十七次党代会举行第三次全体会议" group-title="余姚 · 点播",市第十七次党代会举行第三次全体会议 (1:13, 24MB)
+https://mc-public.yynews.com.cn/18339489418952_hd.mp4?width=1280&height=720&isVertical=0&fsize=24910497&duration=73.0
+#EXTINF:-1 tvg-id="YY-226c5c904a37" tvg-name="中共余姚市第十七届纪律检查委员会举行第一次全体会议" group-title="余姚 · 点播",中共余姚市第十七届纪律检查委员会举行第一次全体会议 (0:31, 11MB)
+https://mc-public.yynews.com.cn/18339480047752_hd.mp4?width=1280&height=720&isVertical=0&fsize=11357174&duration=31.0
+#EXTINF:-1 tvg-id="YY-60a041d8b10c" tvg-name="中共余姚市第十七届委员会举行第一次全体会议" group-title="余姚 · 点播",中共余姚市第十七届委员会举行第一次全体会议 (3:59, 77MB)
+https://mc-public.yynews.com.cn/18339474348612_hd.mp4?width=1280&height=720&isVertical=0&fsize=80320028&duration=239.0
+#EXTINF:-1 tvg-id="YY-21f15c04a10b" tvg-name="中国共产党余姚市第十七次代表大会胜利闭幕" group-title="余姚 · 点播",中国共产党余姚市第十七次代表大会胜利闭幕 (7:26, 143MB)
+https://mc-public.yynews.com.cn/18339467182664_hd.mp4?width=1280&height=720&isVertical=0&fsize=150005360&duration=446.0
 #EXTINF:-1 tvg-id="YY-58291dd4e914" tvg-name="鹿亭乡：“红韵绿动”绘新卷 激活山区共富新动能" group-title="余姚 · 点播",鹿亭乡：“红韵绿动”绘新卷 激活山区共富新动能 (2:32, 48MB)
 https://mc-public.yynews.com.cn/18333891949192_hd.mp4?width=1280&height=720&isVertical=0&fsize=50193206&duration=152.0
 #EXTINF:-1 tvg-id="YY-d9d61b43b6ff" tvg-name="市第十七次党代会主席团举行常务委员会会议" group-title="余姚 · 点播",市第十七次党代会主席团举行常务委员会会议 (0:38, 13MB)
@@ -34,15 +46,3 @@ https://mc-public.yynews.com.cn/18328406409480_hd.mp4?width=1280&height=720&isVe
 https://mc-public.yynews.com.cn/18328401829508_hd.mp4?width=1280&height=720&isVertical=0&fsize=40581505&duration=116.0
 #EXTINF:-1 tvg-id="YY-8a08c77a7f32" tvg-name="市第十七次党代会主席团举行第二次会议" group-title="余姚 · 点播",市第十七次党代会主席团举行第二次会议 (0:52, 17MB)
 https://mc-public.yynews.com.cn/18328397512452_hd.mp4?width=1280&height=720&isVertical=0&fsize=18217106&duration=52.0
-#EXTINF:-1 tvg-id="YY-d9415327b858" tvg-name="寒潮来袭 农技人员护航杨梅安全越冬" group-title="余姚 · 点播",寒潮来袭 农技人员护航杨梅安全越冬 (1:50, 35MB)
-https://mc-public.yynews.com.cn/18322945062920_hd.mp4?width=1280&height=720&isVertical=0&fsize=37152880&duration=110.0
-#EXTINF:-1 tvg-id="YY-c5a3510eb60b" tvg-name="收官战余姚队2:3不敌江北队" group-title="余姚 · 点播",收官战余姚队2:3不敌江北队 (1:48, 34MB)
-https://mc-public.yynews.com.cn/18322943139720_hd.mp4?width=1280&height=720&isVertical=0&fsize=35836841&duration=108.0
-#EXTINF:-1 tvg-id="YY-634208ef58da" tvg-name="“YAO您上春晚”2027余姚春晚全民海选举行" group-title="余姚 · 点播",“YAO您上春晚”2027余姚春晚全民海选举行 (1:27, 30MB)
-https://mc-public.yynews.com.cn/18322940777284_hd.mp4?width=1280&height=720&isVertical=0&fsize=31761320&duration=87.0
-#EXTINF:-1 tvg-id="YY-7d7768f4d22f" tvg-name="市第十七次党代会代表向大会报到" group-title="余姚 · 点播",市第十七次党代会代表向大会报到 (2:17, 44MB)
-https://mc-public.yynews.com.cn/18322935603588_hd.mp4?width=1280&height=720&isVertical=0&fsize=46271536&duration=137.0
-#EXTINF:-1 tvg-id="YY-cea74264a339" tvg-name="市第十七次党代会各代表团开展活动" group-title="余姚 · 点播",市第十七次党代会各代表团开展活动 (0:27, 8MB)
-https://mc-public.yynews.com.cn/18322931325060_hd.mp4?width=1280&height=720&isVertical=0&fsize=8640523&duration=27.0
-#EXTINF:-1 tvg-id="YY-b75bfb68f64d" tvg-name="市第十七次党代会举行代表团召集人会议" group-title="余姚 · 点播",市第十七次党代会举行代表团召集人会议 (1:15, 25MB)
-https://mc-public.yynews.com.cn/18322927476232_hd.mp4?width=1280&height=720&isVertical=0&fsize=26389701&duration=75.0
