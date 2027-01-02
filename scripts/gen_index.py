@@ -253,7 +253,7 @@ var FM = /*__FM__*/[];
     for(var i=0;i<fl.length;i++){
       if(fl[i] && fl[i].u!==url) next.push(fl[i]);
     }
-    if(next.length===fl.length){ next.push({n:name,u:url}); }
+    if(next.length===fl.length){ next.unshift({n:name,u:url}); }
     saveFav(next); render();
   }
   function pushHist(name,url){
