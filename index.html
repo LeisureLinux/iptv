@@ -214,6 +214,7 @@ var FM = [{"g": "宁波 · FM", "n": "宁波新闻综合广播 FM92.0", "u": "ht
     var p=v.play(); if(p && p['catch']) p['catch'](function(){});
     pushHist(name,url);
     window.scrollTo(0,0);
+    render();
     renderActive();
   }
   function makeRow(name,url,label){

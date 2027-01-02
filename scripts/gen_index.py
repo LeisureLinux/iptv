@@ -281,6 +281,7 @@ var FM = /*__FM__*/[];
     var p=v.play(); if(p && p['catch']) p['catch'](function(){});
     pushHist(name,url);
     window.scrollTo(0,0);
+    render();
     renderActive();
   }
   function makeRow(name,url,label){
