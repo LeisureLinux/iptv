@@ -182,42 +182,184 @@ CATEGORY_ORDER = [
     "中央台", "省级卫视", "大陆地方台", "台港澳地方台",
     "国外英文财经", "国外综合新闻", "影视连播频道", "历年春晚频道", "少儿频道",
 ]
-NON_EN_HINTS = [
-    "俄语", "西语", "阿语", "Arabic", "Arabiya", "Español", "Русский",
-    "Marathi", "Kannada", "Spanish", "Mongolia", "Awaaz", "Bajar",
-    "CNBC-e", "BFM Business", "Pro Business", "Atameken", "Zee Business",
-    "RT Doc", "RT Español", "Sky News Arabia", "Trực", "VTV",
+
+# ── 语言过滤 ──────────────────────────────────────────────
+# 只保留中文台和英文台，其他语种过滤掉
+NON_CN_EN_PATTERNS = [
+    # 阿拉伯语
+    r"al[- ]?jazeera(?! english)", r"al[- ]?ekhbariya", r"arabiya", r"arab",
+    # 西班牙语/葡萄牙语
+    r"español", r"espanol", r"azteca", r"brasil", r"auriverde",
+    # 德语
+    r"ard[ -]", r"zdf", r"deutsch", r"german",
+    # 韩语
+    r"korea(?!\s*cctv)", r"mbc", r"kbs",
+    # 日语
+    r"nhk(?! world)", r"japan.*jp",
+    # 俄语
+    r"russian", r"русский", r"россия",
+    # 印度各语种
+    r"hindi", r"marathi", r"kannada", r"tamil", r"telugu", r"malayalam",
+    r"bengali", r"gujarati", r"punjab(?!i)", r"bihar",
+    r"ndtv", r"republic", r"wion", r"zee", r"cnbc tv18", r"awaaz", r"bajar",
+    # 法语
+    r"français", r"french", r"bfm",
+    # 意大利语/土耳其语/其他
+    r"italia", r"turkish", r"trt", r"cnbc-e",
+    # 泰语/越南语
+    r"thai", r"vietnam", r"vtv",
+    # 波斯语
+    r"persian", r"iran",
+    # 杂项外国
+    r"albig", r"bein", r"now sports", r"smile joy", r"amc",
+    r"apple tv", r"auriverde", r"band rj", r"babytv", r"felix",
+    r"glitz", r"hgtv", r"sportv", r"cartoon", r"disney",
+    r"axn", r"fx ", r"star ", r"hbo", r"cine", r" paramount",
+    r"history", r"national geo", r"animal planet", r"discovery",
+    r"investigation", r"tnt ", r"tru tv", r"e! ", r"syfy",
+    r"usa network", r"bravo", r"univision", r"telemundo",
+    r"bbc.*(?!world news)", r"itv", r"channel 4", r"channel 5",
 ]
+
+# 测试/时间戳频道（直接丢弃）
+JUNK_PATTERNS = [
+    r"测试", r"test", r"timestamp", r"^\d{4}-\d{2}-\d{2}", r"^2026", r"^2027",
+    r"4K60P", r"4K.*HEVC", r"SDR.*H264", r"^$", r"placeholder",
+]
+
+# 台港澳关键词
+TW_HK_MO = [
+    "TVBS", "三立", "台视", "中天", "东森", "民视", "华视", "公视",
+    "纬来", "人间卫视", "环球电视", "美亚", "龙华", "靖天",
+    "有线新闻", "翡翠台", "本港台", "明珠台", "澳视", "澳门",
+    "TVB", "凤凰", "香港开", "香港国际", "香港文汇",
+    "HLK", "HIT", "MTV亚洲",
+]
+
+# 大陆省级关键词（卫视或省级频道）
+PROVINCE_KEYWORDS = [
+    "北京", "上海", "天津", "重庆", "河北", "山西", "辽宁", "吉林", "黑龙江",
+    "江苏", "浙江", "安徽", "福建", "江西", "山东", "河南", "湖北", "湖南",
+    "广东", "海南", "四川", "贵州", "云南", "陕西", "甘肃", "青海", "台湾",
+    "内蒙古", "广西", "西藏", "宁夏", "新疆", "深圳", "广州", "杭州", "苏州",
+    "南京", "武汉", "成都", "重庆", "西安", "哈尔滨", "长春", "沈阳", "大连",
+    "青岛", "济南", "郑州", "长沙", "福州", "厦门", "昆明", "贵阳", "南宁",
+    "宁波", "余姚", "温州", "无锡", "合肥", "南昌", "汕头", "佛山", "东莞",
+    "乐至", "广安", "旺苍", "河源", "昌黎", "邢台", "邯郸", "七台河", "哈尔滨",
+    "江夏", "赤峰", "楚雄", "兰州", "白城", "四平", "康巴", "潮州",
+]
+
+
 DROP_NAMES = ["ABN China", "Angel TV Chinese", "Bread TV"]
+
+def is_junk(name):
+    n = name.lower()
+    for p in JUNK_PATTERNS:
+        if re.search(p, n, re.I):
+            return True
+    return False
+
+
+def is_non_cn_en(name):
+    """非中文且非英文（其他语种）→ True"""
+    n = name.lower()
+    for p in NON_CN_EN_PATTERNS:
+        if re.search(p, n):
+            return True
+    return False
+
+
+def is_english(name):
+    """纯英文名（无中文字符）"""
+    return bool(re.match(r"^[A-Za-z0-9\s&.!\'\-+]+$", name))
 
 
 def categorize(group, name):
     G = group or ""; N = name or ""
-    if N.startswith("CGTN"):
-        return "中央台"
+    if is_junk(N):
+        return None
     if N in DROP_NAMES or "Religious" in G:
         return None
-    for bad in NON_EN_HINTS:
-        if bad.lower() in (G + N).lower():
-            return None
-    if "春晚" in G: return "历年春晚频道"
-    if "少儿" in N or N == "QTV-6" or "CCTV-14" in N or "动画" in G: return "少儿频道"
-    if "电视剧" in G or "虎牙影视" in G or "1905电影网" in N: return "影视连播频道"
-    if N.startswith("CCTV") or "央视" in G or N in ("中国交通", "直播中国"): return "中央台"
-    if "港澳台" in G or "有线新闻" in N: return "台港澳地方台"
-    if "卫视" in N or N in ("Hunan TV", "Dragon TV International"): return "省级卫视"
-    if "财经" in G: return "国外英文财经"
-    if any(k in G for k in ("新闻 · 国际", "新闻 · 美国", "英文新闻", "国际频道")): return "国外综合新闻"
-    # 大陆地方台判定: 中文名含省市/城市关键词
-    if re.search(r"[\u4e00-\u9fff]", N): return "大陆地方台"
-    if "iptv-org" in G or "General" in G: return "国外综合新闻"
-    return "大陆地方台"
+
+    # CGTN 系列直接归中央台
+    if N.startswith("CGTN") or re.match(r"CGTN[- ]?\d", N):
+        return "中央台"
+
+    # 非中文非英文过滤
+    if is_non_cn_en(N):
+        return None
+
+    # 春晚
+    if "春晚" in G or "春晚" in N: return "历年春晚频道"
+
+    # 少儿
+    if "少儿" in N or "CCTV-14" in N or "CCTV-14" in N.upper() or "动画" in G or "kids" in G.lower():
+        return "少儿频道"
+
+    # 影视连播
+    if "电视剧" in G or "虎牙" in G or "1905" in N or "电影网" in N:
+        return "影视连播频道"
+
+    # 中央台
+    if N.startswith("CCTV") or re.match(r"CCTV[- ]?\d", N) or "央视" in G or "央视频道" in G:
+        return "中央台"
+    if N in ("中国交通", "直播中国", "CGTN"): return "中央台"
+
+    # 台港澳
+    for kw in TW_HK_MO:
+        if kw in N or kw in G:
+            return "台港澳地方台"
+
+    # 省级卫视（卫视 or 省名+卫视）
+    if "卫视" in N: return "省级卫视"
+
+    # 国外英文财经
+    if any(k in G for k in ("财经", "Bloomberg", "CNBC", "Reuters", "Yahoo")):
+        return "国外英文财经"
+    if any(k in N for k in ("Bloomberg", "CNBC", "Reuters", "Yahoo! Finance", "News Capital")):
+        return "国外英文财经"
+
+    # 国外综合新闻（英文名、新闻频道）
+    if is_english(N) and any(k in N.lower() for k in (
+        "news", "cna", "dw ", "france 24", "sky news", "al jazeera english",
+        "abc news", "cbc news", "gb news", "newsmax", "arirang", "sabc",
+        "bbc world", "trt world", "wion",
+    )):
+        return "国外综合新闻"
+
+    # 大陆地方台（含中文地名/城市名）
+    for kw in PROVINCE_KEYWORDS:
+        if kw in N or kw in G:
+            return "大陆地方台"
+
+    # 含中文字符 → 大陆地方台
+    if re.search(r"[\u4e00-\u9fff]", N):
+        return "大陆地方台"
+
+    # 纯英文名但没匹配到上面任何分类 → 丢弃（不太可能是中文用户关心的）
+    return None
 
 
-# ── 渲染 ──────────────────────────────────────────────
 def natkey(t):
     parts = re.split(r"(\d+)", (t or "").lower())
     return [int(p) if p.isdigit() else p for p in parts]
+
+def render_m3u(channels):
+    lines = ["#EXTM3U",
+             "# LeisureLinux 聚合在线源 (aggregate_online.py 自动生成)",
+             "# 仅聚合公开列表，不提供任何内容 | 片源可能随时失效"]
+    by_cat = {}
+    for c in channels:
+        by_cat.setdefault(c["cat"], []).append(c)
+    for cat in CATEGORY_ORDER:
+        arr = sorted(by_cat.get(cat, []), key=lambda x: natkey(x["norm"] or x["name"]))
+        if not arr:
+            continue
+        for c in arr:
+            logo_attr = f' tvg-logo="{c["logo"]}"' if c.get("logo") else ""
+            lines.append(f'#EXTINF:-1 tvg-id="{c["norm"]}"{logo_attr} group-title="{cat}",{c["name"]}')
+            lines.append(c["url"])
+    return "\n".join(lines) + "\n"
 
 
 def render_m3u(channels):

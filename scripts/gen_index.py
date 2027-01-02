@@ -76,6 +76,9 @@ DROP_NAMES = ["ABN China", "Angel TV Chinese", "Bread TV"]
 def categorize(group, name):
     """把 (group-title, 频道名) 归到 9 大分类之一；返回 None 表示丢弃。"""
     G = group or ""
+    # aggregate_online.py 生成的 all.m3u 已经正确分类，直接透传
+    if G in CATEGORY_ORDER:
+        return G
     N = name or ""
     # 央视 CGTN 系列保留（不因“西语/阿语”被当成非英文台过滤）
     if N.startswith("CGTN"):
