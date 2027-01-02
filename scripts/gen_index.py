@@ -163,7 +163,7 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
 var CH = /*__DATA__*/[];
 var FM = /*__FM__*/[];
 (function(){
-  var K_HIST='iptv_hist_v1', K_FAV='iptv_fav_v1', K_LAST='iptv_last_v1';
+  var K_HIST='iptv_hist_v1', K_FAV_TV='iptv_fav_tv_v1', K_FAV_FM='iptv_fav_fm_v1', K_LAST='iptv_last_v1';
   var HIST_MAX=30;
   var list=document.getElementById('list');
   var v=document.getElementById('v');
@@ -185,7 +185,24 @@ var FM = /*__FM__*/[];
   var vodResults=document.getElementById('vodResults');
   var vodDetail=document.getElementById('vodDetail');
   var view='all', kw='', currentUrl='', currentName='', activeTab='live';
-  var hist=lsGet(K_HIST,[]), fav=lsGet(K_FAV,[]), last=lsGet(K_LAST,null);
+  var hist=lsGet(K_HIST,[]), last=lsGet(K_LAST,null);
+  var favTV=lsGet(K_FAV_TV,null), favFM=lsGet(K_FAV_FM,null);
+  // 旧版单一收藏表 iptv_fav_v1 → 按 URL 归到 TV / FM 两个收藏
+  if(!favTV || !favFM){
+    var oldFav=lsGet('iptv_fav_v1',[]);
+    if(!favTV) favTV=[];
+    if(!favFM) favFM=[];
+    var fmSet={};
+    for(var fi=0;fi<(typeof FM!=='undefined'?FM:[]).length;fi++) fmSet[FM[fi].u]=1;
+    for(var oi=0;oi<(oldFav||[]).length;oi++){
+      var oe=oldFav[oi]; if(!oe||!oe.u) continue;
+      if(fmSet[oe.u]){ favFM.push(oe); } else { favTV.push(oe); }
+    }
+    lsSet(K_FAV_TV,favTV); lsSet(K_FAV_FM,favFM);
+    try{ localStorage.removeItem('iptv_fav_v1'); }catch(e){}
+  }
+  function curFav(){ return activeTab==='fm' ? favFM : favTV; }
+  function saveFav(a){ if(activeTab==='fm'){ favFM=a; lsSet(K_FAV_FM,a); } else { favTV=a; lsSet(K_FAV_TV,a); } }
 
   function lsGet(k,def){
     try{ var s=localStorage.getItem(k); return s?JSON.parse(s):def; }catch(e){ return def; }
@@ -198,16 +215,18 @@ var FM = /*__FM__*/[];
     else { el.className=el.className.replace(/\s*hide\s*/g,' ').replace(/^\s+|\s+$/g,''); }
   }
   function isFav(url){
-    for(var i=0;i<fav.length;i++){ if(fav[i] && fav[i].u===url) return true; }
+    var fl=curFav();
+    for(var i=0;i<fl.length;i++){ if(fl[i] && fl[i].u===url) return true; }
     return false;
   }
   function toggleFav(name,url){
+    var fl=curFav();
     var next=[];
-    for(var i=0;i<fav.length;i++){
-      if(fav[i] && fav[i].u!==url) next.push(fav[i]);
+    for(var i=0;i<fl.length;i++){
+      if(fl[i] && fl[i].u!==url) next.push(fl[i]);
     }
-    if(next.length===fav.length){ next.push({n:name,u:url}); }
-    fav=next; lsSet(K_FAV,fav); render();
+    if(next.length===fl.length){ next.push({n:name,u:url}); }
+    saveFav(next); render();
   }
   function pushHist(name,url){
     var next=[], t=Date.now();
@@ -285,9 +304,10 @@ var FM = /*__FM__*/[];
       return;
     }
     if(view==='fav'){
-      list.appendChild(heading('收藏频道'));
-      for(var j=0;j<fav.length;j++){
-        var f=fav[j];
+      list.appendChild(heading(activeTab==='fm'?'收藏广播':'收藏频道'));
+      var fl2=curFav();
+      for(var j=0;j<fl2.length;j++){
+        var f=fl2[j];
         if(f && filterMatch(f.n,'')){ list.appendChild(makeRow(f.n,f.u,'')); count++; }
       }
       if(!count) list.appendChild(emptyRow('还没有收藏，点频道右侧 ★ 添加'));
