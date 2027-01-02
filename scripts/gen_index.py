@@ -492,7 +492,7 @@ var FM = /*__FM__*/[];
     if(DEAD[url]){
       var w=document.createElement('span');
       w.className='warn'; w.textContent='!';
-      w.title='浏览器下可能无法播放';
+      w.title='http 源：若播放失败，请改用 http://iptv.freelamp.com 访问';
       row.appendChild(w);
     }
     row.appendChild(a);
