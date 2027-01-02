@@ -563,10 +563,10 @@ var CH = /*__DATA__*/[];
   authKey.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); authSubmit.onclick(); } });
   // 通过 URL 片段 #k=<64hex> 自动登录（片段不会发给服务器；用完立即 replaceState 清掉）
   // URL 片段 #pair=<64hex> → 换一个 8 位一次性配对码显示在屏幕上（给另一台设备手输）
-  (function pairFromHash(){
+  function pairFromHash(){
     var h=location.hash||'';
     var m=h.match(/(?:^#|&)pair=([0-9a-fA-F]{64})/);
-    if(!m) return;
+    if(!m) return false;
     var k0=m[1];
     try{ if(window.history && history.replaceState) history.replaceState(null,'',location.pathname+location.search); }catch(e){}
     var x=new XMLHttpRequest();
@@ -586,15 +586,20 @@ var CH = /*__DATA__*/[];
       }
     };
     x.send(JSON.stringify({apikey:k0}));
-  })();
-  (function autoLoginFromHash(){
+    return true;
+  }
+  function autoLoginFromHash(){
     var h=location.hash||'';
     var m=h.match(/(?:^#|&)k=([0-9a-fA-F]{64})/);
-    if(!m) return;
+    if(!m) return false;
     try{ if(window.history && history.replaceState) history.replaceState(null,'',location.pathname+location.search); }catch(e){}
     authKey.value=m[1];
     authSubmit.onclick();
-  })();
+    return true;
+  }
+  function handleHash(){ if(pairFromHash()) return; autoLoginFromHash(); }
+  window.addEventListener('hashchange', handleHash);
+  handleHash();
   render();
 })();
 </script>
