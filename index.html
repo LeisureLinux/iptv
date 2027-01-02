@@ -19,6 +19,8 @@ video{width:100%;background:#000;border-radius:8px;min-height:180px}
 #tools input#q,#tools input#vq{-webkit-flex:1;flex:1;min-width:140px;-webkit-appearance:none}
 #tools button.on{background:#ff9d3c;color:#111;border-color:#ff9d3c}
 h2{font-size:15px;color:#ff9d3c;margin:16px 0 6px;border-bottom:1px solid #333;padding-bottom:4px}
+h2.cat-head{cursor:pointer;-webkit-tap-highlight-color:rgba(255,255,255,.12)}
+h2.cat-head span.cat-arrow{float:right;font-size:12px;color:#9ca3af}
 .row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:5px 0;background:#1e1e1e;border-radius:8px}
 .row.active,.row.sel{background:#333}
 .warn{color:#ff9d3c;font-size:13px;padding:0 6px;flex-shrink:0}
@@ -140,7 +142,7 @@ var FM = [{"g": "宁波 · FM", "n": "宁波新闻综合广播 FM92.0", "u": "ht
   var vodRecentEl=document.getElementById('vodRecent');
   var DEAD={};
   (function(){ for(var i=0;i<CH.length;i++){ if(CH[i].d) DEAD[CH[i].u]=1; } })();
-  var view='all', kw='', currentUrl='', currentName='', activeTab='live';
+  var view='all', kw='', currentUrl='', currentName='', activeTab='live', openCat='';
   var favTV=lsGet(K_FAV_TV,null), favFM=lsGet(K_FAV_FM,null);
   var histTV=lsGet(K_HIST_TV,null), histFM=lsGet(K_HIST_FM,null);
   var lastTV=lsGet(K_LAST_TV,null), lastFM=lsGet(K_LAST_FM,null);
@@ -358,11 +360,25 @@ var FM = [{"g": "宁波 · FM", "n": "宁波新闻综合广播 FM92.0", "u": "ht
       if(!groups[g]){ groups[g]=[]; order.push(g); }
       groups[g].push(c); count++;
     }
+    if(openCat && order.indexOf(openCat)<0) openCat='';
+    if(!openCat && order.length) openCat=order[0];
     for(var n=0;n<order.length;n++){
-      list.appendChild(heading(order[n]));
-      var arr=groups[order[n]];
-      for(var x=0;x<arr.length;x++){
-        list.appendChild(makeRow(arr[x].n,arr[x].u,''));
+      var gname=order[n];
+      var h=heading(gname);
+      if(!kw && order.length>1){
+        h.className='cat-head';
+        h.setAttribute('data-cat',gname);
+        var arrow=document.createElement('span');
+        arrow.className='cat-arrow';
+        arrow.textContent=(openCat===gname)?'▾':'▸';
+        h.appendChild(arrow);
+      }
+      list.appendChild(h);
+      if(kw || openCat===gname){
+        var arr=groups[gname];
+        for(var x=0;x<arr.length;x++){
+          list.appendChild(makeRow(arr[x].n,arr[x].u,''));
+        }
       }
     }
     if(!count) list.appendChild(emptyRow('没有匹配的频道'));
@@ -395,9 +411,14 @@ var FM = [{"g": "宁波 · FM", "n": "宁波新闻综合广播 FM92.0", "u": "ht
   // 点击频道（用 parentNode 上溯代替 iOS 9 不支持的 closest）
   list.addEventListener('click', function(ev){
     var el=ev.target;
-    while(el && el!==list && !(el.tagName==='A' && el.className.indexOf('ch')>=0)) el=el.parentNode;
+    while(el && el!==list && !(el.tagName==='A' && el.className.indexOf('ch')>=0) && !(el.tagName==='H2' && el.className.indexOf('cat-head')>=0)) el=el.parentNode;
     if(!el || el===list) return;
     ev.preventDefault();
+    if(el.tagName==='H2'){
+      openCat=(openCat===el.getAttribute('data-cat'))?'':el.getAttribute('data-cat');
+      render();
+      return;
+    }
     play(el.getAttribute('data-name'), el.getAttribute('data-url'));
   });
   bAll.onclick=function(){ setView('all'); };
@@ -901,8 +922,8 @@ var FM = [{"g": "宁波 · FM", "n": "宁波新闻综合广播 FM92.0", "u": "ht
 
   // 快捷键提示仅在桌面浏览器显示（触屏设备隐藏）
   (function(){
-    var isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints>0) || /iPad|iPhone|Android/i.test(navigator.userAgent||'');
-    if(isTouch){ setHide(document.getElementById('kbdHint'), true); }
+    var isMobile = /iPad|iPhone|iPod|Android/i.test(navigator.userAgent||'');
+    if(isMobile){ setHide(document.getElementById('kbdHint'), true); }
   })();
   renderVodRecent();
   updateVodHint();
