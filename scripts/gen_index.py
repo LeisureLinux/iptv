@@ -617,6 +617,7 @@ var FM = /*__FM__*/[];
       if(d.user!==auth.user){ showAuth('您没有权限播放'); return; }
       hideAuth();
       if(vq.value.replace(/^\s+|\s+$/g,'')) vodDoSearch(); else if(vodCurrentItem) showVodDetail(vodCurrentItem);
+      if(activeTab==='vod'){ try{ vq.focus(); }catch(e){} }
     },function(err){ showAuth('您没有权限播放'); });
   }
   var vodCurrentItem=null;
@@ -634,6 +635,7 @@ var FM = /*__FM__*/[];
       authKey.value=''; setAuthErr(''); authSubmit.disabled=false;
       hideAuth();
       if(vq.value.replace(/^\s+|\s+$/g,'')) vodDoSearch(); else if(vodCurrentItem) showVodDetail(vodCurrentItem);
+      if(activeTab==='vod'){ try{ vq.focus(); }catch(e){} }
     },function(err){
       setAuthErr(err); authSubmit.disabled=false;
     });

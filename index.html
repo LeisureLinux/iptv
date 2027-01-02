@@ -550,6 +550,7 @@ var FM = [{"g": "宁波 · FM", "n": "宁波新闻综合广播 FM92.0", "u": "ht
       if(d.user!==auth.user){ showAuth('您没有权限播放'); return; }
       hideAuth();
       if(vq.value.replace(/^\s+|\s+$/g,'')) vodDoSearch(); else if(vodCurrentItem) showVodDetail(vodCurrentItem);
+      if(activeTab==='vod'){ try{ vq.focus(); }catch(e){} }
     },function(err){ showAuth('您没有权限播放'); });
   }
   var vodCurrentItem=null;
@@ -567,6 +568,7 @@ var FM = [{"g": "宁波 · FM", "n": "宁波新闻综合广播 FM92.0", "u": "ht
       authKey.value=''; setAuthErr(''); authSubmit.disabled=false;
       hideAuth();
       if(vq.value.replace(/^\s+|\s+$/g,'')) vodDoSearch(); else if(vodCurrentItem) showVodDetail(vodCurrentItem);
+      if(activeTab==='vod'){ try{ vq.focus(); }catch(e){} }
     },function(err){
       setAuthErr(err); authSubmit.disabled=false;
     });
