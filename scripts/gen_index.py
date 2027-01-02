@@ -100,6 +100,13 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
 .vod-back{font-size:14px;padding:8px 12px;border-radius:8px;border:1px solid #444;background:#111;color:#eee}
 .vod-ep-label{font-size:13px;color:#ff9d3c;margin:10px 0 4px;border-bottom:1px solid #333;padding-bottom:3px}
 .vod-ep-item{display:block;padding:8px 10px;margin:3px 0;background:#2a2a2a;border-radius:6px;color:#eee;font-size:13px;text-decoration:none}
+#authOverlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:99;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+#authBox{width:90%;max-width:340px;background:#1e1e1e;border-radius:12px;padding:20px;border:1px solid #444}
+#authBox h3{font-size:17px;color:#ff9d3c;margin-bottom:8px}
+#authBox p{font-size:13px;color:#bbb;line-height:1.6;margin-bottom:14px}
+#authBox input{width:100%;padding:10px 12px;margin-bottom:10px;border-radius:8px;border:1px solid #444;background:#111;color:#eee;font-size:15px;-webkit-appearance:none}
+#authBox button{width:100%;padding:11px;border-radius:8px;border:0;background:#ff9d3c;color:#111;font-size:15px;font-weight:bold}
+#authErr{font-size:13px;color:#ff7676;min-height:18px;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -133,6 +140,16 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
   </div>
   <div id="list"></div>
   <p class="tip">FreeLAMP.com (LeisureLinux) | 仅聚合公开列表，不提供任何内容 | 源会随时失效</p>
+</div>
+<div id="authOverlay" class="hide">
+  <div id="authBox">
+    <h3>设备授权</h3>
+    <p id="authMsg">您没有权限播放。请输入用户名和 API Key 绑定本设备（每个账号最多 3 台设备）。</p>
+    <input id="authUser" type="text" placeholder="用户名" autocomplete="off">
+    <input id="authKey" type="password" placeholder="API Key" autocomplete="off">
+    <div id="authErr"></div>
+    <button type="button" id="authSubmit">验证并绑定</button>
+  </div>
 </div>
 <script>
 var CH = /*__DATA__*/[];
@@ -197,6 +214,10 @@ var CH = /*__DATA__*/[];
     return (d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes());
   }
   function play(name,url){
+    if(!authOk){
+      showAuth('您没有权限播放');
+      return;
+    }
     currentName=name; currentUrl=url;
     now.textContent='正在播放：'+name;
     setHide(bRetry,true);
@@ -437,6 +458,85 @@ var CH = /*__DATA__*/[];
   vSearch.onclick=vodDoSearch;
   vq.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); vodDoSearch(); } });
 
+  // ---------- 设备授权（ES5，指纹 + 用户名/API Key） ----------
+  var K_AUTH='iptv_auth_v1';
+  var auth=lsGet(K_AUTH,null);
+  var authOk=false;
+  var authOverlay=document.getElementById('authOverlay');
+  var authMsg=document.getElementById('authMsg');
+  var authUser=document.getElementById('authUser');
+  var authKey=document.getElementById('authKey');
+  var authErr=document.getElementById('authErr');
+  var authSubmit=document.getElementById('authSubmit');
+
+  function simpleHash(s){
+    var h=2166136261;
+    for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=(h*16777619)>>>0; }
+    return ('00000000'+h.toString(16)).slice(-8);
+  }
+  function deviceFp(){
+    var parts=[];
+    parts.push(navigator.userAgent||'');
+    parts.push(navigator.platform||'');
+    parts.push((screen.width||0)+'x'+(screen.height||0)+'x'+(screen.colorDepth||0));
+    parts.push(String(window.devicePixelRatio||1));
+    parts.push(navigator.language||'');
+    try{
+      var c=document.createElement('canvas'); c.width=64; c.height=64;
+      var g=c.getContext('2d');
+      if(g){ g.textBaseline='top'; g.font='14px Arial'; g.fillStyle='#f60'; g.fillRect(0,0,64,64); g.fillText('iptv-fp',2,2); parts.push(simpleHash(c.toDataURL())); }
+    }catch(e){}
+    return simpleHash(parts.join('|'));
+  }
+  function setAuthErr(t){ authErr.textContent=t||''; }
+  function showAuth(msg){
+    authOk=false;
+    if(msg) authMsg.textContent=msg;
+    setHide(authOverlay,false);
+    if(auth && auth.user) authUser.value=auth.user;
+  }
+  function hideAuth(){ setHide(authOverlay,true); authOk=true; }
+  function authXhr(method,path,data,onOk,onFail){
+    var x=new XMLHttpRequest();
+    x.open(method,path,true);
+    x.timeout=12000;
+    x.onreadystatechange=function(){
+      if(x.readyState!==4) return;
+      if(x.status!==200){ onFail('HTTP '+x.status); return; }
+      var d; try{ d=JSON.parse(x.responseText); }catch(e){ onFail('响应解析失败'); return; }
+      if(!d.ok){ onFail(d.error||'您没有权限播放'); return; }
+      onOk(d);
+    };
+    x.ontimeout=function(){ onFail('请求超时'); };
+    if(data) x.send(JSON.stringify(data)); else x.send();
+  }
+  function verifyAuth(){
+    var fp=deviceFp();
+    if(!auth || !auth.user || !auth.token){
+      showAuth('您没有权限播放');
+      return;
+    }
+    authXhr('GET','/api/auth/verify?user='+encodeURIComponent(auth.user),null,function(d){
+      if(d.user!==auth.user){ showAuth('您没有权限播放'); return; }
+      hideAuth();
+    },function(err){ showAuth('您没有权限播放'); });
+  }
+  authSubmit.onclick=function(){
+    var u=authUser.value.replace(/^\s+|\s+$/g,'');
+    var k=authKey.value;
+    if(!u || !k){ setAuthErr('请输入用户名和密码/API Key'); return; }
+    setAuthErr('验证中…');
+    authSubmit.disabled=true;
+    authXhr('POST','/api/auth/login',{user:u,apikey:k,fp:deviceFp()},function(d){
+      auth={user:u,token:d.token}; lsSet(K_AUTH,auth);
+      authKey.value=''; setAuthErr(''); authSubmit.disabled=false;
+      hideAuth();
+    },function(err){
+      setAuthErr(err); authSubmit.disabled=false;
+    });
+  };
+  authKey.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); authSubmit.onclick(); } });
+  verifyAuth();
   render();
 })();
 </script>
