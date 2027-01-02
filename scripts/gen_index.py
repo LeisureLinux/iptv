@@ -163,7 +163,9 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
 var CH = /*__DATA__*/[];
 var FM = /*__FM__*/[];
 (function(){
-  var K_HIST='iptv_hist_v1', K_FAV_TV='iptv_fav_tv_v1', K_FAV_FM='iptv_fav_fm_v1', K_LAST='iptv_last_v1';
+  var K_HIST_TV='iptv_hist_tv_v1', K_HIST_FM='iptv_hist_fm_v1',
+      K_LAST_TV='iptv_last_tv_v1', K_LAST_FM='iptv_last_fm_v1',
+      K_FAV_TV='iptv_fav_tv_v1', K_FAV_FM='iptv_fav_fm_v1';
   var HIST_MAX=30;
   var list=document.getElementById('list');
   var v=document.getElementById('v');
@@ -185,15 +187,17 @@ var FM = /*__FM__*/[];
   var vodResults=document.getElementById('vodResults');
   var vodDetail=document.getElementById('vodDetail');
   var view='all', kw='', currentUrl='', currentName='', activeTab='live';
-  var hist=lsGet(K_HIST,[]), last=lsGet(K_LAST,null);
   var favTV=lsGet(K_FAV_TV,null), favFM=lsGet(K_FAV_FM,null);
-  // 旧版单一收藏表 iptv_fav_v1 → 按 URL 归到 TV / FM 两个收藏
+  var histTV=lsGet(K_HIST_TV,null), histFM=lsGet(K_HIST_FM,null);
+  var lastTV=lsGet(K_LAST_TV,null), lastFM=lsGet(K_LAST_FM,null);
+  var fmSet={};
+  for(var fi=0;fi<(typeof FM!=='undefined'?FM:[]).length;fi++) fmSet[FM[fi].u]=1;
+
+  // 旧版：单一收藏 iptv_fav_v1 + 单一历史 iptv_hist_v1 / iptv_last_v1 → 按 URL 拆到 TV / FM
   if(!favTV || !favFM){
     var oldFav=lsGet('iptv_fav_v1',[]);
     if(!favTV) favTV=[];
     if(!favFM) favFM=[];
-    var fmSet={};
-    for(var fi=0;fi<(typeof FM!=='undefined'?FM:[]).length;fi++) fmSet[FM[fi].u]=1;
     for(var oi=0;oi<(oldFav||[]).length;oi++){
       var oe=oldFav[oi]; if(!oe||!oe.u) continue;
       if(fmSet[oe.u]){ favFM.push(oe); } else { favTV.push(oe); }
@@ -201,8 +205,32 @@ var FM = /*__FM__*/[];
     lsSet(K_FAV_TV,favTV); lsSet(K_FAV_FM,favFM);
     try{ localStorage.removeItem('iptv_fav_v1'); }catch(e){}
   }
+  if(!histTV || !histFM){
+    var oldHist=lsGet('iptv_hist_v1',[]);
+    if(!histTV) histTV=[];
+    if(!histFM) histFM=[];
+    for(var hi=0;hi<(oldHist||[]).length;hi++){
+      var he=oldHist[hi]; if(!he||!he.u) continue;
+      if(fmSet[he.u]) histFM.push(he); else histTV.push(he);
+    }
+    lsSet(K_HIST_TV,histTV); lsSet(K_HIST_FM,histFM);
+    try{ localStorage.removeItem('iptv_hist_v1'); }catch(e){}
+  }
+  if(!lastTV || !lastFM){
+    var oldLast=lsGet('iptv_last_v1',null);
+    if(oldLast && oldLast.u){
+      if(fmSet[oldLast.u]){ if(!lastFM) lastFM=oldLast; }
+      else { if(!lastTV) lastTV=oldLast; }
+    }
+    if(!lastTV) lastTV=null;
+    if(!lastFM) lastFM=null;
+    lsSet(K_LAST_TV,lastTV); lsSet(K_LAST_FM,lastFM);
+    try{ localStorage.removeItem('iptv_last_v1'); }catch(e){}
+  }
   function curFav(){ return activeTab==='fm' ? favFM : favTV; }
   function saveFav(a){ if(activeTab==='fm'){ favFM=a; lsSet(K_FAV_FM,a); } else { favTV=a; lsSet(K_FAV_TV,a); } }
+  function curHist(){ return activeTab==='fm' ? histFM : histTV; }
+  function curLast(){ return activeTab==='fm' ? lastFM : lastTV; }
 
   function lsGet(k,def){
     try{ var s=localStorage.getItem(k); return s?JSON.parse(s):def; }catch(e){ return def; }
@@ -229,13 +257,16 @@ var FM = /*__FM__*/[];
     saveFav(next); render();
   }
   function pushHist(name,url){
+    var isFm=!!fmSet[url];
+    var arr=isFm?histFM:histTV;
     var next=[], t=Date.now();
-    for(var i=0;i<hist.length;i++){
-      if(hist[i] && hist[i].u!==url) next.push(hist[i]);
+    for(var i=0;i<arr.length;i++){
+      if(arr[i] && arr[i].u!==url) next.push(arr[i]);
     }
     next.unshift({n:name,u:url,t:t});
-    hist=next.slice(0,HIST_MAX); lsSet(K_HIST,hist);
-    last={n:name,u:url}; lsSet(K_LAST,last);
+    next=next.slice(0,HIST_MAX);
+    if(isFm){ histFM=next; lsSet(K_HIST_FM,next); lastFM={n:name,u:url}; lsSet(K_LAST_FM,lastFM); }
+    else { histTV=next; lsSet(K_HIST_TV,next); lastTV={n:name,u:url}; lsSet(K_LAST_TV,lastTV); }
   }
   function fmtTime(t){
     var d=new Date(t);
@@ -295,12 +326,13 @@ var FM = /*__FM__*/[];
     var count=0;
 
     if(view==='hist'){
-      list.appendChild(heading('最近观看'));
-      for(var i=0;i<hist.length;i++){
-        var h=hist[i];
+      var hh0=curHist();
+      list.appendChild(heading(activeTab==='fm'?'最近收听':'最近观看'));
+      for(var i=0;i<hh0.length;i++){
+        var h=hh0[i];
         if(h && filterMatch(h.n,'')){ list.appendChild(makeRow(h.n,h.u,fmtTime(h.t))); count++; }
       }
-      if(!count) list.appendChild(emptyRow('还没有播放历史'));
+      if(!count) list.appendChild(emptyRow(activeTab==='fm'?'还没有收听记录':'还没有播放历史'));
       return;
     }
     if(view==='fav'){
@@ -314,16 +346,17 @@ var FM = /*__FM__*/[];
       return;
     }
 
-    if(last && !kw){
-      list.appendChild(heading('继续观看'));
-      list.appendChild(makeRow(last.n,last.u,'▶'));
+    var lastCur=curLast(), histCur=curHist();
+    if(lastCur && !kw){
+      list.appendChild(heading(activeTab==='fm'?'继续收听':'继续观看'));
+      list.appendChild(makeRow(lastCur.n,lastCur.u,'▶'));
     }
-    if(hist.length && !kw){
-      list.appendChild(heading('最近观看'));
+    if(histCur.length && !kw){
+      list.appendChild(heading(activeTab==='fm'?'最近收听':'最近观看'));
       var shown=0;
-      for(var k=0;k<hist.length && shown<6;k++){
-        var hh=hist[k];
-        if(hh && hh.u!==(last?last.u:'')){
+      for(var k=0;k<histCur.length && shown<6;k++){
+        var hh=histCur[k];
+        if(hh && hh.u!==(lastCur?lastCur.u:'')){
           list.appendChild(makeRow(hh.n,hh.u,fmtTime(hh.t))); shown++; count++;
         }
       }
@@ -381,7 +414,9 @@ var FM = /*__FM__*/[];
   bFav.onclick=function(){ setView('fav'); };
   bHist.onclick=function(){ setView('hist'); };
   bClear.onclick=function(){
-    hist=[]; last=null; lsSet(K_HIST,hist); lsSet(K_LAST,last); render();
+    if(activeTab==='fm'){ histFM=[]; lastFM=null; lsSet(K_HIST_FM,histFM); lsSet(K_LAST_FM,lastFM); }
+    else { histTV=[]; lastTV=null; lsSet(K_HIST_TV,histTV); lsSet(K_LAST_TV,lastTV); }
+    render();
   };
   bRetry.onclick=function(){
     if(!currentUrl) return;
