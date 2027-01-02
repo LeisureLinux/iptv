@@ -638,7 +638,7 @@ var FM = /*__FM__*/[];
     tabVod.className=t==='vod'?'on':'';
     setHide(liveTools,t==='vod');
     setHide(vodPanel,t!=='vod');
-    if(t==='vod') renderVodRecent();
+    if(t==='vod'){ renderVodRecent(); updateVodHint(); silentVerify(); }
     setHide(list,t==='vod');
     if(t!=='vod'){ setView('all'); }
     window.scrollTo(0,0);
@@ -986,6 +986,16 @@ var FM = /*__FM__*/[];
     if(authOk) return;
     verifyAuth();
   }
+  // 静默验证：只刷新 authOk/deviceCount，失败不弹窗（留给分集点击时弹）
+  function silentVerify(){
+    if(!auth || !auth.user || !auth.token){ updateVodHint(); return; }
+    authXhr('GET','/api/auth/verify?user='+encodeURIComponent(auth.user),null,function(d){
+      if(d.user!==auth.user){ updateVodHint(); return; }
+      deviceCount=d.devices||deviceCount;
+      authOk=true;
+      updateVodHint();
+    },function(err){ updateVodHint(); },{'X-Auth-Token':auth.token,'X-Device-FP':deviceFp()});
+  }
   authSubmit.onclick=function(){
     var k=authKey.value.replace(/[\s\u200b-\u200f\ufeff]/g,'');
     if(!k){ setAuthErr('请输入授权码'); return; }
@@ -1158,6 +1168,7 @@ var FM = /*__FM__*/[];
   })();
   renderVodRecent();
   updateVodHint();
+  silentVerify();
   render();
 })();
 </script>
