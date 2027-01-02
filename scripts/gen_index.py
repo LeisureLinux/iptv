@@ -12,10 +12,7 @@
 """
 import json
 import re
-import ssl
 import sys
-import urllib.request
-import concurrent.futures
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,43 +39,6 @@ def parse_m3u(path: Path):
                 chans.append((group, name, line, logo))
             name = None
     return chans
-
-
-PROBE_CACHE = ROOT / "scripts" / "https_probe.json"
-
-
-def _probe_https(url):
-    """尝试把 http:// 换成 https://，返回 True/False。"""
-    u = "https://" + url[len("http://"):]
-    ctx = ssl.create_default_context()
-    ctx.check_hostname = False
-    ctx.verify_mode = ssl.CERT_NONE
-    try:
-        req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, timeout=6, context=ctx) as r:
-            return r.status == 200
-    except Exception:
-        return False
-
-
-def upgrade_https(urls):
-    """批量探测 http->https 可行性（带磁盘缓存）。返回 {url: bool}"""
-    cache = {}
-    if PROBE_CACHE.exists():
-        try:
-            cache = json.loads(PROBE_CACHE.read_text())
-        except Exception:
-            cache = {}
-    todo = [u for u in urls if u not in cache]
-    if todo:
-        with concurrent.futures.ThreadPoolExecutor(16) as ex:
-            for u, ok in zip(todo, ex.map(_probe_https, todo)):
-                cache[u] = ok
-        try:
-            PROBE_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1))
-        except Exception:
-            pass
-    return {u: cache.get(u, False) for u in urls}
 
 
 def playable_in_browser(url):
@@ -175,16 +135,9 @@ def main():
 
     ordered.sort(key=lambda x: (x[0], _natkey(x[2])))
 
-    # 把能用 https 访问的 http 源自动升级（浏览器在 https 页面会拦 http 混合内容）
-    http_urls = [u for (_, _, _, u, _) in ordered if u.startswith("http://")]
-    up = upgrade_https(http_urls) if http_urls else {}
-    upgraded = 0
-    final = []
-    for (_, c, n, u, l) in ordered:
-        if u.startswith("http://") and up.get(u):
-            u = "https://" + u[len("http://"):]
-            upgraded += 1
-        final.append((c, n, u, l))
+    # http:// 源不再探测 https 升级（聚合源有 1000+ 个 http，探测不现实且无意义）：
+    # 全部标 h:1（http 页面可播 / https 页面被混合内容拦截），用户用 http 入口即可全部播放
+    final = [(c, n, u, l) for (_, c, n, u, l) in ordered]
 
     data = []
     n_flv = n_http = 0
@@ -199,7 +152,7 @@ def main():
             item["h"] = 1      # http HLS：http 页面可播，https 页面被混合内容拦截
             n_http += 1
         data.append(item)
-    print(f"http->https 升级 {upgraded} 个；FLV(不可播) {n_flv} 个；http-HLS {n_http} 个")
+    print(f"FLV(不可播) {n_flv} 个；http-HLS {n_http} 个")
     dropped = len(raw) - len(data)
     print(f"分类: " + ", ".join(
         f"{c}={sum(1 for x in data if x['g']==c)}" for c in CATEGORY_ORDER) + f"  丢弃={dropped}")
