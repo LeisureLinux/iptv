@@ -102,6 +102,7 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
 .vod-ep-item{display:block;padding:8px 10px;margin:3px 0;background:#2a2a2a;border-radius:6px;color:#eee;font-size:13px;text-decoration:none}
 .vod-ep-item.locked{opacity:.45}
 #authOverlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:99;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
+#authOverlay.hide{display:none}
 #authBox{width:90%;max-width:340px;background:#1e1e1e;border-radius:12px;padding:20px;border:1px solid #444}
 #authBox h3{font-size:17px;color:#ff9d3c;margin-bottom:8px}
 #authBox p{font-size:13px;color:#bbb;line-height:1.6;margin-bottom:14px}
