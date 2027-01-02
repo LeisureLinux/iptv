@@ -458,15 +458,16 @@ var CH = /*__DATA__*/[];
     for(var i=0;i<sources.length;i++){
       var s=sources[i];
       var eps=s.episodes||[];
+      var dead=(s.playable===false);
       var lbl=document.createElement('div'); lbl.className='vod-ep-label';
-      lbl.textContent=s.site+(s.from?' · '+s.from:'')+'（'+eps.length+' 集）';
+      lbl.textContent=s.site+(s.from?' · '+s.from:'')+'（'+eps.length+' 集）'+(dead?' · 源暂不可用':'');
       vodDetail.appendChild(lbl);
       for(var j=0;j<eps.length;j++){
         var ep=eps[j];
         var d=document.createElement('div');
-        d.className='vod-ep-item'+(ep.play_url?'':' locked');
-        d.textContent=(ep.ep||('第 '+(j+1)+' 集'))+(ep.play_url?' / 播放':' / 需授权');
-        d.onclick=(function(itm,epi){ return function(){ onVodEpisode(itm,epi); }; })(item,ep);
+        d.className='vod-ep-item'+((dead||!ep.play_url)?' locked':'');
+        d.textContent=(ep.ep||('第 '+(j+1)+' 集'))+(dead?' / 源不可用':(ep.play_url?' / 播放':' / 需授权'));
+        d.onclick=(function(itm,epi,isDead){ return function(){ if(isDead) return; onVodEpisode(itm,epi); }; })(item,ep,dead);
         vodDetail.appendChild(d);
       }
     }
