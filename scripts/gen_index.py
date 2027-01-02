@@ -533,6 +533,7 @@ var FM = /*__FM__*/[];
     return m+':'+(sec<10?'0'+sec:''+sec);
   }
   function playVodStream(playUrl,label,upstream){
+    resumeDone=false;
     currentVodKey=upstream||'';
     currentName=label; currentUrl=playUrl;
     now.textContent='正在播放：'+label+(currentVodKey&&vodPos[currentVodKey]>5?'（从 '+fmtDur(vodPos[currentVodKey])+' 继续）':'');
@@ -835,11 +836,16 @@ var FM = /*__FM__*/[];
     }
   }
   // 影视进度：进入元数据后跳到上次位置；timeupdate 节流保存；播完清除
-  v.addEventListener('loadedmetadata', function(){
+  var resumeDone=false;
+  function tryResumeSeek(){
+    if(resumeDone) return;
+    resumeDone=true;
     if(currentVodKey && vodPos[currentVodKey]>5){
       try{ v.currentTime=vodPos[currentVodKey]; }catch(e){}
     }
-  });
+  }
+  v.addEventListener('loadedmetadata', tryResumeSeek);
+  v.addEventListener('canplay', tryResumeSeek);
   v.addEventListener('timeupdate', function(){ saveVodPos(false); });
   v.addEventListener('pause', function(){ saveVodPos(true); });
   v.addEventListener('ended', function(){
