@@ -96,6 +96,8 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
 .tip{color:#777;font-size:12px;margin:8px 0;line-height:1.5}
 .hide{display:none}
 #vodPanel #vodStatus{font-size:13px;color:#aaa;padding:8px 2px;line-height:1.5}
+.vod-recent-title{font-size:13px;color:#ff9d3c;margin:10px 0 4px;border-bottom:1px solid #333;padding-bottom:3px}
+.vod-recent-item{font-size:13px;color:#ddd;padding:7px 10px;background:#1e1e1e;border-radius:6px;margin:4px 0;cursor:pointer;-webkit-tap-highlight-color:rgba(255,255,255,.12)}
 .vod-card{display:-webkit-flex;display:flex;gap:10px;background:#1e1e1e;border-radius:8px;padding:10px;margin:6px 0;-webkit-align-items:center;align-items:center;cursor:pointer;-webkit-tap-highlight-color:rgba(255,255,255,.12)}
 .vod-card img{width:52px;height:72px;background:#222;border-radius:4px;object-fit:cover}
 .vod-info{-webkit-flex:1;flex:1;min-width:0}
@@ -149,6 +151,7 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
         <button type="button" id="vSearch">搜索</button>
       </div>
       <div id="vodStatus">输入片名搜索（需授权）</div>
+      <div id="vodRecent"></div>
       <div id="vodDetail" class="hide"></div>
       <div id="vodResults"></div>
     </div>
@@ -193,6 +196,7 @@ var FM = /*__FM__*/[];
   var vodStatus=document.getElementById('vodStatus');
   var vodResults=document.getElementById('vodResults');
   var vodDetail=document.getElementById('vodDetail');
+  var vodRecentEl=document.getElementById('vodRecent');
   var view='all', kw='', currentUrl='', currentName='', activeTab='live';
   var favTV=lsGet(K_FAV_TV,null), favFM=lsGet(K_FAV_FM,null);
   var histTV=lsGet(K_HIST_TV,null), histFM=lsGet(K_HIST_FM,null);
@@ -405,6 +409,7 @@ var FM = /*__FM__*/[];
     tabVod.className=t==='vod'?'on':'';
     setHide(liveTools,t==='vod');
     setHide(vodPanel,t!=='vod');
+    if(t==='vod') renderVodRecent();
     setHide(list,t==='vod');
     if(t!=='vod'){ setView('all'); }
     window.scrollTo(0,0);
@@ -516,8 +521,42 @@ var FM = /*__FM__*/[];
     var p=v.play(); if(p && p['catch']) p['catch'](function(){});
     window.scrollTo(0,0);
   }
+  var K_VODREC='iptv_vod_recent_v1';
+  var vodRecent=lsGet(K_VODREC,[]);
+  function vodProxyFor(upstream){
+    var p='/api/vod/proxy.m3u8?url='+encodeURIComponent(upstream);
+    if(auth && auth.user && auth.token){
+      p+='&user='+encodeURIComponent(auth.user)+'&token='+encodeURIComponent(auth.token)+'&fp='+encodeURIComponent(deviceFp());
+    }
+    return p;
+  }
+  function pushVodRecent(name,ep){
+    var arr=vodRecent||[], next=[], t=Date.now();
+    for(var i=0;i<arr.length;i++){ if(arr[i] && arr[i].u!==ep.url) next.push(arr[i]); }
+    next.unshift({n:name, e:(ep.ep||''), u:ep.url, t:t});
+    vodRecent=next.slice(0,10);
+    lsSet(K_VODREC, vodRecent);
+    renderVodRecent();
+  }
+  function renderVodRecent(){
+    while(vodRecentEl.firstChild) vodRecentEl.removeChild(vodRecentEl.firstChild);
+    if(!vodRecent || !vodRecent.length){ setHide(vodRecentEl,true); return; }
+    setHide(vodRecentEl,false);
+    var h=document.createElement('div'); h.className='vod-recent-title'; h.textContent='最近观看（'+vodRecent.length+'/10）';
+    vodRecentEl.appendChild(h);
+    for(var i=0;i<vodRecent.length;i++){
+      var it=vodRecent[i];
+      var row=document.createElement('div'); row.className='vod-recent-item';
+      row.textContent=it.n+(it.e?' · '+it.e:'')+'   '+fmtTime(it.t);
+      row.onclick=(function(item){ return function(){
+        if(!authOk){ showAuth('您没有权限播放。请输入授权码'); return; }
+        playVodStream(vodProxyFor(item.u), item.n+(item.e?' '+item.e:''));
+      }; })(it);
+      vodRecentEl.appendChild(row);
+    }
+  }
   function onVodEpisode(item,ep){
-    if(ep && ep.play_url){ playVodStream(ep.play_url, item.name+' '+(ep.ep||'')); return; }
+    if(ep && ep.play_url){ playVodStream(ep.play_url, item.name+' '+(ep.ep||'')); pushVodRecent(item.name, ep); return; }
     requireVodAuth();
   }
   function showVodDetail(item){
@@ -827,6 +866,7 @@ var FM = /*__FM__*/[];
     }
   });
 
+  renderVodRecent();
   render();
 })();
 </script>
