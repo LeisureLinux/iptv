@@ -381,7 +381,11 @@ var CH = /*__DATA__*/[];
     while(vodResults.firstChild) vodResults.removeChild(vodResults.firstChild);
     setHide(vodDetail,true);
     vodXhr=new XMLHttpRequest();
-    vodXhr.open('GET','/api/vod/search?wd='+encodeURIComponent(wd),true);
+    var vurl='/api/vod/search?wd='+encodeURIComponent(wd);
+    if(auth && auth.user && auth.token){
+      vurl+='&user='+encodeURIComponent(auth.user)+'&token='+encodeURIComponent(auth.token)+'&fp='+encodeURIComponent(deviceFp());
+    }
+    vodXhr.open('GET',vurl,true);
     vodXhr.timeout=15000;
     vodXhr.onreadystatechange=function(){
       if(vodXhr.readyState!==4) return;
@@ -426,6 +430,18 @@ var CH = /*__DATA__*/[];
       vodResults.appendChild(card);
     }
   }
+  function playVodStream(playUrl,label){
+    currentName=label; currentUrl=playUrl;
+    now.textContent='正在播放：'+label;
+    setHide(bRetry,true);
+    v.src=playUrl; v.load();
+    var p=v.play(); if(p && p['catch']) p['catch'](function(){});
+    window.scrollTo(0,0);
+  }
+  function onVodEpisode(item,ep){
+    if(ep && ep.play_url){ playVodStream(ep.play_url, item.name+' '+(ep.ep||'')); return; }
+    requireVodAuth();
+  }
   function showVodDetail(item){
     vodCurrentItem=item;
     while(vodDetail.firstChild) vodDetail.removeChild(vodDetail.firstChild);
@@ -440,13 +456,16 @@ var CH = /*__DATA__*/[];
     var sources=item.sources||[];
     for(var i=0;i<sources.length;i++){
       var s=sources[i];
+      var eps=s.episodes||[];
       var lbl=document.createElement('div'); lbl.className='vod-ep-label';
-      lbl.textContent=s.site+(s.from?' · '+s.from:'')+'（'+s.episodes+' 集）';
+      lbl.textContent=s.site+(s.from?' · '+s.from:'')+'（'+eps.length+' 集）';
       vodDetail.appendChild(lbl);
-      for(var j=0;j<s.episodes;j++){
-        var d=document.createElement('div'); d.className='vod-ep-item'+(authOk?'':' locked');
-        d.textContent='第 '+(j+1)+' 集 / 播放';
-        d.onclick=(function(){ return function(){ requireVodAuth(); }; })();
+      for(var j=0;j<eps.length;j++){
+        var ep=eps[j];
+        var d=document.createElement('div');
+        d.className='vod-ep-item'+(ep.play_url?'':' locked');
+        d.textContent=(ep.ep||('第 '+(j+1)+' 集'))+(ep.play_url?' / 播放':' / 需授权');
+        d.onclick=(function(itm,epi){ return function(){ onVodEpisode(itm,epi); }; })(item,ep);
         vodDetail.appendChild(d);
       }
     }
@@ -515,7 +534,7 @@ var CH = /*__DATA__*/[];
     authXhr('GET','/api/auth/verify?user='+encodeURIComponent(auth.user),null,function(d){
       if(d.user!==auth.user){ showAuth('您没有权限播放'); return; }
       hideAuth();
-      showVodDetail(vodCurrentItem);
+      if(vq.value.replace(/^\s+|\s+$/g,'')) vodDoSearch(); else showVodDetail(vodCurrentItem);
     },function(err){ showAuth('您没有权限播放'); });
   }
   var vodCurrentItem=null;
@@ -532,7 +551,7 @@ var CH = /*__DATA__*/[];
       auth={user:d.user,token:d.token}; lsSet(K_AUTH,auth);
       authKey.value=''; setAuthErr(''); authSubmit.disabled=false;
       hideAuth();
-      showVodDetail(vodCurrentItem);
+      if(vq.value.replace(/^\s+|\s+$/g,'')) vodDoSearch(); else showVodDetail(vodCurrentItem);
     },function(err){
       setAuthErr(err); authSubmit.disabled=false;
     });
