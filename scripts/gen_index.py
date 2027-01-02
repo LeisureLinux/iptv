@@ -131,7 +131,7 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
   <div id="playerbar">
     <video id="v" webkit-playsinline playsinline preload="none" controls></video>
     <div id="now">点下面任意频道开始播放（Safari 原生 HLS）</div>
-    <div class="kbd-hint" style="font-size:11px;color:#777;padding:2px 0">快捷键：L 搜索 · ↑↓ 选台 · Enter 播放 · 空格 暂停 · +/- 音量 · M 静音 · F 全屏 · P 画中画</div>
+    <div id="kbdHint" class="kbd-hint" style="font-size:11px;color:#777;padding:2px 0">快捷键：L 搜索 · ↑↓ 选台 · Enter 播放 · 空格 暂停 · +/- 音量 · M 静音 · F 全屏 · P 画中画</div>
     <div id="tabs">
       <button type="button" id="tabLive" class="on">看电视</button>
       <button type="button" id="tabFm">听广播</button>
@@ -921,6 +921,11 @@ var FM = /*__FM__*/[];
     }
   });
 
+  // 快捷键提示仅在桌面浏览器显示（触屏设备隐藏）
+  (function(){
+    var isTouch = ('ontouchstart' in window) || (navigator.maxTouchPoints>0) || /iPad|iPhone|Android/i.test(navigator.userAgent||'');
+    if(isTouch){ setHide(document.getElementById('kbdHint'), true); }
+  })();
   renderVodRecent();
   updateVodHint();
   render();
