@@ -593,10 +593,11 @@ var FM = /*__FM__*/[];
     setHide(authOverlay,false);
   }
   function hideAuth(){ setHide(authOverlay,true); authOk=true; }
-  function authXhr(method,path,data,onOk,onFail){
+  function authXhr(method,path,data,onOk,onFail,headers){
     var x=new XMLHttpRequest();
     x.open(method,path,true);
     x.timeout=12000;
+    if(headers){ for(var hk in headers){ if(headers.hasOwnProperty(hk)) x.setRequestHeader(hk, headers[hk]); } }
     x.onreadystatechange=function(){
       if(x.readyState!==4) return;
       var d=null;
@@ -620,7 +621,7 @@ var FM = /*__FM__*/[];
       hideAuth();
       if(vq.value.replace(/^\s+|\s+$/g,'')) vodDoSearch(); else if(vodCurrentItem) showVodDetail(vodCurrentItem);
       if(activeTab==='vod'){ try{ vq.focus(); }catch(e){} }
-    },function(err){ showAuth('您没有权限播放'); });
+    },function(err){ showAuth('您没有权限播放'); },{'X-Auth-Token':auth.token,'X-Device-FP':fp});
   }
   var vodCurrentItem=null;
   function requireVodAuth(){
