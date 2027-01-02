@@ -87,7 +87,8 @@ video{width:100%;background:#000;border-radius:8px;min-height:180px}
 #tools button.on{background:#ff9d3c;color:#111;border-color:#ff9d3c}
 h2{font-size:15px;color:#ff9d3c;margin:16px 0 6px;border-bottom:1px solid #333;padding-bottom:4px}
 .row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:5px 0;background:#1e1e1e;border-radius:8px}
-.row.active{background:#333}
+.row.active,.row.sel{background:#333}
+.row.sel{outline:2px solid #ff9d3c;outline-offset:-2px}
 a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decoration:none;font-size:15px}
 .star{padding:10px 12px;color:#555;font-size:17px;cursor:pointer}
 .star.on{color:#ff9d3c}
@@ -122,6 +123,7 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
   <div id="playerbar">
     <video id="v" webkit-playsinline playsinline preload="none" controls></video>
     <div id="now">点下面任意频道开始播放（Safari 原生 HLS）</div>
+    <div class="kbd-hint" style="font-size:11px;color:#777;padding:2px 0">快捷键：L 搜索 · ↑↓ 选台 · Enter 播放 · 空格 暂停 · +/- 音量 · M 静音 · F 全屏 · P 画中画</div>
     <div id="tabs">
       <button type="button" id="tabLive" class="on">看电视</button>
       <button type="button" id="tabFm">听广播</button>
@@ -680,6 +682,94 @@ var FM = /*__FM__*/[];
   function handleHash(){ if(pairFromHash()) return; autoLoginFromHash(); }
   window.addEventListener('hashchange', handleHash);
   handleHash();
+  // ---------- 键盘快捷键（对齐 uu-player：L/↑↓/Enter/空格/+/-/M/F/P） ----------
+  var selIdx=-1;
+  function keyOf(e){
+    if(e.key) return e.key;
+    var m={37:'ArrowLeft',38:'ArrowUp',39:'ArrowRight',40:'ArrowDown',13:'Enter',27:'Escape',32:' '};
+    return m[e.keyCode] || (e.keyCode ? String.fromCharCode(e.keyCode).toLowerCase() : '');
+  }
+  function visibleRows(){
+    var rows=[], els=list.querySelectorAll('a.ch');
+    for(var i=0;i<els.length;i++){
+      var r=els[i].parentNode;
+      if(r && r.className.indexOf('hide')<0) rows.push(els[i]);
+    }
+    return rows;
+  }
+  function highlightRow(){
+    var rows=visibleRows();
+    for(var i=0;i<rows.length;i++){
+      var r=rows[i].parentNode;
+      if(i===selIdx){ if(r.className.indexOf('sel')<0) r.className+=' sel'; }
+      else r.className=r.className.replace(/\s*sel\s*/g,' ').replace(/^\s+|\s+$/g,'');
+    }
+    if(rows[selIdx]){ try{ rows[selIdx].scrollIntoView(false); }catch(e){} }
+  }
+  function toggleFullscreen(){
+    if(document.fullscreenElement || document.webkitFullscreenElement){
+      if(document.exitFullscreen) document.exitFullscreen();
+      else if(document.webkitExitFullscreen) document.webkitExitFullscreen();
+    } else if(v.webkitEnterFullscreen){
+      try{ v.webkitEnterFullscreen(); }catch(e){}
+    } else if(v.requestFullscreen){
+      v.requestFullscreen();
+    } else if(v.webkitRequestFullscreen){
+      v.webkitRequestFullscreen();
+    }
+  }
+  document.addEventListener('keydown', function(e){
+    var tag=((e.target && e.target.tagName)||'').toUpperCase();
+    var k=keyOf(e);
+    if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT'){
+      if(k==='Escape'){ try{ e.target.blur(); }catch(err){} }
+      return;
+    }
+    var lk=(k||'').toLowerCase();
+    if(lk==='l'){
+      e.preventDefault();
+      if(activeTab==='vod'){ vq.focus(); } else { q.focus(); }
+      return;
+    }
+    if(activeTab!=='vod' && (k==='ArrowDown'||k==='ArrowUp'||k==='Enter')){
+      var rows=visibleRows();
+      if(!rows.length) return;
+      if(k==='ArrowDown'){ e.preventDefault(); selIdx=(selIdx+1)%rows.length; highlightRow(); return; }
+      if(k==='ArrowUp'){ e.preventDefault(); selIdx=(selIdx-1+rows.length)%rows.length; highlightRow(); return; }
+      if(k==='Enter'){
+        e.preventDefault();
+        if(selIdx>=0 && selIdx<rows.length){
+          var el=rows[selIdx];
+          play(el.getAttribute('data-name'), el.getAttribute('data-url'));
+        }
+        return;
+      }
+    }
+    if(k===' '){
+      e.preventDefault();
+      try{ if(v.paused) v.play(); else v.pause(); }catch(err){}
+    } else if(k==='+'||k==='='){
+      e.preventDefault();
+      try{ v.volume=Math.min(v.volume+0.1,1); }catch(err){}
+    } else if(k==='-'){
+      e.preventDefault();
+      try{ v.volume=Math.max(v.volume-0.1,0); }catch(err){}
+    } else if(lk==='m'){
+      e.preventDefault();
+      try{ v.muted=!v.muted; }catch(err){}
+    } else if(lk==='f'){
+      e.preventDefault();
+      toggleFullscreen();
+    } else if(lk==='p'){
+      e.preventDefault();
+      if(document.pictureInPictureElement){
+        try{ document.exitPictureInPicture(); }catch(err){}
+      } else if(v.requestPictureInPicture){
+        try{ v.requestPictureInPicture(); }catch(err){}
+      }
+    }
+  });
+
   render();
 })();
 </script>
