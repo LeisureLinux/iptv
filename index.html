@@ -278,7 +278,6 @@ var FM = [{"g": "宁波 · FM", "n": "宁波新闻综合广播 FM92.0", "u": "ht
     setHide(liveTools,t==='vod');
     setHide(vodPanel,t!=='vod');
     setHide(list,t==='vod');
-    if(t!=='vod' && isVodPlay){ isVodPlay=false; if(hls){ try{hls.destroy();}catch(e){} hls=null; } }
     if(t==='fm'){ setView('all'); }
     window.scrollTo(0,0);
   }

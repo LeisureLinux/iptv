@@ -345,7 +345,6 @@ var FM = /*__FM__*/[];
     setHide(liveTools,t==='vod');
     setHide(vodPanel,t!=='vod');
     setHide(list,t==='vod');
-    if(t!=='vod' && isVodPlay){ isVodPlay=false; if(hls){ try{hls.destroy();}catch(e){} hls=null; } }
     if(t==='fm'){ setView('all'); }
     window.scrollTo(0,0);
   }
