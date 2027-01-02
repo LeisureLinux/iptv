@@ -518,8 +518,10 @@ var CH = /*__DATA__*/[];
     x.timeout=12000;
     x.onreadystatechange=function(){
       if(x.readyState!==4) return;
-      if(x.status!==200){ onFail('HTTP '+x.status); return; }
-      var d; try{ d=JSON.parse(x.responseText); }catch(e){ onFail('响应解析失败'); return; }
+      var d=null;
+      try{ d=JSON.parse(x.responseText); }catch(e){}
+      if(x.status!==200){ onFail((d && d.error) ? d.error : ('HTTP '+x.status)); return; }
+      if(!d){ onFail('响应解析失败'); return; }
       if(!d.ok){ onFail(d.error||'您没有权限播放'); return; }
       onOk(d);
     };
@@ -544,7 +546,7 @@ var CH = /*__DATA__*/[];
     verifyAuth();
   }
   authSubmit.onclick=function(){
-    var k=authKey.value.replace(/^\s+|\s+$/g,'');
+    var k=authKey.value.replace(/[\s\u200b-\u200f\ufeff]/g,'');
     if(!k){ setAuthErr('请输入 API Key'); return; }
     setAuthErr('验证中…');
     authSubmit.disabled=true;
