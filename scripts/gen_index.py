@@ -168,7 +168,12 @@ def main():
         if c is None:
             continue
         ordered.append((CATEGORY_ORDER.index(c), c, n, u, l))
-    ordered.sort(key=lambda x: x[0])
+    def _natkey(name):
+        # 自然排序：CCTV-2 排在 CCTV-10 前面；英文忽略大小写
+        parts = re.split(r"(\d+)", (name or "").lower())
+        return [int(p) if p.isdigit() else p for p in parts]
+
+    ordered.sort(key=lambda x: (x[0], _natkey(x[2])))
 
     # 把能用 https 访问的 http 源自动升级（浏览器在 https 页面会拦 http 混合内容）
     http_urls = [u for (_, _, _, u, _) in ordered if u.startswith("http://")]
@@ -231,8 +236,7 @@ video{width:100%;background:#000;border-radius:8px;min-height:180px}
 h2{font-size:15px;color:#ff9d3c;margin:16px 0 6px;border-bottom:1px solid #333;padding-bottom:4px}
 .row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:5px 0;background:#1e1e1e;border-radius:8px}
 .row.active,.row.sel{background:#333}
-.row.locked a.ch{color:#777}
-.row.locked{opacity:.6}
+.warn{color:#ff9d3c;font-size:13px;padding:0 6px;flex-shrink:0}
 .row.sel{outline:2px solid #ff9d3c;outline-offset:-2px}
 a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decoration:none;font-size:15px}
 .star{padding:10px 12px;color:#555;font-size:17px;cursor:pointer}
@@ -475,8 +479,13 @@ var FM = /*__FM__*/[];
     var a=document.createElement('a');
     a.className='ch'; a.href=url; a.textContent=name;
     a.setAttribute('data-url',url); a.setAttribute('data-name',name);
-    if(DEAD[url]){ row.className+=' locked'; }
     if(currentUrl===url) row.className+=' active';
+    if(DEAD[url]){
+      var w=document.createElement('span');
+      w.className='warn'; w.textContent='!';
+      w.title='浏览器下可能无法播放';
+      row.appendChild(w);
+    }
     row.appendChild(a);
     var st=document.createElement('span');
     st.className='star'+(isFav(url)?' on':'');
@@ -597,12 +606,7 @@ var FM = /*__FM__*/[];
     while(el && el!==list && !(el.tagName==='A' && el.className.indexOf('ch')>=0)) el=el.parentNode;
     if(!el || el===list) return;
     ev.preventDefault();
-    var _u=el.getAttribute('data-url');
-    if(DEAD[_u]){
-      now.textContent='⚠️ '+el.getAttribute('data-name')+'：该源是 http 或 FLV，浏览器无法播放，请用 VLC 等播放器';
-      return;
-    }
-    play(el.getAttribute('data-name'), _u);
+    play(el.getAttribute('data-name'), el.getAttribute('data-url'));
   });
   bAll.onclick=function(){ setView('all'); };
   bFav.onclick=function(){ setView('fav'); };
