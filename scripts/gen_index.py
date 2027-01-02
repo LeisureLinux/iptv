@@ -89,7 +89,7 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
 .tip{color:#777;font-size:12px;margin:8px 0;line-height:1.5}
 .hide{display:none}
 #vodPanel #vodStatus{font-size:13px;color:#aaa;padding:8px 2px;line-height:1.5}
-.vod-card{display:-webkit-flex;display:flex;gap:10px;background:#1e1e1e;border-radius:8px;padding:10px;margin:6px 0;-webkit-align-items:center;align-items:center}
+.vod-card{display:-webkit-flex;display:flex;gap:10px;background:#1e1e1e;border-radius:8px;padding:10px;margin:6px 0;-webkit-align-items:center;align-items:center;cursor:pointer;-webkit-tap-highlight-color:rgba(255,255,255,.12)}
 .vod-card img{width:52px;height:72px;background:#222;border-radius:4px;object-fit:cover}
 .vod-info{-webkit-flex:1;flex:1;min-width:0}
 .vod-name{font-size:15px;color:#fff;margin-bottom:4px}
@@ -97,9 +97,9 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
 .vod-src{font-size:12px;color:#ff9d3c;margin-top:4px}
 #vodDetail{background:#1e1e1e;border-radius:8px;padding:12px;margin-top:8px}
 .vod-detail-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:10px;margin-bottom:10px}
-.vod-back{font-size:14px;padding:8px 12px;border-radius:8px;border:1px solid #444;background:#111;color:#eee}
+.vod-back{font-size:14px;padding:8px 12px;border-radius:8px;border:1px solid #444;background:#111;color:#eee;cursor:pointer}
 .vod-ep-label{font-size:13px;color:#ff9d3c;margin:10px 0 4px;border-bottom:1px solid #333;padding-bottom:3px}
-.vod-ep-item{display:block;padding:8px 10px;margin:3px 0;background:#2a2a2a;border-radius:6px;color:#eee;font-size:13px;text-decoration:none}
+.vod-ep-item{display:block;padding:8px 10px;margin:3px 0;background:#2a2a2a;border-radius:6px;color:#eee;font-size:13px;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:rgba(255,255,255,.12)}
 .vod-ep-item.locked{opacity:.45}
 #authOverlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:99;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
 #authOverlay.hide{display:none}
