@@ -442,7 +442,8 @@ var FM = /*__FM__*/[];
     function p(n){ return n<10?'0'+n:''+n; }
     return (d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes());
   }
-  function isHlsUrl(u){ return /\.m3u8(\?|$)/i.test(u) || u.indexOf('/api/vod/proxy')>=0; }
+  function isAudioOnly(u){ return /\.(mp3|aac|ogg|m4a)(\?|$)/i.test(u) || /icecast|streams\.kqed\.org|fm939\.wnyc\.org/i.test(u); }
+  function isHlsUrl(u){ return /\.m3u8(\?|$)/i.test(u) || u.indexOf('/api/vod/proxy')>=0 || /\.mp4(\?|$)/i.test(u); }
   function stopAll(){
     try{ v.pause(); }catch(e){}
     try{ aEl.pause(); }catch(e){}
@@ -451,7 +452,13 @@ var FM = /*__FM__*/[];
     currentName=name; currentUrl=url;
     now.textContent='正在播放：'+name;
     setHide(bRetry,true);
-    if(isHlsUrl(url)){
+    if(isAudioOnly(url)){
+      try{ v.pause(); }catch(e){}
+      v.style.display='none';
+      aEl.style.display='';
+      aEl.src=url; aEl.load();
+      var p3=aEl.play(); if(p3 && p3['catch']) p3['catch'](function(){});
+    } else if(isHlsUrl(url)){
       try{ aEl.pause(); }catch(e){}
       aEl.style.display='none';
       v.style.display='';
