@@ -12,7 +12,10 @@
 """
 import json
 import re
+import ssl
 import sys
+import urllib.request
+import concurrent.futures
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -39,6 +42,51 @@ def parse_m3u(path: Path):
                 chans.append((group, name, line, logo))
             name = None
     return chans
+
+
+PROBE_CACHE = ROOT / "scripts" / "https_probe.json"
+
+
+def _probe_https(url):
+    """尝试把 http:// 换成 https://，返回 True/False。"""
+    u = "https://" + url[len("http://"):]
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    try:
+        req = urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(req, timeout=6, context=ctx) as r:
+            return r.status == 200
+    except Exception:
+        return False
+
+
+def upgrade_https(urls):
+    """批量探测 http->https 可行性（带磁盘缓存）。返回 {url: bool}"""
+    cache = {}
+    if PROBE_CACHE.exists():
+        try:
+            cache = json.loads(PROBE_CACHE.read_text())
+        except Exception:
+            cache = {}
+    todo = [u for u in urls if u not in cache]
+    if todo:
+        with concurrent.futures.ThreadPoolExecutor(16) as ex:
+            for u, ok in zip(todo, ex.map(_probe_https, todo)):
+                cache[u] = ok
+        try:
+            PROBE_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=1))
+        except Exception:
+            pass
+    return {u: cache.get(u, False) for u in urls}
+
+
+def playable_in_browser(url):
+    """浏览器 <video> 能不能播：必须 https，且是 HLS(m3u8) 或 mp4。"""
+    if not url.startswith("https://"):
+        return False
+    low = url.split("?")[0].lower()
+    return low.endswith(".m3u8") or low.endswith(".mp4") or "/api/vod/proxy" in url
 
 
 # ---- 频道分类（网页端重排，不改动 all.m3u 原始 group-title）----
@@ -121,7 +169,27 @@ def main():
             continue
         ordered.append((CATEGORY_ORDER.index(c), c, n, u, l))
     ordered.sort(key=lambda x: x[0])
-    data = [{"g": c, "n": n, "u": u, "l": l} for (_, c, n, u, l) in ordered]
+
+    # 把能用 https 访问的 http 源自动升级（浏览器在 https 页面会拦 http 混合内容）
+    http_urls = [u for (_, _, _, u, _) in ordered if u.startswith("http://")]
+    up = upgrade_https(http_urls) if http_urls else {}
+    upgraded = 0
+    final = []
+    for (_, c, n, u, l) in ordered:
+        if u.startswith("http://") and up.get(u):
+            u = "https://" + u[len("http://"):]
+            upgraded += 1
+        final.append((c, n, u, l))
+
+    data = []
+    dead = 0
+    for (c, n, u, l) in final:
+        item = {"g": c, "n": n, "u": u, "l": l}
+        if not playable_in_browser(u):
+            item["d"] = 1     # 浏览器播不了（http 源 / FLV / 非 HLS）
+            dead += 1
+        data.append(item)
+    print(f"http->https 升级 {upgraded} 个；浏览器不可播 {dead} 个（保留在列表但标注）")
     dropped = len(raw) - len(data)
     print(f"分类: " + ", ".join(
         f"{c}={sum(1 for x in data if x['g']==c)}" for c in CATEGORY_ORDER) + f"  丢弃={dropped}")
@@ -163,6 +231,8 @@ video{width:100%;background:#000;border-radius:8px;min-height:180px}
 h2{font-size:15px;color:#ff9d3c;margin:16px 0 6px;border-bottom:1px solid #333;padding-bottom:4px}
 .row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:5px 0;background:#1e1e1e;border-radius:8px}
 .row.active,.row.sel{background:#333}
+.row.locked a.ch{color:#777}
+.row.locked{opacity:.6}
 .row.sel{outline:2px solid #ff9d3c;outline-offset:-2px}
 a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decoration:none;font-size:15px}
 .star{padding:10px 12px;color:#555;font-size:17px;cursor:pointer}
@@ -279,6 +349,8 @@ var FM = /*__FM__*/[];
   var vodResults=document.getElementById('vodResults');
   var vodDetail=document.getElementById('vodDetail');
   var vodRecentEl=document.getElementById('vodRecent');
+  var DEAD={};
+  (function(){ for(var i=0;i<CH.length;i++){ if(CH[i].d) DEAD[CH[i].u]=1; } })();
   var view='all', kw='', currentUrl='', currentName='', activeTab='live';
   var favTV=lsGet(K_FAV_TV,null), favFM=lsGet(K_FAV_FM,null);
   var histTV=lsGet(K_HIST_TV,null), histFM=lsGet(K_HIST_FM,null);
@@ -403,6 +475,7 @@ var FM = /*__FM__*/[];
     var a=document.createElement('a');
     a.className='ch'; a.href=url; a.textContent=name;
     a.setAttribute('data-url',url); a.setAttribute('data-name',name);
+    if(DEAD[url]){ row.className+=' locked'; }
     if(currentUrl===url) row.className+=' active';
     row.appendChild(a);
     var st=document.createElement('span');
@@ -524,7 +597,12 @@ var FM = /*__FM__*/[];
     while(el && el!==list && !(el.tagName==='A' && el.className.indexOf('ch')>=0)) el=el.parentNode;
     if(!el || el===list) return;
     ev.preventDefault();
-    play(el.getAttribute('data-name'), el.getAttribute('data-url'));
+    var _u=el.getAttribute('data-url');
+    if(DEAD[_u]){
+      now.textContent='⚠️ '+el.getAttribute('data-name')+'：该源是 http 或 FLV，浏览器无法播放，请用 VLC 等播放器';
+      return;
+    }
+    play(el.getAttribute('data-name'), _u);
   });
   bAll.onclick=function(){ setView('all'); };
   bFav.onclick=function(){ setView('fav'); };
