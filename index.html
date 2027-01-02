@@ -63,6 +63,7 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
 <div id="wrap">
   <div id="playerbar">
     <video id="v" webkit-playsinline playsinline preload="none" controls></video>
+    <audio id="a" preload="none" controls style="width:100%;margin-top:6px;display:none"></audio>
     <div id="now">点下面任意频道开始播放（Safari 原生 HLS）</div>
     <div id="kbdHint" class="kbd-hint" style="font-size:11px;color:#777;padding:2px 0">快捷键：L 搜索 · ↑↓ 选台 · Enter 播放 · 空格 暂停 · +/- 音量 · M 静音 · F 全屏 · P 画中画</div>
     <div id="tabs">
@@ -117,6 +118,7 @@ var FM = [{"g": "宁波 · FM", "n": "宁波新闻综合广播 FM92.0", "u": "ht
   var HIST_MAX=30;
   var list=document.getElementById('list');
   var v=document.getElementById('v');
+  var aEl=document.getElementById('a');
   var now=document.getElementById('now');
   var q=document.getElementById('q');
   var bAll=document.getElementById('bAll');
@@ -222,13 +224,33 @@ var FM = [{"g": "宁波 · FM", "n": "宁波新闻综合广播 FM92.0", "u": "ht
     function p(n){ return n<10?'0'+n:''+n; }
     return (d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes());
   }
-  function play(name,url){
-    currentVodKey='';
+  function isHlsUrl(u){ return /\.m3u8(\?|$)/i.test(u) || u.indexOf('/api/vod/proxy')>=0; }
+  function stopAll(){
+    try{ v.pause(); }catch(e){}
+    try{ aEl.pause(); }catch(e){}
+  }
+  function playMedia(name,url){
     currentName=name; currentUrl=url;
     now.textContent='正在播放：'+name;
     setHide(bRetry,true);
-    v.src=url; v.load();
-    var p=v.play(); if(p && p['catch']) p['catch'](function(){});
+    if(isHlsUrl(url)){
+      try{ aEl.pause(); }catch(e){}
+      aEl.style.display='none';
+      v.style.display='';
+      v.src=url; v.load();
+      var p=v.play(); if(p && p['catch']) p['catch'](function(){});
+    } else {
+      // 非 HLS（Icecast / 直链 MP3）：iOS 的 <video> 播不了，改用 <audio>
+      try{ v.pause(); }catch(e){}
+      v.style.display='none';
+      aEl.style.display='';
+      aEl.src=url; aEl.load();
+      var p2=aEl.play(); if(p2 && p2['catch']) p2['catch'](function(){});
+    }
+  }
+  function play(name,url){
+    currentVodKey='';
+    playMedia(name,url);
     pushHist(name,url);
     window.scrollTo(0,0);
     render();
@@ -378,17 +400,18 @@ var FM = [{"g": "宁波 · FM", "n": "宁波新闻综合广播 FM92.0", "u": "ht
     }
     now.textContent='重试：'+currentName;
     setHide(bRetry,true);
-    v.src=u; v.load();
-    var p=v.play(); if(p && p['catch']) p['catch'](function(){});
+    playMedia(currentName, u);
   };
   q.addEventListener('input', function(){
     kw=q.value.replace(/^\s+|\s+$/g,'').toLowerCase();
     render();
   });
-  v.onerror=function(){
+  function mediaError(){
     now.textContent='⚠️ 播放失败：'+currentName+'（源可能已失效或 302 超时）';
     setHide(bRetry,false);
-  };
+  }
+  v.onerror=mediaError;
+  aEl.onerror=mediaError;
 
   // ---------- 影视搜索（仅元数据，不代理视频） ----------
   var vodXhr=null;
@@ -472,6 +495,9 @@ var FM = [{"g": "宁波 · FM", "n": "宁波新闻综合广播 FM92.0", "u": "ht
   }
   function playVodStream(playUrl,label,upstream){
     resumeDone=false;
+    try{ aEl.pause(); }catch(e){}
+    aEl.style.display='none';
+    v.style.display='';
     currentVodKey=upstream||'';
     currentName=label; currentUrl=playUrl;
     now.textContent='正在播放：'+label+(currentVodKey&&vodPos[currentVodKey]>5?'（从 '+fmtDur(vodPos[currentVodKey])+' 继续）':'');
@@ -834,7 +860,7 @@ var FM = [{"g": "宁波 · FM", "n": "宁波新闻综合广播 FM92.0", "u": "ht
     }
     if(k===' '){
       e.preventDefault();
-      try{ if(v.paused) v.play(); else v.pause(); }catch(err){}
+      try{ var m=(v.style.display==='none')?aEl:v; if(m.paused) m.play(); else m.pause(); }catch(err){}
     } else if(k==='+'||k==='='){
       e.preventDefault();
       try{ v.volume=Math.min(v.volume+0.1,1); }catch(err){}
