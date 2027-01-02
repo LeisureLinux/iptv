@@ -137,6 +137,7 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
       <button type="button" id="tabFm">听广播</button>
       <button type="button" id="tabVod">影视剧</button>
     </div>
+    <div id="storeWarn" class="hide" style="font-size:12px;color:#ff9d3c;padding:6px 2px;line-height:1.5;">⚠️ 浏览器处于无痕浏览或已阻止 Cookie：收藏 / 历史 / 授权刷新后会丢失。请在 设置 → Safari 中关闭「无痕」并允许 Cookie。</div>
     <div id="liveTools">
       <div id="tools">
         <input id="q" type="search" placeholder="搜索频道名 / 分组…" autocomplete="off">
@@ -175,6 +176,8 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
 var CH = /*__DATA__*/[];
 var FM = /*__FM__*/[];
 (function(){
+  var storageOk=(function(){ try{ localStorage.setItem('__iptv_t','1'); localStorage.removeItem('__iptv_t'); return true; }catch(e){ return false; } })();
+  if(!storageOk){ var _sw=document.getElementById('storeWarn'); if(_sw) _sw.className=''; }
   var K_HIST_TV='iptv_hist_tv_v1', K_HIST_FM='iptv_hist_fm_v1',
       K_LAST_TV='iptv_last_tv_v1', K_LAST_FM='iptv_last_fm_v1',
       K_FAV_TV='iptv_fav_tv_v1', K_FAV_FM='iptv_fav_fm_v1';
