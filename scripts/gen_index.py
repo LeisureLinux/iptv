@@ -582,6 +582,10 @@ var FM = /*__FM__*/[];
       var h=heading(gname);
       if(!kw && order.length>1){
         h.className='cat-head';
+        h.onclick=(function(cat){ return function(){
+          openCat=(openCat===cat)?'':cat;
+          render();
+        }; })(gname);
         h.setAttribute('data-cat',gname);
         var arrow=document.createElement('span');
         arrow.className='cat-arrow';

@@ -367,6 +367,10 @@ var FM = [{"g": "宁波 · FM", "n": "宁波新闻综合广播 FM92.0", "u": "ht
       var h=heading(gname);
       if(!kw && order.length>1){
         h.className='cat-head';
+        h.onclick=(function(cat){ return function(){
+          openCat=(openCat===cat)?'':cat;
+          render();
+        }; })(gname);
         h.setAttribute('data-cat',gname);
         var arrow=document.createElement('span');
         arrow.className='cat-arrow';
