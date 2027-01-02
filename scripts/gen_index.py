@@ -285,6 +285,7 @@ var FM = /*__FM__*/[];
     return (d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes());
   }
   function play(name,url){
+    currentVodKey='';
     currentName=name; currentUrl=url;
     now.textContent='正在播放：'+name;
     setHide(bRetry,true);
@@ -513,9 +514,28 @@ var FM = /*__FM__*/[];
       vodResults.appendChild(card);
     }
   }
-  function playVodStream(playUrl,label){
+  var K_VODPOS='iptv_vodpos_v1';
+  var vodPos=lsGet(K_VODPOS,{}) || {};
+  var currentVodKey='';
+  var lastPosSave=0;
+  function saveVodPos(force){
+    if(!currentVodKey) return;
+    var t=Date.now();
+    if(!force && t-lastPosSave<5000) return;
+    lastPosSave=t;
+    var ct=v.currentTime||0, du=v.duration||0;
+    if(du>0 && ct>du-5){ try{ delete vodPos[currentVodKey]; lsSet(K_VODPOS,vodPos); }catch(e){} return; }
+    if(ct>3){ vodPos[currentVodKey]=Math.floor(ct); lsSet(K_VODPOS,vodPos); }
+  }
+  function fmtDur(s){
+    s=Math.floor(s||0);
+    var m=Math.floor(s/60), sec=s%60;
+    return m+':'+(sec<10?'0'+sec:''+sec);
+  }
+  function playVodStream(playUrl,label,upstream){
+    currentVodKey=upstream||'';
     currentName=label; currentUrl=playUrl;
-    now.textContent='正在播放：'+label;
+    now.textContent='正在播放：'+label+(currentVodKey&&vodPos[currentVodKey]>5?'（从 '+fmtDur(vodPos[currentVodKey])+' 继续）':'');
     setHide(bRetry,true);
     v.src=playUrl; v.load();
     var p=v.play(); if(p && p['catch']) p['catch'](function(){});
@@ -547,16 +567,16 @@ var FM = /*__FM__*/[];
     for(var i=0;i<vodRecent.length;i++){
       var it=vodRecent[i];
       var row=document.createElement('div'); row.className='vod-recent-item';
-      row.textContent=it.n+(it.e?' · '+it.e:'')+'   '+fmtTime(it.t);
+      row.textContent=it.n+(it.e?' · '+it.e:'')+'   '+fmtTime(it.t)+(vodPos[it.u]>5?'   ▶ 从 '+fmtDur(vodPos[it.u])+' 继续':'');
       row.onclick=(function(item){ return function(){
         if(!authOk){ showAuth('您没有权限播放。请输入授权码'); return; }
-        playVodStream(vodProxyFor(item.u), item.n+(item.e?' '+item.e:''));
+        playVodStream(vodProxyFor(item.u), item.n+(item.e?' '+item.e:''), item.u);
       }; })(it);
       vodRecentEl.appendChild(row);
     }
   }
   function onVodEpisode(item,ep){
-    if(ep && ep.play_url){ playVodStream(ep.play_url, item.name+' '+(ep.ep||'')); pushVodRecent(item.name, ep); return; }
+    if(ep && ep.play_url){ playVodStream(ep.play_url, item.name+' '+(ep.ep||''), ep.url); pushVodRecent(item.name, ep); return; }
     requireVodAuth();
   }
   function showVodDetail(item){
@@ -814,6 +834,19 @@ var FM = /*__FM__*/[];
       v.webkitRequestFullscreen();
     }
   }
+  // 影视进度：进入元数据后跳到上次位置；timeupdate 节流保存；播完清除
+  v.addEventListener('loadedmetadata', function(){
+    if(currentVodKey && vodPos[currentVodKey]>5){
+      try{ v.currentTime=vodPos[currentVodKey]; }catch(e){}
+    }
+  });
+  v.addEventListener('timeupdate', function(){ saveVodPos(false); });
+  v.addEventListener('pause', function(){ saveVodPos(true); });
+  v.addEventListener('ended', function(){
+    if(currentVodKey){ try{ delete vodPos[currentVodKey]; lsSet(K_VODPOS,vodPos); }catch(e){} }
+    currentVodKey='';
+  });
+
   document.addEventListener('keydown', function(e){
     var tag=((e.target && e.target.tagName)||'').toUpperCase();
     var k=keyOf(e);
