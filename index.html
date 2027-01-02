@@ -8,15 +8,21 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,"PingFang SC",sans-serif;background:#111;color:#eee}
 #wrap{max-width:720px;margin:0 auto;padding:10px}
-#playerbar{position:sticky;top:0;z-index:9;background:#111;padding:6px 0 4px}
+#playerbar{position:-webkit-sticky;position:sticky;top:0;z-index:9;background:#111;padding:6px 0 4px}
 video{width:100%;background:#000;border-radius:8px;min-height:180px}
 #now{font-size:14px;color:#ff9d3c;padding:6px 2px 2px;min-height:20px}
-#q{width:100%;padding:9px 12px;margin-top:6px;border-radius:8px;border:1px solid #333;
-   background:#1e1e1e;color:#eee;font-size:15px;-webkit-appearance:none}
+#tools{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:6px;margin-top:6px}
+#tools button,#tools input{font-size:14px;border-radius:8px;border:1px solid #333;background:#1e1e1e;color:#eee;padding:8px 12px}
+#tools input#q{-webkit-flex:1;flex:1;min-width:140px;-webkit-appearance:none}
+#tools button.on{background:#ff9d3c;color:#111;border-color:#ff9d3c}
+#tools button.hide{display:none}
 h2{font-size:15px;color:#ff9d3c;margin:16px 0 6px;border-bottom:1px solid #333;padding-bottom:4px}
-a.ch{display:block;padding:11px 14px;margin:5px 0;background:#1e1e1e;border-radius:8px;
-     color:#eee;text-decoration:none;font-size:15px}
-a.ch:active,a.ch.playing{background:#333}
+.row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:5px 0;background:#1e1e1e;border-radius:8px}
+.row.active{background:#333}
+a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decoration:none;font-size:15px}
+.star{padding:10px 12px;color:#555;font-size:17px;cursor:pointer}
+.star.on{color:#ff9d3c}
+.empty{color:#777;font-size:14px;padding:14px 4px}
 .tip{color:#777;font-size:12px;margin:8px 0;line-height:1.5}
 .hide{display:none}
 </style>
@@ -26,7 +32,14 @@ a.ch:active,a.ch.playing{background:#333}
   <div id="playerbar">
     <video id="v" webkit-playsinline playsinline preload="none" controls></video>
     <div id="now">点下面任意频道开始播放（Safari 原生 HLS）</div>
-    <input id="q" type="search" placeholder="搜索频道名…" autocomplete="off">
+    <div id="tools">
+      <input id="q" type="search" placeholder="搜索频道名 / 分组…" autocomplete="off">
+      <button type="button" id="bAll" class="on">全部</button>
+      <button type="button" id="bFav">收藏</button>
+      <button type="button" id="bHist">最近</button>
+      <button type="button" id="bRetry" class="hide">重试</button>
+      <button type="button" id="bClear" class="hide">清空</button>
+    </div>
   </div>
   <div id="list"></div>
   <p class="tip">FreeLAMP.com (LeisureLinux) | 仅聚合公开列表，不提供任何内容 | 源会随时失效</p>
@@ -34,65 +47,204 @@ a.ch:active,a.ch.playing{background:#333}
 <script>
 var CH = [{"g": "宁波 · 电视", "n": "宁波新闻综合", "u": "https://iptv.freelamp.com/live/nbtv1.m3u8", "l": ""}, {"g": "宁波 · 电视", "n": "宁波经济生活", "u": "https://iptv.freelamp.com/live/nbtv2.m3u8", "l": ""}, {"g": "宁波 · 电视", "n": "宁波都市文体", "u": "https://iptv.freelamp.com/live/nbtv3.m3u8", "l": ""}, {"g": "宁波 · 电视", "n": "宁波影视剧", "u": "https://iptv.freelamp.com/live/nbtv4.m3u8", "l": ""}, {"g": "4K频道 · suxuang", "n": "南国都市4K", "u": "https://tencentplay.gztv.com/live/nanguodushi.m3u8?txSecret=550af55c0ea34ce492748481415b6dfa&txTime=1903e7b17de", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/南国都市4K.png"}, {"g": "4K频道 · suxuang", "n": "河北4K", "u": "https://event.pull.hebtv.com:443/live/live101.m3u8", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/河北4K.png"}, {"g": "4K频道 · suxuang", "n": "河北卫视", "u": "http://event.pull.hebtv.com/jishi/weishi_tingyun.m3u8", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/河北卫视.png"}, {"g": "4K频道 · suxuang", "n": "苏州4K", "u": "https://live-auth.51kandianshi.com/szgd/csztv4k_hd.m3u8", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/苏州4K.png"}, {"g": "4K频道 · suxuang · 免UA", "n": "东方卫视", "u": "http://bp-resource-dfl.bestv.cn/148/3/video.m3u8", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/东方卫视4K.png"}, {"g": "4K频道 · suxuang · 免UA", "n": "江苏卫视4K", "u": "http://8.138.7.223/tv/jsws4k.php", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/江苏卫视4K.png"}, {"g": "Business · iptv-org", "n": "CCTV-2", "u": "http://74.91.26.218:82/live/cctv2hd.m3u8", "l": "https://i.imgur.com/ILamhwU.png"}, {"g": "Classic · iptv-org", "n": "CCTV-Nostalgia Theater", "u": "http://38.75.136.137:98/gslb/dsdqpub/hjjc.m3u8?auth=testpub", "l": "https://i.imgur.com/TVs9PBc.png"}, {"g": "Culture · iptv-org", "n": "CCTV-8", "u": "http://74.91.26.218:82/live/cctv8hd.m3u8", "l": "https://i.imgur.com/GyHaZ8X.png"}, {"g": "Culture · iptv-org", "n": "Lanzhou Culture & Tourism Channel", "u": "https://liveplus.lzr.com.cn/wlpd/HD/live.m3u8", "l": "https://www.tvchinese.net/uploads/tv/lanzhou.jpg"}, {"g": "Documentary · iptv-org", "n": "CCTV-Weapon & Technology", "u": "http://38.75.136.137:98/gslb/dsdqpub/gfjs.m3u8?auth=testpub", "l": "https://i.imgur.com/QlF96eS.png"}, {"g": "Education · iptv-org", "n": "CCTV-7", "u": "http://74.91.26.218:82/live/cctv7hd.m3u8", "l": "https://i.imgur.com/CKcPMQC.png"}, {"g": "Education · iptv-org", "n": "CCTV-10", "u": "http://74.91.26.218:82/live/cctv10hd.m3u8", "l": "https://i.imgur.com/sSSO7UD.png"}, {"g": "Education · iptv-org", "n": "CCTV-World Geography SD", "u": "http://38.75.136.137:98/gslb/dsdqpub/sjdl.m3u8?auth=testpub", "l": "https://i.imgur.com/V2ncOXi.png"}, {"g": "Education;Outdoor · iptv-org", "n": "CCTV-17 HD", "u": "http://74.91.26.218:82/live/cctv17hd.m3u8", "l": "https://i.imgur.com/jSQURxS.png"}, {"g": "Entertainment · iptv-org", "n": "CCTV-3", "u": "http://74.91.26.218:82/live/cctv3hd.m3u8", "l": "https://i.imgur.com/iFlkIuw.png"}, {"g": "General · iptv-org", "n": "Baicheng TV", "u": "https://stream2.jlntv.cn/baicheng1/sd/live.m3u8", "l": "https://www.tvchinese.net/uploads/tv/baicheng.jpg"}, {"g": "General · iptv-org", "n": "CCTV-1", "u": "http://74.91.26.218:82/live/cctv1hd.m3u8", "l": "https://i.imgur.com/TpA3cUl.png"}, {"g": "General · iptv-org", "n": "Chaozhou Public Channel", "u": "http://113.64.146.48:1688/hls/4/index.m3u8", "l": "https://i.imgur.com/8YIrgB7.png"}, {"g": "General · iptv-org", "n": "Dragon TV International", "u": "https://restream.pdtvhd.com/memfs/0b1b95c9-3543-4af9-9fdb-cf45f1602f17.m3u8", "l": "https://i.imgur.com/WqM6xnF.png"}, {"g": "General · iptv-org", "n": "Guangzhou TV", "u": "https://tencentplaybusiness.gztv.com/live/zonghes.m3u8", "l": "https://i.imgur.com/ff3KQXp.png"}, {"g": "General · iptv-org", "n": "Hebei TV", "u": "https://event.pull.hebtv.com/live/live101.m3u8", "l": "https://i.imgur.com/Z5Ppzbi.png"}, {"g": "General · iptv-org", "n": "Kangba TV", "u": "http://110.185.237.164:8888/hls/30/index.m3u8", "l": "https://www.tvchinese.net/uploads/tv/kangbatv.jpg"}, {"g": "General · iptv-org", "n": "QTV-4", "u": "http://video10.qtv.com.cn/drm/qtv4at/manifest.m3u8", "l": "https://www.tvchinese.net/uploads/tv/qdtv4.jpg"}, {"g": "General · iptv-org", "n": "QTV-5", "u": "http://video10.qtv.com.cn/drm/qtv5at/manifest.m3u8", "l": "https://www.tvchinese.net/uploads/tv/qdtv5.jpg"}, {"g": "General · iptv-org", "n": "Siping TV", "u": "http://stream2.jlntv.cn/sptv/sd/live.m3u8?_upt=f27750421743154598", "l": "https://www.tvchinese.net/uploads/tv/sptv1.jpg"}, {"g": "Kids · iptv-org", "n": "CCTV-14 HD", "u": "http://74.91.26.218:82/live/cctv14hd.m3u8", "l": "https://i.imgur.com/c5SXW7i.png"}, {"g": "Kids;Lifestyle · iptv-org", "n": "QTV-6", "u": "http://video10.qtv.com.cn/drm/qtv6at/manifest.m3u8", "l": "https://www.tvchinese.net/uploads/tv/qdtv6.jpg"}, {"g": "Lifestyle · iptv-org", "n": "CCTV-12", "u": "http://74.91.26.218:82/live/cctv12hd.m3u8", "l": "https://i.imgur.com/3yTuiOM.png"}, {"g": "Lifestyle · iptv-org", "n": "CCTV-Health", "u": "http://38.75.136.137:98/gslb/dsdqpub/wsjk.m3u8?auth=testpub", "l": "https://i.imgur.com/AzpRtCz.png"}, {"g": "Lifestyle · iptv-org", "n": "CCTV-Women's Fashion SD", "u": "http://38.75.136.137:98/gslb/dsdqpub/nxss.m3u8?auth=testpub", "l": "https://i.imgur.com/FVbP0aP.png"}, {"g": "Lifestyle · iptv-org", "n": "QTV-2", "u": "http://video10.qtv.com.cn/drm/qtv2at/manifest.m3u8", "l": "https://www.tvchinese.net/uploads/tv/qdtv2.jpg"}, {"g": "Movies · iptv-org", "n": "CCTV-Storm Theater", "u": "http://38.75.136.137:98/gslb/dsdqpub/fyjc.m3u8?auth=testpub", "l": "https://i.imgur.com/rEttkKm.png"}, {"g": "Movies · iptv-org", "n": "CCTV-The First Theater", "u": "http://38.75.136.137:98/gslb/dsdqpub/dyjc.m3u8?auth=testpub", "l": "https://i.imgur.com/eFxD3hq.png"}, {"g": "Movies · iptv-org", "n": "QTV-3", "u": "http://video10.qtv.com.cn/drm/qtv3at/manifest.m3u8", "l": "https://www.tvchinese.net/uploads/tv/qdtv3.jpg"}, {"g": "Music · iptv-org", "n": "CCTV-11", "u": "http://74.91.26.218:82/live/cctv11hd.m3u8", "l": "https://i.imgur.com/CjOWx7L.png"}, {"g": "Music · iptv-org", "n": "CCTV-Storm Music", "u": "http://38.75.136.137:98/gslb/dsdqpub/fyyy.m3u8?auth=testpub", "l": "https://i.imgur.com/IiiRmrf.png"}, {"g": "News · iptv-org", "n": "CCTV-13", "u": "http://74.91.26.218:82/live/cctv13hd.m3u8", "l": "https://i.imgur.com/6MTar6J.png"}, {"g": "News · iptv-org", "n": "Chifeng Comprehensive News Chanel", "u": "http://play1-qk.nmtv.cn/live/1735546697341033.m3u8", "l": "https://www.tvchinese.net/uploads/tv/cfxwzhpd.jpg"}, {"g": "News · iptv-org", "n": "Chuxiong News Channel", "u": "http://hwapi.yntv.net/ew265l/848y54.m3u8", "l": "https://www.tvchinese.net/uploads/tv/chuxiongtv.jpg"}, {"g": "News · iptv-org", "n": "Lanzhou Comprehensive News Channel", "u": "https://liveplus.lzr.com.cn/xwzh/HD/live.m3u8", "l": "https://p3-pc.douyinpic.com/img/aweme-avatar/tos-cn-avt-0015_c2a13a952c0111b21f081d672798c8ed~c5_300x300.jpeg?from=2956013662"}, {"g": "News · iptv-org", "n": "QTV-1", "u": "http://video10.qtv.com.cn/drm/qtv1at/manifest.m3u8", "l": "https://www.tvchinese.net/uploads/tv/qdtv1.jpg"}, {"g": "Religious · iptv-org", "n": "ABN China", "u": "https://mediaserver.abnvideos.com/streams/abnchina.m3u8", "l": "https://i.imgur.com/zagVLQH.png"}, {"g": "Religious · iptv-org", "n": "Angel TV Chinese", "u": "https://janya-digimix.akamaized.net/vglive-sk-999451/chinese/ngrp:angelchinese_all/playlist.m3u8", "l": "https://i.imgur.com/qKLEGU7.png"}, {"g": "Sports · iptv-org", "n": "CCTV-16 HD", "u": "http://74.91.26.218:82/live/cctv16hd.m3u8", "l": "https://i.imgur.com/ZzV6JQp.png"}, {"g": "Sports · iptv-org", "n": "CCTV-Billiards", "u": "http://38.75.136.137:98/gslb/dsdqpub/ystq.m3u8?auth=testpub", "l": "https://i.imgur.com/WK3keM9.png"}, {"g": "Sports · iptv-org", "n": "CCTV-Golf & Tennis", "u": "http://38.75.136.137:98/gslb/dsdqpub/gefwq.m3u8?auth=testpub", "l": "https://i.imgur.com/iqJJTmH.png"}, {"g": "Sports · iptv-org", "n": "CCTV-Storm Football", "u": "http://38.75.136.137:98/gslb/dsdqpub/fyzq.m3u8?auth=testpub", "l": "https://i.imgur.com/Fy6HkX0.png"}, {"g": "Undefined · iptv-org", "n": "Bread TV", "u": "https://video.bread-tv.com:8091/hls-live24/online/index.m3u8", "l": "https://bread-tv.com/uploads/allimg/241202/9_1836542371.png"}, {"g": "Undefined · iptv-org", "n": "CCTV-8K HD", "u": "http://192.151.150.154/live/cctv8k.m3u8", "l": "https://i.imgur.com/fxVPMJF.png"}, {"g": "Undefined · iptv-org", "n": "CCTV-Culture of Quality SD", "u": "http://38.75.136.137:98/gslb/dsdqpub/ysjp.m3u8?auth=testpub", "l": "https://i.imgur.com/Paig8gG.png"}, {"g": "Undefined · iptv-org", "n": "Xinjiang TV 8", "u": "http://120.70.60.179:9901/tsfile/live/1002_1.m3u8?authid=0&key=txiptv&playlive=1", "l": "https://i.imgur.com/JJw1Ndc.png"}, {"g": "Undefined · iptv-org", "n": "Zhejiang International Channel", "u": "https://ali-m-l.cztv.com/channels/lantian/channel10/1080p.m3u8", "l": "https://i.imgur.com/XOL1Hph.png"}, {"g": "Undefined · iptv-org · 免UA", "n": "Hunan TV", "u": "http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8", "l": "https://parco-zh.github.io/demo/HNWS.png"}, {"g": "☘️四川频道 · suxuang", "n": "乐至综合", "u": "http://175.155.106.72:89/live1/live1.m3u8?zsicd", "l": ""}, {"g": "☘️四川频道 · suxuang", "n": "广安公共", "u": "http://live1.gatv.com.cn:85/live/GGPD_ggpdzm.m3u8?zsicd", "l": ""}, {"g": "☘️四川频道 · suxuang", "n": "旺苍新闻综合", "u": "http://channel.wcrmt.cn:80/nmip-media/channellive/channel105268/playlist.m3u8", "l": "https://live.fanmingming.cn/tv/旺苍新闻综合.png"}, {"g": "☘️广东频道 · suxuang", "n": "广州新闻", "u": "http://tencentplay.gztv.com/live/xinwen.m3u8?txSecret=d2c2db0b598c02ec1b5623728434d367&txTime=18d57929bd3", "l": "https://live.fanmingming.cn/tv/广州新闻.png"}, {"g": "☘️广东频道 · suxuang", "n": "河源公共", "u": "http://tmpstream.hyrtv.cn/hygg/sd/live.m3u8", "l": "https://live.fanmingming.cn/tv/河源公共.png"}, {"g": "☘️广东频道 · suxuang", "n": "河源综合", "u": "http://tmpstream.hyrtv.cn/xwzh/sd/live.m3u8", "l": "https://live.fanmingming.cn/tv/河源综合.png"}, {"g": "☘️江苏频道 · suxuang", "n": "苏州文化生活", "u": "https://live-auth.51kandianshi.com/szgd/csztv3.m3u8", "l": "https://gitee.com/suxuang/epglogo/raw/master/jiangsu/Suzhou3.png"}, {"g": "☘️江苏频道 · suxuang", "n": "苏州新闻综合", "u": "https://live-auth.51kandianshi.com/szgd/csztv1.m3u8", "l": "https://gitee.com/suxuang/epglogo/raw/master/jiangsu/Suzhou1.png"}, {"g": "☘️江苏频道 · suxuang", "n": "苏州生活资讯", "u": "https://live-auth.51kandianshi.com/szgd/csztv5.m3u8", "l": "https://gitee.com/suxuang/epglogo/raw/master/jiangsu/Suzhou5.png"}, {"g": "☘️江苏频道 · suxuang", "n": "苏州社会经济", "u": "https://live-auth.51kandianshi.com/szgd/csztv2.m3u8", "l": "https://gitee.com/suxuang/epglogo/raw/master/jiangsu/Suzhou2.png"}, {"g": "☘️河北频道 · suxuang", "n": "昌黎综合", "u": "https://jwcdnqx.hebyun.com.cn/live/clzhpd/1500k/tzwj_video.m3u8", "l": "https://live.fanmingming.cn/tv/昌黎综合.png"}, {"g": "☘️河北频道 · suxuang", "n": "河北公共", "u": "http://1.94.31.214/php/hebei.php?id=hbgg", "l": "https://live.fanmingming.cn/tv/河北公共.png"}, {"g": "☘️河北频道 · suxuang", "n": "河北农民", "u": "http://1.94.31.214/php/hebei.php?id=nmpd", "l": "https://live.fanmingming.cn/tv/河北农民.png"}, {"g": "☘️河北频道 · suxuang", "n": "河北影视", "u": "http://1.94.31.214/php/hebei.php?id=hbys", "l": "https://live.fanmingming.cn/tv/河北影视.png"}, {"g": "☘️河北频道 · suxuang", "n": "河北经济", "u": "http://1.94.31.214/php/hebei.php?id=jjsh", "l": "https://live.fanmingming.cn/tv/河北经济.png"}, {"g": "☘️河北频道 · suxuang", "n": "河北都市", "u": "http://1.94.31.214/php/hebei.php?id=hbds", "l": "https://live.fanmingming.cn/tv/河北都市.png"}, {"g": "☘️河北频道 · suxuang", "n": "邢台生活", "u": "https://jwcdnqx.hebyun.com.cn/live/xtcsshpd/1500k/tzwj_video.m3u8", "l": "https://live.fanmingming.cn/tv/邢台生活.png"}, {"g": "☘️河北频道 · suxuang", "n": "邢台综合", "u": "http://jwplay.hebyun.com.cn/live/xtsrmtzs/1500k/tzwj_video.m3u8", "l": "https://live.fanmingming.cn/tv/邢台综合.png"}, {"g": "☘️河北频道 · suxuang", "n": "邯郸科技教育", "u": "https://jwcdnqx.hebyun.com.cn/live/hdkj/1500k/tzwj_video.m3u8", "l": "https://live.fanmingming.cn/tv/邯郸科技教育.png"}, {"g": "☘️浙江频道 · suxuang", "n": "之江纪录", "u": "https://ali-m-l.cztv.com/channels/lantian/channel012/1080p.m3u8", "l": "https://gitee.com/suxuang/epglogo/raw/master/zhejiang/Zhejiang8.png"}, {"g": "☘️浙江频道 · suxuang", "n": "浙江国际", "u": "https://ali-m-l.cztv.com/channels/lantian/channel010/1080p.m3u8", "l": "https://gitee.com/suxuang/TVlogo/raw/main/img/Zhejiang7.png"}, {"g": "☘️浙江频道 · suxuang", "n": "浙江教科", "u": "https://ali-m-l.cztv.com/channels/lantian/channel004/1080p.m3u8", "l": "https://gitee.com/suxuang/TVlogo/raw/main/img/Zhejiang3.png"}, {"g": "☘️浙江频道 · suxuang", "n": "浙江民生", "u": "https://ali-m-l.cztv.com/channels/lantian/channel006/1080p.m3u8", "l": "https://gitee.com/suxuang/TVlogo/raw/main/img/Zhejiang4.png"}, {"g": "☘️浙江频道 · suxuang", "n": "浙江经济", "u": "https://ali-m-l.cztv.com/channels/lantian/channel003/1080p.m3u8", "l": "https://gitee.com/suxuang/TVlogo/raw/main/img/Zhejiang2.png"}, {"g": "☘️海南频道 · suxuang", "n": "三沙卫视", "u": "http://nn.7x9d.cn/地方台8563/海南.php?id=ssws", "l": "https://gitee.com/qttv/tv/raw/master/logo/三沙卫视.png"}, {"g": "☘️海南频道 · suxuang", "n": "海南公共", "u": "http://nn.7x9d.cn/地方台8563/海南.php?id=ggpd", "l": "https://gitee.com/qttv/tv/raw/master/logo/海南公共.png"}, {"g": "☘️海南频道 · suxuang", "n": "海南少儿", "u": "http://nn.7x9d.cn/地方台8563/海南.php?id=sepd", "l": "https://gitee.com/qttv/tv/raw/master/logo/海南少儿.png"}, {"g": "☘️海南频道 · suxuang", "n": "海南文旅", "u": "http://nn.7x9d.cn/地方台8563/海南.php?id=wlpd", "l": "https://gitee.com/qttv/tv/raw/master/logo/海南文旅.png"}, {"g": "☘️海南频道 · suxuang", "n": "海南新闻", "u": "http://nn.7x9d.cn/地方台8563/海南.php?id=xwpd", "l": "https://gitee.com/qttv/tv/raw/master/logo/海南新闻.png"}, {"g": "☘️海南频道 · suxuang", "n": "海南自贸", "u": "http://nn.7x9d.cn/地方台8563/海南.php?id=jjpd", "l": "https://gitee.com/qttv/tv/raw/master/logo/海南自贸.png"}, {"g": "☘️湖北频道 · suxuang", "n": "江夏新闻综合", "u": "http://59.175.226.142:280/gb28181/xwzh.m3u8?zhubd", "l": "https://live.fanmingming.cn/tv/江夏新闻综合.png"}, {"g": "☘️辽宁频道 · suxuang", "n": "辽宁体育", "u": "http://dassby.qqff.top:99/live/辽宁体育/index.m3u8", "l": "https://live.fanmingming.cn/tv/辽宁体育.png"}, {"g": "☘️辽宁频道 · suxuang", "n": "辽宁公共", "u": "http://dassby.qqff.top:99/live/辽宁公共/index.m3u8", "l": "https://live.fanmingming.cn/tv/辽宁公共.png"}, {"g": "☘️辽宁频道 · suxuang", "n": "辽宁北方", "u": "http://dassby.qqff.top:99/live/辽宁北方/index.m3u8", "l": "https://live.fanmingming.cn/tv/辽宁北方.png"}, {"g": "☘️辽宁频道 · suxuang", "n": "辽宁影视", "u": "http://dassby.qqff.top:99/live/辽宁影视剧/index.m3u8", "l": "https://live.fanmingming.cn/tv/辽宁影视.png"}, {"g": "☘️辽宁频道 · suxuang", "n": "辽宁生活", "u": "http://dassby.qqff.top:99/live/辽宁生活/index.m3u8", "l": "https://live.fanmingming.cn/tv/辽宁生活.png"}, {"g": "☘️辽宁频道 · suxuang", "n": "辽宁都市", "u": "http://dassby.qqff.top:99/live/辽宁都市/index.m3u8", "l": "https://live.fanmingming.cn/tv/辽宁都市.png"}, {"g": "☘️辽宁频道 · suxuang", "n": "辽宁青少", "u": "http://dassby.qqff.top:99/live/辽宁教育青少/index.m3u8", "l": "https://live.fanmingming.cn/tv/辽宁青少.png"}, {"g": "☘️黑龙江频道 · suxuang", "n": "七台河新闻综合", "u": "http://live.qthnews.org.cn:1935/live/live1/800k/tzwj_video.m3u8", "l": "https://live.fanmingming.cn/tv/七台河新闻综合.png"}, {"g": "☘️黑龙江频道 · suxuang", "n": "哈尔滨娱乐", "u": "http://stream.hrbtv.net/ylpd/sd/live.m3u8?zheild", "l": "https://live.fanmingming.cn/tv/哈尔滨娱乐.png"}, {"g": "☘️黑龙江频道 · suxuang", "n": "哈尔滨影视", "u": "http://stream.hrbtv.net/yspd/sd/live.m3u8?zheild", "l": "https://live.fanmingming.cn/tv/哈尔滨影视.png"}, {"g": "☘️黑龙江频道 · suxuang", "n": "哈尔滨新闻综合", "u": "http://stream.hrbtv.net/xwzh/sd/live.m3u8?zheild", "l": "https://live.fanmingming.cn/tv/哈尔滨新闻综合.png"}, {"g": "☘️黑龙江频道 · suxuang", "n": "哈尔滨生活", "u": "http://stream.hrbtv.net/shpd/sd/live.m3u8?zheild", "l": "https://live.fanmingming.cn/tv/哈尔滨生活.png"}, {"g": "☘️黑龙江频道 · suxuang", "n": "哈尔滨都市咨询", "u": "http://stream.hrbtv.net/zxpd/sd/live.m3u8?zheild", "l": "https://live.fanmingming.cn/tv/哈尔滨都市咨询.png"}, {"g": "动画频道 · suxuang", "n": "七龙珠", "u": "https://live.ottiptv.cc/huya/11601966", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/七龙珠.png"}, {"g": "动画频道 · suxuang", "n": "中华小当家", "u": "https://live.ottiptv.cc/huya/11342413", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/中华小当家.png"}, {"g": "动画频道 · suxuang", "n": "名侦探柯南", "u": "https://live.ottiptv.cc/huya/30080236", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/名侦探柯南.png"}, {"g": "动画频道 · suxuang", "n": "哆啦A梦", "u": "https://live.ottiptv.cc/huya/11601963", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/哆啦A梦.png"}, {"g": "动画频道 · suxuang", "n": "喜羊羊与灰太狼", "u": "https://live.ottiptv.cc/huya/23865080", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/喜羊羊灰太狼.png"}, {"g": "动画频道 · suxuang", "n": "宁夏少儿", "u": "https://hls.ningxiahuangheyun.com/live/nxse1M.m3u8", "l": "https://gitee.com/suxuang/epglogo/raw/master/ningxia/Ningxia3.png"}, {"g": "动画频道 · suxuang", "n": "浙江少儿", "u": "https://ali-m-l.cztv.com/channels/lantian/channel008/1080p.m3u8", "l": "https://gitee.com/suxuang/TVlogo/raw/main/img/Zhejiang6.png"}, {"g": "动画频道 · suxuang", "n": "灌篮高手", "u": "https://live.ottiptv.cc/yy/1382735626", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/灌篮高手.png"}, {"g": "动画频道 · suxuang", "n": "猫和老鼠", "u": "https://live.ottiptv.cc/huya/11352879", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/猫和老鼠.png"}, {"g": "国际频道 · suxuang", "n": "ABC News Live", "u": "https://d4ybyqrhce41r.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod-xumo-linear-nbcu-hlsv3/master.m3u8?ads.channelId=99991626", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/tv-logos/main/countries/united-states/abc-news-live-hz-us.png"}, {"g": "国际频道 · suxuang", "n": "Arirang", "u": "https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/chunklist_b3256000_sleng.m3u8", "l": "https://gitee.com/suxuang/TVlogo/raw/main/img/ArirangTV.png"}, {"g": "国际频道 · suxuang", "n": "CBC News", "u": "https://dbrb49pjoymg4.cloudfront.net/v1/master/3fec3e5cac39a52b2132f9c66c83dae043dc17d4/prod_default_xumo-ams-aws/master.m3u8?ads.xumo_channelId=99991276", "l": "https://i.imgur.com/1EqQGKS.png"}, {"g": "国际频道 · suxuang", "n": "CNA", "u": "https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5.m3u8", "l": "https://gitee.com/suxuang/TVlogo/raw/main/img/ChannelAsia.png"}, {"g": "国际频道 · suxuang", "n": "RT Doc-Русский（俄语纪录）", "u": "https://rt-doc.rttv.com/dvr/rtdru/rtdru1080.m3u8", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/tvlog/RTDoc.png"}, {"g": "国际频道 · suxuang", "n": "RT Español（西语）", "u": "https://rt-esp.rttv.com/dvr/rtesp/playlist_4500Kb.m3u8", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/tvlog/RT.png"}, {"g": "国际频道 · suxuang", "n": "Trace Sports", "u": "https://lightning-tracesport-samsungau.amagi.tv/playlist1080p.m3u8", "l": "http://epg.51zmt.top:8000/tb1/gt/TRACESportStars.png"}, {"g": "国际频道 · suxuang", "n": "Wild Earth", "u": "https://wildearth-plex.amagi.tv/masterR1080p.m3u8", "l": ""}, {"g": "国际频道 · suxuang", "n": "WionNews", "u": "https://d7x8z4yuq42qn.cloudfront.net/index_7.m3u8", "l": ""}, {"g": "地方频道 · suxuang", "n": "宁夏公共", "u": "https://hls.ningxiahuangheyun.com/live/nxgg1M.m3u8", "l": "https://gitee.com/suxuang/epglogo/raw/master/ningxia/Ningxia1.png"}, {"g": "地方频道 · suxuang", "n": "宁夏文旅", "u": "https://hls.ningxiahuangheyun.com/live/nxwl1M.m3u8", "l": "https://gitee.com/suxuang/epglogo/raw/master/ningxia/Ningxia4.png"}, {"g": "地方频道 · suxuang", "n": "宁夏经济", "u": "https://hls.ningxiahuangheyun.com/live/nxjj1M.m3u8", "l": "https://gitee.com/suxuang/epglogo/raw/master/ningxia/Ningxia2.png"}, {"g": "央视频道 · suxuang", "n": "CGTN法语", "u": "http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8", "l": "https://live.fanmingming.cn/tv/CGTN法语.png"}, {"g": "央视频道 · suxuang", "n": "CGTN英语", "u": "http://english-livetx.cgtn.com/hls/yypdyyctzb_hd.m3u8", "l": "https://live.fanmingming.cn/tv/CGTN.png"}, {"g": "央视频道 · suxuang", "n": "CGTN西语", "u": "http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8", "l": "https://live.fanmingming.cn/tv/CGTN西语.png"}, {"g": "央视频道 · suxuang", "n": "CGTN记录", "u": "https://english-livetx.cgtn.com/hls/yypdjlctzb_hd.m3u8", "l": "https://live.fanmingming.cn/tv/CGTN纪录.png"}, {"g": "央视频道 · suxuang", "n": "CGTN阿语", "u": "http://espanol-liveali.cgtn.com/hls/LSveOGBaBw41Ea7ukkVAUdKQ220802LSTexu6xAuFH8VZNBLE1ZNEa220802cd.m3u8", "l": "https://live.fanmingming.cn/tv/CGTN阿语.png"}, {"g": "央视频道 · suxuang", "n": "中国交通", "u": "http://drive.mxmy.net:8888/udp/239.3.1.188:8001", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/中国交通.png"}, {"g": "央视频道 · suxuang", "n": "直播中国", "u": "https://gcalic.v.myalicdn.com/gc/wgw05_1/index.m3u8?contentid=2820180516001", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/直播中国.png"}, {"g": "数字频道 · suxuang", "n": "1905电影网", "u": "http://8.138.7.223/tv/1905.php?id=LIVE8J4LTCXPI7QJ5", "l": "https://gitee.com/suxuang/epglogo/raw/master/shuzi/1905dy.png"}, {"g": "数字频道 · suxuang", "n": "南国都市", "u": "https://tencentplay.gztv.com/live/nanguodushi.m3u8?txSecret=550af55c0ea34ce492748481415b6dfa&txTime=1903e7b17de", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/tvlog/南国都市.png"}, {"g": "数字频道 · suxuang", "n": "四川科教", "u": "http://182.150.115.21:8030/pcgacg/pcgacg_0.m3u8", "l": "https://gitee.com/suxuang/epglogo/raw/master/sichuan/Sichuan7.png"}, {"g": "数字频道 · suxuang", "n": "新纪实", "u": "http://bp-resource-dfl.bestv.cn/155/3/video.m3u8", "l": "https://live.fanmingming.cn/tv/纪实人文.png"}, {"g": "新闻 · 国际 · 直连", "n": "Arirang TV", "u": "http://amdlive-ch01.ctnd.com.edgesuite.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8", "l": ""}, {"g": "新闻 · 国际 · 直连", "n": "Arirang TV HD", "u": "http://45.162.64.114/ARIRANG/index.m3u8", "l": ""}, {"g": "新闻 · 国际 · 直连", "n": "Arirang UN", "u": "https://amdlive-ch02-ctnd-com.akamaized.net/arirang_2ch/smil:arirang_2ch.smil/playlist.m3u8", "l": ""}, {"g": "新闻 · 国际 · 直连", "n": "DW English", "u": "https://amg01644-amg01644c1-amgplt0343.playout.now3.amagi.tv/ts-eu-w1-n2/playlist/amg01644-amg01644c1-amgplt0343/playlist.m3u8", "l": ""}, {"g": "新闻 · 国际 · 直连", "n": "France 24 English", "u": "https://live.france24.com/hls/live/2037218-b/F24_EN_HI_HLS/master_5000.m3u8", "l": ""}, {"g": "新闻 · 国际 · 直连", "n": "Sky News Arabia", "u": "https://live-stream.skynewsarabia.com/c-horizontal-channel/horizontal-stream/index.m3u8", "l": ""}, {"g": "新闻 · 国际 · 直连", "n": "Sky News Arabia SD", "u": "https://stream.skynewsarabia.com/ott/ott.m3u8", "l": ""}, {"g": "新闻 · 国际 · 直连", "n": "Sky News Arabia Vertical", "u": "https://live-stream.skynewsarabia.com/c-vertical-channel/vertical-stream/index.m3u8", "l": ""}, {"g": "新闻 · 国际 · 直连", "n": "Sky News Arabia Vertical SD", "u": "https://stream.skynewsarabia.com/vertical/vertical.m3u8", "l": ""}, {"g": "新闻 · 国际 · 直连", "n": "Sky News Extra 1", "u": "https://skynewsau-live.akamaized.net/hls/live/2002689/skynewsau-extra1/master.m3u8", "l": ""}, {"g": "新闻 · 国际 · 直连", "n": "Sky News Extra 2", "u": "https://skynewsau-live.akamaized.net/hls/live/2002690/skynewsau-extra2/master.m3u8", "l": ""}, {"g": "新闻 · 国际 · 直连", "n": "Sky News Extra 3", "u": "https://skynewsau-live.akamaized.net/hls/live/2002691/skynewsau-extra3/master.m3u8", "l": ""}, {"g": "新闻 · 国际 · 直连", "n": "Sky News HD", "u": "https://xemzi.short.gy/1000018", "l": ""}, {"g": "新闻 · 美国 · 直连", "n": "NBC News NOW", "u": "https://d1si3n1st4nkgb.cloudfront.net/10502/88896001/hls/master.m3u8?ads.xumo_channelId=88896001", "l": ""}, {"g": "春晚频道 · suxuang", "n": "1987年春晚", "u": "https://txmov2.a.kwimgs.com/bs3/video-hls/5195746663405928031_hlsb.m3u8", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png"}, {"g": "春晚频道 · suxuang", "n": "1988年春晚", "u": "https://txmov2.a.kwimgs.com/bs3/video-hls/5216575810935394655_hlsb.m3u8", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png"}, {"g": "春晚频道 · suxuang", "n": "1989年春晚", "u": "https://txmov2.a.kwimgs.com/bs3/video-hls/5194620763762726260_hlsb.m3u8", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png"}, {"g": "春晚频道 · suxuang", "n": "1993年春晚", "u": "https://alimov2.a.kwimgs.com/upic/2023/01/13/22/BMjAyMzAxMTMyMjEwMDNfNDAzMDAxOTlfOTM1MTIzMzYwODJfMF8z_b_B647d10e431b4cc5e48e6c77347d69021.mp4", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png"}, {"g": "春晚频道 · suxuang", "n": "1994年春晚", "u": "https://alimov2.a.kwimgs.com/upic/2023/01/13/22/BMjAyMzAxMTMyMjEwMDNfNDAzMDAxOTlfOTM1MTIzMzYxMjNfMF8z_b_B3dde97f36273f04403d4dc5eec611a35.mp4", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png"}, {"g": "春晚频道 · suxuang", "n": "1995年春晚", "u": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQwNzVfMF8z_b_B811c0dec6b9a3d3074a18522c185010a.mp4", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png"}, {"g": "春晚频道 · suxuang", "n": "1996年春晚", "u": "https://alimov2.a.kwimgs.com/upic/2023/01/13/22/BMjAyMzAxMTMyMjEwMDNfNDAzMDAxOTlfOTM1MTIzMzYxNTJfMF8z_b_Bd841eae10ab1c9955ef55fbedfae6c45.mp4", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png"}, {"g": "春晚频道 · suxuang", "n": "2000年春晚", "u": "https://alimov2.a.kwimgs.com/upic/2023/01/13/21/BMjAyMzAxMTMyMTE4MzRfNDAzMDAxOTlfOTM1MDY4ODIxMTNfMF8z_b_Bdddf4e7ef0ff6cfd477857bb40e78419.mp4", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png"}, {"g": "春晚频道 · suxuang", "n": "2001年春晚", "u": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQyMDFfMF8z_b_B70592cb7c4054e9cabb675e849bbf4bd.mp4", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png"}, {"g": "春晚频道 · suxuang", "n": "2002年春晚", "u": "https://alimov2.a.kwimgs.com/upic/2023/01/13/21/BMjAyMzAxMTMyMTE4MzRfNDAzMDAxOTlfOTM1MDY4ODIxNDdfMF8z_b_Ba6271d10b7e6cfae83759033a091f257.mp4", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png"}, {"g": "春晚频道 · suxuang", "n": "2004年春晚", "u": "https://alimov2.a.kwimgs.com/upic/2023/01/13/21/BMjAyMzAxMTMyMTE4MzRfNDAzMDAxOTlfOTM1MDY4ODIxOTVfMF8z_b_B86c4430b82ff5a7f4e8132f6ee558536.mp4", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png"}, {"g": "春晚频道 · suxuang", "n": "2005年春晚", "u": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQyMzhfMF8z_b_B35ad7cc86aec8fc9e5ddfb31fc7bed63.mp4", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png"}, {"g": "春晚频道 · suxuang", "n": "2006年春晚", "u": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQyNzlfMF8z_b_Bbc3703fc331dc994c50859c19aad28ff.mp4", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png"}, {"g": "春晚频道 · suxuang", "n": "2007年春晚", "u": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQzMjNfMF8z_b_B00b069c7899976459ceeaa99353dfefe.mp4", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png"}, {"g": "春晚频道 · suxuang", "n": "2009年春晚", "u": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQzOTBfMF8z_b_B29a36a85e0277f6c2a1f033ef7c10708.mp4", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png"}, {"g": "春晚频道 · suxuang", "n": "2010年春晚", "u": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQ0MjlfMF8z_b_B8818807a00eed329a69fb494f405bd43.mp4", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png"}, {"g": "春晚频道 · suxuang", "n": "2013年春晚", "u": "https://alimov2.a.kwimgs.com/upic/2023/01/13/20/BMjAyMzAxMTMyMDA5MjJfNDAzMDAxOTlfOTM0OTkwNDQ1NjNfMF8z_b_B4fea55408dca4471a68a963ae096be59.mp4", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png"}, {"g": "春晚频道 · suxuang", "n": "2014年春晚", "u": "https://alimov2.a.kwimgs.com/upic/2023/01/06/16/BMjAyMzAxMDYxNjMxMTNfNDAzMDAxOTlfOTI4OTY2ODAzNjlfMF8z_b_Bdee65c77f9e7b2120a185c919dad81d2.mp4", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png"}, {"g": "春晚频道 · suxuang", "n": "2018年春晚", "u": "https://alimov2.a.kwimgs.com/upic/2023/01/06/16/BMjAyMzAxMDYxNjMxMTRfNDAzMDAxOTlfOTI4OTY2ODE2MTBfMF8z_b_B11a778e34390a21de42d407e94f45b91.mp4", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png"}, {"g": "春晚频道 · suxuang", "n": "2019年春晚", "u": "https://alimov2.a.kwimgs.com/upic/2023/01/06/16/BMjAyMzAxMDYxNjMxMTRfNDAzMDAxOTlfOTI4OTY2ODE2MTBfMF8z_b_B11a778e34390a21de42d407e94f45b91.mp4", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png"}, {"g": "春晚频道 · suxuang", "n": "2024年春晚", "u": "https://p2.bdstatic.com/rtmp.liveshow.lss-user.baidubce.com/live/stream_bduid_6488563992_8982723413/merged_1707497046297_88536_25144_41936.m3u8", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/春晚.png"}, {"g": "港澳代理 · suxuang", "n": "南国都市", "u": "http://r.jdshipin.com/nWaZO", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/广州南国都市.png"}, {"g": "港澳代理 · suxuang", "n": "广州综合", "u": "http://r.jdshipin.com/iR6Gq", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/广州综合.png"}, {"g": "港澳代理 · suxuang", "n": "有线新闻", "u": "http://iptv.4666888.xyz/iptv2A.php?id=31", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/有线新闻.png"}, {"g": "港澳代理 · suxuang", "n": "珠江卫视", "u": "http://iptv.4666888.xyz/iptv2A.php?id=19", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/珠江卫视.png"}, {"g": "港澳台频道 · suxuang", "n": "TVBS新闻台", "u": "http://61.221.215.25:8800/hls/9/index.m3u8", "l": "https://gitee.com/suxuang/TVlogo/raw/main/img/TVBS1.png"}, {"g": "港澳台频道 · suxuang", "n": "三立戏剧", "u": "http://61.221.215.25:8800/hls/41/index.m3u8", "l": ""}, {"g": "港澳台频道 · suxuang", "n": "人间卫视", "u": "http://61.216.67.119:1935/bltvhd/bltv1/chunklist_w1266569526.m3u", "l": "https://gitee.com/suxuang/TVlogo/raw/main/img/BLTV.png"}, {"g": "港澳台频道 · suxuang", "n": "台视新闻", "u": "http://38.64.72.148/hls/modn/list/4013/chunklist1.m3u8", "l": "https://live.fanmingming.cn/tv/台视新闻.png"}, {"g": "港澳台频道 · suxuang", "n": "环球电视", "u": "http://utv1.hqtvzb.com:9999/hls/world.m3u8", "l": "https://live.fanmingming.cn/tv/环球电视台.png"}, {"g": "港澳台频道 · suxuang", "n": "纬来精采", "u": "http://61.221.215.25:8800/hls/48/index.m3u8", "l": "https://gitee.com/suxuang/epglogo/raw/master/gangaotai/Weilai7.png"}, {"g": "港澳台频道 · suxuang", "n": "美亚C+", "u": "http://ottproxy2.ist.ooo/livehls/MOB-U1-NO/03.m3u8", "l": "https://gitee.com/suxuang/logo/raw/master/logo/美亚C.png"}, {"g": "电视剧频道 · suxuang", "n": "仙剑奇侠传", "u": "https://live.ottiptv.cc/yy/1382749903", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/仙剑奇侠传.png"}, {"g": "电视剧频道 · suxuang", "n": "伪装者", "u": "https://live.ottiptv.cc/yy/1354936244", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/伪装者.png"}, {"g": "电视剧频道 · suxuang", "n": "倚天屠龙记", "u": "https://live.ottiptv.cc/huya/11342403", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/倚天屠龙记苏有朋.png"}, {"g": "电视剧频道 · suxuang", "n": "士兵突击", "u": "https://live.ottiptv.cc/huya/11342430", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/士兵突击.png"}, {"g": "电视剧频道 · suxuang", "n": "天龙八部", "u": "https://live.ottiptv.cc/huya/20985816", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/天龙八部.png"}, {"g": "电视剧频道 · suxuang", "n": "少年包青天第一部", "u": "https://live.ottiptv.cc/yy/1356043677", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/少年包青天.png"}, {"g": "电视剧频道 · suxuang", "n": "少年包青天第三部", "u": "https://live.ottiptv.cc/yy/1382736814", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/少年包青天3.png"}, {"g": "电视剧频道 · suxuang", "n": "少年包青天第二部", "u": "https://live.ottiptv.cc/huya/11342425", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/少年包青天2.png"}, {"g": "电视剧频道 · suxuang", "n": "庆余年", "u": "https://live.ottiptv.cc/huya/11352960", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/庆余年.png"}, {"g": "电视剧频道 · suxuang", "n": "康熙王朝", "u": "https://live.ottiptv.cc/huya/11352940", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/康熙王朝.png"}, {"g": "电视剧频道 · suxuang", "n": "延禧攻略", "u": "https://live.ottiptv.cc/huya/26355864", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/延禧攻略.png"}, {"g": "电视剧频道 · suxuang", "n": "新三国", "u": "https://live.ottiptv.cc/huya/11352944", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/新三国.png"}, {"g": "电视剧频道 · suxuang", "n": "新三国（斗鱼）", "u": "https://live.ottiptv.cc/douyu/5908256", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/新三国.png"}, {"g": "电视剧频道 · suxuang", "n": "新水浒传", "u": "https://live.ottiptv.cc/huya/11342384", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/新水浒.png"}, {"g": "电视剧频道 · suxuang", "n": "爱情公寓", "u": "https://live.ottiptv.cc/huya/11336726", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/爱情公寓.png"}, {"g": "电视剧频道 · suxuang", "n": "知否知否", "u": "https://live.ottiptv.cc/yy/21881901", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/电视剧.png"}, {"g": "电视剧频道 · suxuang", "n": "神探狄仁杰第一部", "u": "https://live.ottiptv.cc/yy/1354930934", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/神探狄仁杰1.png"}, {"g": "电视剧频道 · suxuang", "n": "神探狄仁杰第二部", "u": "https://live.ottiptv.cc/douyu/12655359", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/神探狄仁杰2.png"}, {"g": "电视剧频道 · suxuang", "n": "神雕侠侣", "u": "https://live.ottiptv.cc/huya/11352964", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/神雕侠侣.png"}, {"g": "电视剧频道 · suxuang", "n": "西游记续集", "u": "https://live.ottiptv.cc/douyu/3113309", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/西游记续集.png"}, {"g": "电视剧频道 · suxuang", "n": "铁齿铜牙纪晓岚", "u": "https://live.ottiptv.cc/huya/11342396", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/铁齿铜牙纪晓岚.png"}, {"g": "电视剧频道 · suxuang", "n": "陈情令", "u": "https://live.ottiptv.cc/huya/29465862", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/陈情令.png"}, {"g": "电视剧频道 · suxuang", "n": "隋唐英雄传", "u": "https://live.ottiptv.cc/yy/1352475619", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/隋唐英雄传.png"}, {"g": "电视剧频道 · suxuang", "n": "鬼吹灯之精绝古城", "u": "https://live.ottiptv.cc/huya/11352871", "l": "https://ghproxy.net/raw.githubusercontent.com/suxuang/myIPTV/main/img/精绝古城.png"}, {"g": "芒果/湖南", "n": "湖南卫视 4K", "u": "http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8", "l": "https://parco-zh.github.io/demo/HNWS.png"}, {"g": "英文新闻 · 南非 · 其他 · 直连", "n": "SABC News", "u": "https://sabconetanw.cdn.mangomolo.com/news/smil:news.stream.smil/master.m3u8", "l": ""}, {"g": "英文新闻 · 印度 · NDTV · 直连", "n": "NDTV Madhya Pradesh Chhattisgarh", "u": "https://ndtvregional.akamaized.net/hls/live/2102726-b/ndtvmpcg/master_1.m3u8", "l": ""}, {"g": "英文新闻 · 印度 · NDTV · 直连", "n": "NDTV Marathi", "u": "https://web-ndtv-marathi.akamaized.net/hls/live/2110470/ndtvmarathi/master_1.m3u8", "l": ""}, {"g": "英文新闻 · 印度 · NDTV · 直连", "n": "NDTV Profit", "u": "https://ndtvprofit.akamaized.net/hls/live/2107404/ndtvprofit/chunklist_5.m3u8", "l": ""}, {"g": "英文新闻 · 印度 · NDTV · 直连", "n": "NDTV Rajasthan", "u": "https://ndtvregional.akamaized.net/hls/live/2102726-b/ndtvraj/master_1.m3u8", "l": ""}, {"g": "英文新闻 · 印度 · Republic · 直连", "n": "Republic Kannada", "u": "https://mumbai-edge.smartplaytv.in/republickannada/index.m3u8", "l": ""}, {"g": "英文新闻 · 印度 · Republic · 直连", "n": "Republic TV", "u": "https://d3qs3d2rkhfqrt.cloudfront.net/out/v1/2e31d831f08640ff92f65003bdc89991/index.m3u8", "l": ""}, {"g": "英文新闻 · 印度 · WION · 直连", "n": "WION", "u": "http://vg-zeefta.akamaized.net/ptnr-yupptv/title-wion/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/20c3c0d9-0256-43fe-bca6-70fdd490b957/main.m3u8", "l": ""}, {"g": "英文新闻 · 澳洲 · Sky News · 直连", "n": "Sky News Extra 2", "u": "https://skynewsau-live.akamaized.net/hls/live/2002690/skynewsau-extra2/master.m3u8", "l": ""}, {"g": "英文新闻 · 美国 · Fox · 直连", "n": "Fox News Channel", "u": "http://138.121.15.230:9002/FOX-NEWS/index.m3u8", "l": ""}, {"g": "英文新闻 · 美国 · Fox · 直连", "n": "Fox News Radio", "u": "https://radiovid.foxnews.com/hls/live/661547/RADIOVID/index.m3u8", "l": ""}, {"g": "英文新闻 · 美国 · NBC · 直连", "n": "CNBC", "u": "http://41.205.93.154/CNBC/index.m3u8", "l": ""}, {"g": "英文新闻 · 美国 · NBC · 直连", "n": "NBC News NOW", "u": "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003", "l": ""}, {"g": "英文新闻 · 美国 · Newsmax · 直连", "n": "Newsmax 2", "u": "https://nmxlive.akamaized.net/hls/live/529965/Live_1/index.m3u8", "l": ""}, {"g": "英文新闻 · 美国 · Newsmax · 直连", "n": "Newsmax Spanish", "u": "https://n1ottesorkatv.akamaized.net/hls/live/2113795/Live_1/index.m3u8", "l": ""}, {"g": "英文新闻 · 美国 · Newsmax · 直连", "n": "Newsmax TV", "u": "https://nmx1ota.akamaized.net/hls/live/2107010/Live_1/index.m3u8", "l": ""}, {"g": "英文新闻 · 英国 · GB News · 直连", "n": "GB News HD", "u": "https://xemzi.short.gy/1000017", "l": ""}, {"g": "英文新闻 · 英国 · Sky News · 直连", "n": "Sky News Weather", "u": "https://distro001-gb-hls1-prd.delivery.skycdp.com/easel_cdn/ngrp:weather_loop.stream_all/playlist.m3u8", "l": ""}, {"g": "虎牙影视 · suxuang", "n": "功夫电影", "u": "https://live.metshop.top/huya/11352941", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/虎牙直播.png"}, {"g": "虎牙影视 · suxuang", "n": "古天乐电影", "u": "https://live.metshop.top/huya/29982675", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/虎牙直播.png"}, {"g": "虎牙影视 · suxuang", "n": "周星驰电影", "u": "https://live.metshop.top/huya/11342412", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/虎牙直播.png"}, {"g": "虎牙影视 · suxuang", "n": "宇宙科幻合集", "u": "https://live.metshop.top/huya/11342428", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/虎牙直播.png"}, {"g": "虎牙影视 · suxuang", "n": "强森电影", "u": "https://live.metshop.top/huya/21059581", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/虎牙直播.png"}, {"g": "虎牙影视 · suxuang", "n": "怪兽电影", "u": "https://live.metshop.top/huya/21059577", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/虎牙直播.png"}, {"g": "虎牙影视 · suxuang", "n": "成龙电影", "u": "https://live.metshop.top/huya/11342386", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/虎牙直播.png"}, {"g": "虎牙影视 · suxuang", "n": "战争电影", "u": "https://live.metshop.top/huya/21059574", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/虎牙直播.png"}, {"g": "虎牙影视 · suxuang", "n": "末日电影合集", "u": "https://live.ottiptv.cc/yy/1354889019", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/虎牙直播.png"}, {"g": "虎牙影视 · suxuang", "n": "李连杰电影", "u": "https://live.metshop.top/huya/11342390", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/虎牙直播.png"}, {"g": "虎牙影视 · suxuang", "n": "枪战电影", "u": "https://live.metshop.top/huya/21059579", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/虎牙直播.png"}, {"g": "虎牙影视 · suxuang", "n": "武侠电影", "u": "https://live.metshop.top/huya/11342427", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/虎牙直播.png"}, {"g": "虎牙影视 · suxuang", "n": "沈腾电影", "u": "https://live.metshop.top/huya/11601968", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/虎牙直播.png"}, {"g": "虎牙影视 · suxuang", "n": "狄仁杰电影", "u": "https://live.metshop.top/huya/30080229", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/虎牙直播.png"}, {"g": "虎牙影视 · suxuang", "n": "玄幻电影", "u": "https://live.metshop.top/huya/11342414", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/虎牙直播.png"}, {"g": "虎牙影视 · suxuang", "n": "王晶电影", "u": "https://live.metshop.top/huya/11602058", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/虎牙直播.png"}, {"g": "虎牙影视 · suxuang", "n": "甄子丹电影", "u": "https://live.metshop.top/huya/11352935", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/虎牙直播.png"}, {"g": "虎牙影视 · suxuang", "n": "罪犯电影", "u": "https://live.metshop.top/huya/11352962", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/虎牙直播.png"}, {"g": "虎牙影视 · suxuang", "n": "谍战电影", "u": "https://live.metshop.top/huya/21059585", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/虎牙直播.png"}, {"g": "虎牙影视 · suxuang", "n": "贺岁电影", "u": "https://live.metshop.top/huya/11601986", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/虎牙直播.png"}, {"g": "虎牙影视 · suxuang", "n": "金庸武侠", "u": "https://live.metshop.top/huya/11342435", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/虎牙直播.png"}, {"g": "虎牙影视 · suxuang", "n": "黄渤电影", "u": "https://live.metshop.top/huya/11352876", "l": "https://gitee.com/suxuang/logo/raw/master/mylogo/虎牙直播.png"}, {"g": "财经 · Bloomberg · 直连", "n": "Bloomberg TV", "u": "http://23.237.104.106:8080/USA_BLOOMBERG/index.m3u8", "l": ""}, {"g": "财经 · Bloomberg · 直连", "n": "Bloomberg TV Mongolia", "u": "https://cdn4.skygo.mn/live/disk1/BloombergMon/DASH-FTA/BloombergMon.mpd", "l": ""}, {"g": "财经 · CNBC · 直连", "n": "CNBC", "u": "https://cnbc-live.akamaized.net/cnbc/master.m3u8", "l": ""}, {"g": "财经 · CNBC · 直连", "n": "CNBC Arabiya", "u": "https://cnbc-live.akamaized.net/cnbc/master.m3u8", "l": ""}, {"g": "财经 · CNBC · 直连", "n": "CNBC Awaaz", "u": "https://n18syndication.akamaized.net/bpk-tv/CNBC_Awaaz_NW18_MOB/output01/master.m3u8", "l": ""}, {"g": "财经 · CNBC · 直连", "n": "CNBC Bajar", "u": "https://n18syndication.akamaized.net/bpk-tv/CNBC_Bazaar_NW18_MOB/output01/master.m3u8", "l": ""}, {"g": "财经 · CNBC · 直连", "n": "CNBC Mongolia", "u": "https://cdn4.skygo.mn/live/disk1/CNBC/HLSv3-FTA/CNBC.m3u8", "l": ""}, {"g": "财经 · CNBC · 直连", "n": "CNBC TV18", "u": "https://n18syndication.akamaized.net/bpk-tv/CNBC_TV18_NW18_MOB/output01/index.m3u8", "l": ""}, {"g": "财经 · CNBC · 直连", "n": "CNBC TV18 Prime HD", "u": "https://n18syndication.akamaized.net/bpk-tv/CNBC_Tv18_Prime_HD_NW18_MOB/output01/index.m3u8", "l": ""}, {"g": "财经 · CNBC · 直连", "n": "CNBC UK", "u": "https://amg01079-nbcuuk-amg01079c2-samsung-gb-1258.playouts.now.amagi.tv/playlist.m3u8", "l": ""}, {"g": "财经 · CNBC · 直连", "n": "CNBC-e", "u": "https://hnpsechtsc.turknet.ercdn.net/xpnvudnlsv/cnbc-e/cnbc-e.m3u8", "l": ""}, {"g": "财经 · 其他 · 直连", "n": "Al Arabiya Business", "u": "https://live.alarabiya.net/alarabiapublish/aswaaq.smil/playlist.m3u8", "l": ""}, {"g": "财经 · 其他 · 直连", "n": "Al Jazeera English", "u": "https://live-hls-apps-aje-fa.getaj.net/AJE/index.m3u8", "l": ""}, {"g": "财经 · 其他 · 直连", "n": "Atameken Business", "u": "https://fs.uplink.kz/atameken/mono.m3u8?token=onlinetv", "l": ""}, {"g": "财经 · 其他 · 直连", "n": "BFM Business", "u": "https://ncdn-live-bfm.pfd.sfr.net/shls/LIVE$BFM_BUSINESS/index.m3u8?end=END&start=LIVE", "l": ""}, {"g": "财经 · 其他 · 直连", "n": "News Capital Market", "u": "https://newscapital.com/hls/stream.m3u8?token=Nc360PermanentSecureKey987", "l": ""}, {"g": "财经 · 其他 · 直连", "n": "Pro Business", "u": "https://tv-streaming.bsh.ru:21938/probusiness/probusiness.stream/playlist.m3u8", "l": ""}, {"g": "财经 · 其他 · 直连", "n": "Reuters TV", "u": "https://amg00453-reuters-amg00453c1-rakuten-uk-2110.playouts.now.amagi.tv/playlist/amg00453-reuters-reuters-rakutenuk/playlist.m3u8", "l": ""}, {"g": "财经 · 其他 · 直连", "n": "Yahoo! Finance", "u": "https://d1ewctnvcwvvvu.cloudfront.net/playlist.m3u8", "l": ""}, {"g": "财经 · 其他 · 直连", "n": "Zee Business", "u": "https://dwby15d04agvq.cloudfront.net/index_5.m3u8", "l": ""}];
 (function(){
-  var list = document.getElementById('list');
-  var v = document.getElementById('v');
-  var now = document.getElementById('now');
-  var q = document.getElementById('q');
+  var K_HIST='iptv_hist_v1', K_FAV='iptv_fav_v1', K_LAST='iptv_last_v1';
+  var HIST_MAX=30;
+  var list=document.getElementById('list');
+  var v=document.getElementById('v');
+  var now=document.getElementById('now');
+  var q=document.getElementById('q');
+  var bAll=document.getElementById('bAll');
+  var bFav=document.getElementById('bFav');
+  var bHist=document.getElementById('bHist');
+  var bRetry=document.getElementById('bRetry');
+  var bClear=document.getElementById('bClear');
+  var view='all', kw='', currentUrl='', currentName='';
+  var hist=lsGet(K_HIST,[]), fav=lsGet(K_FAV,[]), last=lsGet(K_LAST,null);
 
-  // 按分组渲染
-  var groups = {}, order = [];
-  CH.forEach(function(c){
-    var g = c.g || '其他';
-    if(!groups[g]){ groups[g]=[]; order.push(g); }
-    groups[g].push(c);
-  });
-  order.forEach(function(g){
-    var h = document.createElement('h2'); h.textContent = g; h.className='grp'; list.appendChild(h);
-    groups[g].forEach(function(c, i){
-      var a = document.createElement('a');
-      a.className='ch'; a.href=c.u; a.textContent=c.n; a.dataset.url=c.u; a.dataset.name=c.n;
-      list.appendChild(a);
-    });
-  });
-
-  // 点击频道 → 内联播放；JS 失效时退化为普通链接（系统播放器）
-  list.addEventListener('click', function(ev){
-    var a = ev.target.closest ? ev.target.closest('a.ch') : null;
-    if(!a) return;
-    ev.preventDefault();
-    Array.prototype.forEach.call(document.querySelectorAll('a.ch.playing'),function(x){x.classList.remove('playing')});
-    a.classList.add('playing');
-    now.textContent = '正在播放：' + a.dataset.name;
-    v.src = a.dataset.url;
-    v.load();
-    var p = v.play(); if(p && p['catch']) p['catch'](function(){});
+  function lsGet(k,def){
+    try{ var s=localStorage.getItem(k); return s?JSON.parse(s):def; }catch(e){ return def; }
+  }
+  function lsSet(k,val){
+    try{ localStorage.setItem(k,JSON.stringify(val)); }catch(e){}
+  }
+  function setHide(el,hidden){
+    if(hidden){ if(el.className.indexOf('hide')<0) el.className+=' hide'; }
+    else { el.className=el.className.replace(/\s*hide\s*/g,' ').replace(/^\s+|\s+$/g,''); }
+  }
+  function isFav(url){
+    for(var i=0;i<fav.length;i++){ if(fav[i] && fav[i].u===url) return true; }
+    return false;
+  }
+  function toggleFav(name,url){
+    var next=[];
+    for(var i=0;i<fav.length;i++){
+      if(fav[i] && fav[i].u!==url) next.push(fav[i]);
+    }
+    if(next.length===fav.length){ next.push({n:name,u:url}); }
+    fav=next; lsSet(K_FAV,fav); render();
+  }
+  function pushHist(name,url){
+    var next=[], t=Date.now();
+    for(var i=0;i<hist.length;i++){
+      if(hist[i] && hist[i].u!==url) next.push(hist[i]);
+    }
+    next.unshift({n:name,u:url,t:t});
+    hist=next.slice(0,HIST_MAX); lsSet(K_HIST,hist);
+    last={n:name,u:url}; lsSet(K_LAST,last);
+  }
+  function fmtTime(t){
+    var d=new Date(t);
+    function p(n){ return n<10?'0'+n:''+n; }
+    return (d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes());
+  }
+  function play(name,url){
+    currentName=name; currentUrl=url;
+    now.textContent='正在播放：'+name;
+    setHide(bRetry,true);
+    v.src=url; v.load();
+    var p=v.play(); if(p && p['catch']) p['catch'](function(){});
+    pushHist(name,url);
     window.scrollTo(0,0);
-  });
-
-  v.onerror = function(){
-    now.textContent = now.textContent.replace('正在播放','⚠️ 播放失败(源可能已失效)') + ' —— 长按频道可改用系统播放器打开';
-  };
-
-  // 搜索：过滤频道 + 隐藏空分组
-  q.addEventListener('input', function(){
-    var kw = q.value.trim().toLowerCase();
-    var items = document.querySelectorAll('a.ch');
-    Array.prototype.forEach.call(items, function(a){
-      a.classList.toggle('hide', kw && a.dataset.name.toLowerCase().indexOf(kw) < 0);
-    });
-    // 隐藏没有可见频道的分组标题
-    var nodes = list.children;
-    for(var i=0;i<nodes.length;i++){
-      if(nodes[i].tagName==='H2'){
-        var any=false, j=i+1;
-        while(j<nodes.length && nodes[j].tagName!=='H2'){
-          if(!nodes[j].classList.contains('hide')) any=true;
-          j++;
-        }
-        nodes[i].classList.toggle('hide', kw && !any);
+    renderActive();
+  }
+  function makeRow(name,url,label){
+    var row=document.createElement('div'); row.className='row';
+    var a=document.createElement('a');
+    a.className='ch'; a.href=url; a.textContent=name;
+    a.setAttribute('data-url',url); a.setAttribute('data-name',name);
+    if(currentUrl===url) row.className+=' active';
+    row.appendChild(a);
+    var st=document.createElement('span');
+    st.className='star'+(isFav(url)?' on':'');
+    st.textContent='★'; st.title='收藏/取消收藏';
+    st.onclick=function(){ toggleFav(name,url); };
+    row.appendChild(st);
+    if(label){
+      var small=document.createElement('span');
+      small.style.cssText='color:#777;font-size:12px;padding-right:8px';
+      small.textContent=label;
+      row.insertBefore(small,st);
+    }
+    return row;
+  }
+  function heading(text){
+    var h=document.createElement('h2'); h.textContent=text; return h;
+  }
+  function filterMatch(name,group){
+    if(!kw) return true;
+    return name.toLowerCase().indexOf(kw)>=0 || (group||'').toLowerCase().indexOf(kw)>=0;
+  }
+  function renderActive(){
+    var rows=list.getElementsByTagName('a');
+    for(var i=0;i<rows.length;i++){
+      var r=rows[i].parentNode;
+      if(rows[i].getAttribute('data-url')===currentUrl){
+        if(r.className.indexOf('active')<0) r.className+=' active';
+      } else {
+        r.className=r.className.replace(/\s*active\s*/g,' ').replace(/^\s+|\s+$/g,'');
       }
     }
+  }
+  function render(){
+    while(list.firstChild) list.removeChild(list.firstChild);
+    var count=0;
+
+    if(view==='hist'){
+      list.appendChild(heading('最近观看'));
+      for(var i=0;i<hist.length;i++){
+        var h=hist[i];
+        if(h && filterMatch(h.n,'')){ list.appendChild(makeRow(h.n,h.u,fmtTime(h.t))); count++; }
+      }
+      if(!count) list.appendChild(emptyRow('还没有播放历史'));
+      return;
+    }
+    if(view==='fav'){
+      list.appendChild(heading('收藏频道'));
+      for(var j=0;j<fav.length;j++){
+        var f=fav[j];
+        if(f && filterMatch(f.n,'')){ list.appendChild(makeRow(f.n,f.u,'')); count++; }
+      }
+      if(!count) list.appendChild(emptyRow('还没有收藏，点频道右侧 ★ 添加'));
+      return;
+    }
+
+    // 全部视图：顶部「继续观看」+「最近」快捷区，然后按分组完整列表
+    if(last && !kw){
+      list.appendChild(heading('继续观看'));
+      list.appendChild(makeRow(last.n,last.u,'▶'));
+    }
+    if(hist.length && !kw){
+      list.appendChild(heading('最近观看'));
+      var shown=0;
+      for(var k=0;k<hist.length && shown<6;k++){
+        var hh=hist[k];
+        if(hh && hh.u!==(last?last.u:'')){
+          list.appendChild(makeRow(hh.n,hh.u,fmtTime(hh.t))); shown++; count++;
+        }
+      }
+    }
+    var groups={}, order=[];
+    for(var m=0;m<CH.length;m++){
+      var c=CH[m], g=c.g||'其他';
+      if(!filterMatch(c.n,g)) continue;
+      if(!groups[g]){ groups[g]=[]; order.push(g); }
+      groups[g].push(c); count++;
+    }
+    for(var n=0;n<order.length;n++){
+      list.appendChild(heading(order[n]));
+      var arr=groups[order[n]];
+      for(var x=0;x<arr.length;x++){
+        list.appendChild(makeRow(arr[x].n,arr[x].u,''));
+      }
+    }
+    if(!count) list.appendChild(emptyRow('没有匹配的频道'));
+  }
+  function emptyRow(text){
+    var d=document.createElement('div'); d.className='empty'; d.textContent=text; return d;
+  }
+  function setView(vname){
+    view=vname;
+    bAll.className=vname==='all'?'on':'';
+    bFav.className=vname==='fav'?'on':'';
+    bHist.className=vname==='hist'?'on':'';
+    setHide(bClear,vname!=='hist');
+    render();
+    window.scrollTo(0,0);
+  }
+  // 点击频道（用 parentNode 上溯代替 iOS 9 不支持的 closest）
+  list.addEventListener('click', function(ev){
+    var el=ev.target;
+    while(el && el!==list && !(el.tagName==='A' && el.className.indexOf('ch')>=0)) el=el.parentNode;
+    if(!el || el===list) return;
+    ev.preventDefault();
+    play(el.getAttribute('data-name'), el.getAttribute('data-url'));
   });
+  bAll.onclick=function(){ setView('all'); };
+  bFav.onclick=function(){ setView('fav'); };
+  bHist.onclick=function(){ setView('hist'); };
+  bClear.onclick=function(){
+    hist=[]; last=null; lsSet(K_HIST,hist); lsSet(K_LAST,last); render();
+  };
+  bRetry.onclick=function(){
+    if(!currentUrl) return;
+    var u=currentUrl;
+    if(u.indexOf('iptv.freelamp.com/live/')>=0){
+      u += (u.indexOf('?')>=0?'&':'?') + '_r=' + Date.now();
+    }
+    now.textContent='重试：'+currentName;
+    setHide(bRetry,true);
+    v.src=u; v.load();
+    var p=v.play(); if(p && p['catch']) p['catch'](function(){});
+  };
+  q.addEventListener('input', function(){
+    kw=q.value.replace(/^\s+|\s+$/g,'').toLowerCase();
+    render();
+  });
+  v.onerror=function(){
+    now.textContent='⚠️ 播放失败：'+currentName+'（源可能已失效或 302 超时）';
+    setHide(bRetry,false);
+  };
+  render();
 })();
 </script>
 </body>
