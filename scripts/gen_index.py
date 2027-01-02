@@ -586,6 +586,7 @@ var FM = /*__FM__*/[];
           openCat=(openCat===cat)?'':cat;
           document.title='OPEN:'+openCat;
           render();
+          document.title='AFTER:'+openCat+':'+order.length;
         }; })(gname);
         h.setAttribute('data-cat',gname);
         var arrow=document.createElement('span');

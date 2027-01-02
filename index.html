@@ -371,6 +371,7 @@ var FM = [{"g": "宁波 · FM", "n": "宁波新闻综合广播 FM92.0", "u": "ht
           openCat=(openCat===cat)?'':cat;
           document.title='OPEN:'+openCat;
           render();
+          document.title='AFTER:'+openCat+':'+order.length;
         }; })(gname);
         h.setAttribute('data-cat',gname);
         var arrow=document.createElement('span');
