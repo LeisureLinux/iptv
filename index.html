@@ -29,7 +29,9 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
 .tip{color:#777;font-size:12px;margin:8px 0;line-height:1.5}
 .hide{display:none}
 #vodPanel #vodStatus{font-size:13px;color:#aaa;padding:8px 2px;line-height:1.5}
-.vod-recent-title{font-size:13px;color:#ff9d3c;margin:10px 0 4px;border-bottom:1px solid #333;padding-bottom:3px}
+.vod-recent-head{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;margin:10px 0 4px;border-bottom:1px solid #333;padding-bottom:3px}
+.vod-recent-title{font-size:13px;color:#ff9d3c;margin:0}
+.vod-recent-clear{background:#333;border:1px solid #555;color:#ff9d3c;border-radius:6px;padding:2px 10px;font-size:12px;cursor:pointer}
 .vod-recent-item{font-size:13px;color:#ddd;padding:7px 10px;background:#1e1e1e;border-radius:6px;margin:4px 0;cursor:pointer;-webkit-tap-highlight-color:rgba(255,255,255,.12)}
 .vod-card{display:-webkit-flex;display:flex;gap:10px;background:#1e1e1e;border-radius:8px;padding:10px;margin:6px 0;-webkit-align-items:center;align-items:center;cursor:pointer;-webkit-tap-highlight-color:rgba(255,255,255,.12)}
 .vod-card img{width:52px;height:72px;background:#222;border-radius:4px;object-fit:cover}
@@ -496,8 +498,13 @@ var FM = [{"g": "宁波 · FM", "n": "宁波新闻综合广播 FM92.0", "u": "ht
     while(vodRecentEl.firstChild) vodRecentEl.removeChild(vodRecentEl.firstChild);
     if(!vodRecent || !vodRecent.length){ setHide(vodRecentEl,true); return; }
     setHide(vodRecentEl,false);
-    var h=document.createElement('div'); h.className='vod-recent-title'; h.textContent='最近观看（'+vodRecent.length+'/10）';
-    vodRecentEl.appendChild(h);
+    var head=document.createElement('div'); head.className='vod-recent-head';
+    var lbl=document.createElement('span'); lbl.className='vod-recent-title'; lbl.textContent='最近观看（'+vodRecent.length+'/10）';
+    head.appendChild(lbl);
+    var clr=document.createElement('button'); clr.type='button'; clr.className='vod-recent-clear'; clr.textContent='清空';
+    clr.onclick=function(){ vodRecent=[]; lsSet(K_VODREC, []); renderVodRecent(); };
+    head.appendChild(clr);
+    vodRecentEl.appendChild(head);
     for(var i=0;i<vodRecent.length;i++){
       var it=vodRecent[i];
       var row=document.createElement('div'); row.className='vod-recent-item';
