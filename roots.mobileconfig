@@ -5,7 +5,9 @@
 	<key>PayloadContent</key>
 	<array>
 		<dict>
-			<key>PayloadCertificate</key>
+			<key>PayloadCertificateFileName</key>
+			<string>isrgrootx1.cer</string>
+			<key>PayloadContent</key>
 			<data>
 			MIIFazCCA1OgAwIBAgIRAIIQz7DSQONZRGPgu2OCiwAwDQYJKoZI
 			hvcNAQELBQAwTzELMAkGA1UEBhMCVVMxKTAnBgNVBAoTIEludGVy
@@ -44,8 +46,6 @@
 			4Xq37Z0j4r7g1SgEEzwxA57demyPxgcYxn/eR44/KJ4EBs+lVDR3
 			veyJm+kXQ99b21/+jh5Xos1AnX5iItreGCc=
 			</data>
-			<key>PayloadCertificateFileName</key>
-			<string>isrgrootx1.cer</string>
 			<key>PayloadDisplayName</key>
 			<string>ISRG Root X1 (Let's Encrypt)</string>
 			<key>PayloadIdentifier</key>
@@ -53,12 +53,14 @@
 			<key>PayloadType</key>
 			<string>com.apple.security.root</string>
 			<key>PayloadUUID</key>
-			<string>49057C60-898B-46A3-9AEA-C21E40BAD2F7</string>
+			<string>C43B82DF-A372-4A86-A865-F73C89283CF7</string>
 			<key>PayloadVersion</key>
 			<integer>1</integer>
 		</dict>
 		<dict>
-			<key>PayloadCertificate</key>
+			<key>PayloadCertificateFileName</key>
+			<string>isrgrootx2.cer</string>
+			<key>PayloadContent</key>
 			<data>
 			MIICGzCCAaGgAwIBAgIQQdKd0XLq7qeAwSxs6S+HUjAKBggqhkjO
 			PQQDAzBPMQswCQYDVQQGEwJVUzEpMCcGA1UEChMgSW50ZXJuZXQg
@@ -75,8 +77,6 @@
 			LXTWNLxBo1BfASdWtL4ndQavEi51mI38AjEAi/V3bNTIZargCyzu
 			FJ0nN6T5U6VR5CmD1/iQMVtCnwr1/q4AaOeMSQ+2b1tbFfLn
 			</data>
-			<key>PayloadCertificateFileName</key>
-			<string>isrgrootx2.cer</string>
 			<key>PayloadDisplayName</key>
 			<string>ISRG Root X2 (Let's Encrypt ECDSA)</string>
 			<key>PayloadIdentifier</key>
@@ -84,12 +84,14 @@
 			<key>PayloadType</key>
 			<string>com.apple.security.root</string>
 			<key>PayloadUUID</key>
-			<string>6B362F0F-DC82-46BA-8AF7-DC02EA595C07</string>
+			<string>43DA6C47-3DAB-48A0-96F0-CB6D1960FC43</string>
 			<key>PayloadVersion</key>
 			<integer>1</integer>
 		</dict>
 		<dict>
-			<key>PayloadCertificate</key>
+			<key>PayloadCertificateFileName</key>
+			<string>gtsr1.cer</string>
+			<key>PayloadContent</key>
 			<data>
 			MIIFVzCCAz+gAwIBAgINAgPlk28xsBNJiGuiFzANBgkqhkiG9w0B
 			AQwFADBHMQswCQYDVQQGEwJVUzEiMCAGA1UEChMZR29vZ2xlIFRy
@@ -128,8 +130,6 @@
 			Q/PeEMMA3KgqlbbC1j+Qa3bbbP6MvPJwNQzcmRk13NfIRmPVNnGu
 			V/u3gm3c
 			</data>
-			<key>PayloadCertificateFileName</key>
-			<string>gtsr1.cer</string>
 			<key>PayloadDisplayName</key>
 			<string>GTS Root R1 (Google Trust Services)</string>
 			<key>PayloadIdentifier</key>
@@ -137,12 +137,14 @@
 			<key>PayloadType</key>
 			<string>com.apple.security.root</string>
 			<key>PayloadUUID</key>
-			<string>542596DB-F1B0-4DDA-B866-792688396597</string>
+			<string>ED221A82-6772-40E6-8E97-3E41DC974BF7</string>
 			<key>PayloadVersion</key>
 			<integer>1</integer>
 		</dict>
 		<dict>
-			<key>PayloadCertificate</key>
+			<key>PayloadCertificateFileName</key>
+			<string>gtsr2.cer</string>
+			<key>PayloadContent</key>
 			<data>
 			MIIFVzCCAz+gAwIBAgINAgPlrsWNBCUaqxElqjANBgkqhkiG9w0B
 			AQwFADBHMQswCQYDVQQGEwJVUzEiMCAGA1UEChMZR29vZ2xlIFRy
@@ -181,8 +183,6 @@
 			dCvV0b4YacCs1aTPObpRhANl6WLAYv7YTVWW4tAR+kg0Eeye7QUd
 			5MjWHYbL
 			</data>
-			<key>PayloadCertificateFileName</key>
-			<string>gtsr2.cer</string>
 			<key>PayloadDisplayName</key>
 			<string>GTS Root R2 (Google Trust Services)</string>
 			<key>PayloadIdentifier</key>
@@ -190,12 +190,14 @@
 			<key>PayloadType</key>
 			<string>com.apple.security.root</string>
 			<key>PayloadUUID</key>
-			<string>8CCCD799-83E7-45FD-A344-F43569A6C94A</string>
+			<string>8EF2EE52-5D5F-45CB-8324-42AEC03C05DA</string>
 			<key>PayloadVersion</key>
 			<integer>1</integer>
 		</dict>
 		<dict>
-			<key>PayloadCertificate</key>
+			<key>PayloadCertificateFileName</key>
+			<string>gtsr3.cer</string>
+			<key>PayloadContent</key>
 			<data>
 			MIICCTCCAY6gAwIBAgINAgPluILrIPglJ209ZjAKBggqhkjOPQQD
 			AzBHMQswCQYDVQQGEwJVUzEiMCAGA1UEChMZR29vZ2xlIFRydXN0
@@ -212,8 +214,6 @@
 			pAzcMeGiAjEA/JdmZuVDFhOD3cffL74UOO0BzrEXGhF16b0DjyZ+
 			hOXJYKaV11RZt+cRLInUue4X
 			</data>
-			<key>PayloadCertificateFileName</key>
-			<string>gtsr3.cer</string>
 			<key>PayloadDisplayName</key>
 			<string>GTS Root R3 (Google Trust Services)</string>
 			<key>PayloadIdentifier</key>
@@ -221,12 +221,14 @@
 			<key>PayloadType</key>
 			<string>com.apple.security.root</string>
 			<key>PayloadUUID</key>
-			<string>E8540ABD-695D-4365-9A65-A868CCEF32E3</string>
+			<string>A8760436-0939-4D18-AD24-B25A21EF440E</string>
 			<key>PayloadVersion</key>
 			<integer>1</integer>
 		</dict>
 		<dict>
-			<key>PayloadCertificate</key>
+			<key>PayloadCertificateFileName</key>
+			<string>gtsr4.cer</string>
+			<key>PayloadContent</key>
 			<data>
 			MIICCTCCAY6gAwIBAgINAgPlwGjvYxqccpBQUjAKBggqhkjOPQQD
 			AzBHMQswCQYDVQQGEwJVUzEiMCAGA1UEChMZR29vZ2xlIFRydXN0
@@ -243,8 +245,6 @@
 			9zC2L7F8AjEA8GE8p/SgguMh1YQdc4acLa/KNJvxn7kjNuK8YAOd
 			gLOaVsjh4rsUecrNIdSUtUlD
 			</data>
-			<key>PayloadCertificateFileName</key>
-			<string>gtsr4.cer</string>
 			<key>PayloadDisplayName</key>
 			<string>GTS Root R4 (Google Trust Services)</string>
 			<key>PayloadIdentifier</key>
@@ -252,25 +252,23 @@
 			<key>PayloadType</key>
 			<string>com.apple.security.root</string>
 			<key>PayloadUUID</key>
-			<string>66E1F4A8-17F7-4198-B384-70A917A0F88A</string>
+			<string>1207F778-7EBA-43A1-BABB-8B3E8AA9A93A</string>
 			<key>PayloadVersion</key>
 			<integer>1</integer>
 		</dict>
 	</array>
 	<key>PayloadDescription</key>
-	<string>为旧设备 (iOS 9) 补充 ISRG Root X1/X2 与 GTS Root R1-R4 根证书</string>
+	<string>旧设备 (iOS 9) 补充 ISRG Root X1/X2 与 GTS Root R1-R4 根证书</string>
 	<key>PayloadDisplayName</key>
 	<string>LeisureLinux 根证书 (Let's Encrypt + Google)</string>
 	<key>PayloadIdentifier</key>
 	<string>com.freelamp.roots</string>
 	<key>PayloadOrganization</key>
 	<string>LeisureLinux</string>
-	<key>PayloadRemovalDisallowed</key>
-	<false/>
 	<key>PayloadType</key>
 	<string>Configuration</string>
 	<key>PayloadUUID</key>
-	<string>0D0BF000-C0BD-4605-BA42-FBB98F2813D0</string>
+	<string>54001BFB-00A6-46CE-BF73-36BAD0CE3F30</string>
 	<key>PayloadVersion</key>
 	<integer>1</integer>
 </dict>
