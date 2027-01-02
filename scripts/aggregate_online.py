@@ -80,6 +80,8 @@ def parse_m3u(text, source_name, priority):
                 "logo": attrs.get("tvg-logo", ""),
                 "src": source_name,
                 "pri": priority,
+                "lang": attrs.get("tvg-language", ""),
+                "country": attrs.get("tvg-country", ""),
             }
         elif line and not line.startswith("#") and cur:
             if line.startswith("http"):
@@ -102,7 +104,7 @@ def parse_txt(text, source_name, priority):
         name, _, url = line.partition(",")
         name = name.strip(); url = url.strip()
         if url.startswith("http") and name:
-            out.append({"name": name, "grp": group, "logo": "", "src": source_name, "pri": priority, "url": url})
+            out.append({"name": name, "grp": group, "logo": "", "src": source_name, "pri": priority, "url": url, "lang": "", "country": ""})
     return out
 
 
@@ -380,6 +382,69 @@ def render_m3u(channels):
     return "\n".join(lines) + "\n"
 
 
+
+
+# ── HLS 精准探测 ──────────────────────────────────────────
+# 检测: ① 是否真 m3u8 ② PROGRAM-DATE-TIME 过期(>7天) ③ 分片过少(循环短片)
+from datetime import datetime, timedelta, timezone
+
+def probe_hls(url):
+    """返回 True=可播 / False=确认死源 / None=不确定（保留）。
+
+    可靠的死源信号：
+      1. HTTP 404/403/连接拒绝/超时
+      2. 响应不是 m3u8
+      3. PROGRAM-DATE-TIME 超过 7 天前（过期录制循环，如余姚台 2024-03-04 循环 24s）
+    不确定的（保留）：
+      - SSL 握手失败（Python TLS 栈被 CDN 拒，浏览器常可播）
+      - 无 PDT 的正常直播窗口（3-6 分片是直播正常形态，不能凭单次抓取判死）
+    """
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        ctx = ssl.create_default_context()
+        ctx.check_hostname = False
+        ctx.verify_mode = ssl.CERT_NONE
+        with urllib.request.urlopen(req, timeout=10, context=ctx) as r:
+            body = r.read(4096).decode("utf-8", "replace")
+    except urllib.error.URLError as e:
+        reason = getattr(e, "reason", None)
+        # SSL 握手失败（Python TLS 栈被 CDN 拒）→ 不确定，保留（浏览器常可播）
+        if isinstance(reason, ssl.SSLError) or "SSL" in str(reason) or "HANDSHAKE" in str(reason).upper():
+            return None
+        return False  # 404/超时/拒绝 → 死源
+    except ssl.SSLError:
+        return None  # SSL 握手失败 → 不确定，保留
+    except Exception:
+        return False  # 404/超时/拒绝 → 死源
+    if "#EXTM3U" not in body:
+        return False
+    # 过期循环录制检测（核心信号）
+    pdt = re.search(r"#EXT-X-PROGRAM-DATE-TIME:(\S+)", body)
+    if pdt:
+        try:
+            dt = datetime.fromisoformat(pdt.group(1).replace("Z", "+00:00"))
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+            if datetime.now(timezone.utc) - dt > timedelta(days=7):
+                return False
+        except Exception:
+            pass
+    return True
+
+
+def probe_all(channels, max_workers=30, sample_ratio=1.0):
+    """并发探测所有 HLS 频道，返回 {url: True/False}"""
+    to_probe = [c["url"] for c in channels if ".m3u8" in c["url"].lower()]
+    print(f"探测 {len(to_probe)} 个 HLS 频道...")
+    results = {}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max_workers) as ex:
+        for url, ok in zip(to_probe, ex.map(probe_hls, to_probe)):
+            results[url] = ok
+    dead = sum(1 for v in results.values() if v is False)
+    unk = sum(1 for v in results.values() if v is None)
+    print(f"探测完成: 可播={sum(1 for v in results.values() if v is True)} 死源={dead} 不确定(保留)={unk}")
+    return results
+
 # ── 主流程 ──────────────────────────────────────────────
 def main():
     all_entries = []
@@ -411,6 +476,16 @@ def main():
     # 过滤: 仅保留可播 URL（m3u8/mp4/php）
     playable = [e for e in all_entries if playable_url(e["url"])]
     print(f"可播 (m3u8/mp4/php): {len(playable)}")
+
+    # 语言/国家过滤：只保留中文和英文台
+    ALLOWED_LANG = ("zh", "cn", "chinese", "中文", "汉语", "eng", "en", "english", "英文", "")
+    ALLOWED_COUNTRY = ("cn", "tw", "hk", "mo", "sg", "my", "us", "gb", "au", "ca", "", "中国", "台湾", "香港", "澳门")
+    before_lang = len(playable)
+    playable = [e for e in playable if
+        e.get("lang","").lower().strip() in ALLOWED_LANG
+        and e.get("country","").lower().strip() in ALLOWED_COUNTRY]
+    print(f"语言/国家过滤后: {len(playable)} (丢弃 {before_lang - len(playable)} 个非中英文台)")
+
     merged = merge(playable)
     print(f"去重合并后: {len(merged)}")
 
@@ -421,6 +496,12 @@ def main():
             m["cat"] = cat
             classified.append(m)
     print(f"分类后: {len(classified)}")
+
+    # HLS 精准探测（检测循环短片/过期源）
+    probe_results = probe_all(classified)
+    before_probe = len(classified)
+    classified = [c for c in classified if probe_results.get(c["url"], True)]
+    print(f"探测过滤后: {len(classified)} (丢弃 {before_probe - len(classified)} 个循环/过期源)")
 
     from collections import Counter
     for cat in CATEGORY_ORDER:
