@@ -13,6 +13,8 @@ import ssl
 import sys
 import urllib.request
 import urllib.parse
+import subprocess
+import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -175,6 +177,7 @@ def merge(entries):
         out.append({
             "name": display, "url": e["url"], "grp": e["grp"],
             "logo": e.get("logo", ""), "n_urls": len(urls), "norm": key,
+            "urls": [c["url"] for c in urls],
         })
     return out
 
@@ -290,8 +293,10 @@ def is_english(name):
     return bool(re.match(r"^[A-Za-z0-9\s&.!\'\-+]+$", name))
 
 
-def categorize(group, name):
+def categorize(group, name, src=""):
     G = group or ""; N = name or ""
+    if "支持作者" in N:  # 广告视频
+        return None
     if is_junk(N):
         return None
     if N in DROP_NAMES or "Religious" in G:
@@ -383,7 +388,8 @@ def render_m3u(channels):
             continue
         for c in arr:
             logo_attr = f' tvg-logo="{c["logo"]}"' if c.get("logo") else ""
-            lines.append(f'#EXTINF:-1 tvg-id="{c["norm"]}"{logo_attr} group-title="{cat}",{c["name"]}')
+            hevc_attr = ' hevc="1"' if c.get("hevc") else ""
+            lines.append(f'#EXTINF:-1 tvg-id="{c["norm"]}"{logo_attr}{hevc_attr} group-title="{cat}",{c["name"]}')
             lines.append(c["url"])
     return "\n".join(lines) + "\n"
 
@@ -436,6 +442,67 @@ def probe_hls(url):
         except Exception:
             pass
     return True
+
+
+def codec_of(url):
+    """下载首个分片用 ffprobe 判视频编码: 'h264' / 'hevc' / None(未知)"""
+    tmp = tempfile.NamedTemporaryFile(prefix="iptvseg_", suffix=".ts", delete=False)
+    tmp.close()
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=8, context=SSL_CTX) as r:
+            body = r.read(8192).decode("utf-8", "replace")
+        segs = [l.strip() for l in body.splitlines() if l.strip() and not l.startswith("#")]
+        if not segs:
+            return None
+        seg = segs[0]
+        if not seg.startswith("http"):
+            pr = urllib.parse.urlparse(url)
+            seg = pr.scheme + "://" + pr.netloc + (seg if seg.startswith("/") else pr.path.rsplit("/", 1)[0] + "/" + seg)
+        req2 = urllib.request.Request(seg, headers={"User-Agent": UA})
+        with urllib.request.urlopen(req2, timeout=12, context=SSL_CTX) as r:
+            data = r.read(786432)
+        with open(tmp.name, "wb") as f:
+            f.write(data)
+        out = subprocess.run(
+            ["ffprobe", "-v", "error", "-show_entries", "stream=codec_name", "-of", "csv=p=0", tmp.name],
+            capture_output=True, timeout=20).stdout.decode()
+        codecs = [c.strip() for c in out.strip().splitlines() if c.strip()]
+        video = [c for c in codecs if c in ("h264", "hevc", "h265", "mpeg2video", "av1")]
+        if not video:
+            return None
+        return "hevc" if video[0] in ("hevc", "h265") else ("h264" if video[0] == "h264" else video[0])
+    except Exception:
+        return None
+    finally:
+        try:
+            os.unlink(tmp.name)
+        except Exception:
+            pass
+
+
+def select_url(candidates):
+    """在候选里选第一个「活且浏览器可解码」的 URL。
+    返回 (url, is_hevc) 或 None（全死）。
+    HEVC-in-TS 流 iOS Safari/Chrome 均无法显示画面 → 优先 H.264，仅 HEVC 时保留并标记。"""
+    states = []
+    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
+        futs = {ex.submit(probe_hls, u): u for u in candidates}
+        for f in concurrent.futures.as_completed(futs):
+            states.append((futs[f], f.result()))
+    alive = [u for u, s2 in states if s2 is True]
+    unknown = [u for u, s2 in states if s2 is None]
+    first_hevc = None
+    for u in alive + unknown:
+        c = codec_of(u)
+        if c == "hevc":
+            if first_hevc is None:
+                first_hevc = u
+            continue
+        return (u, False)
+    if first_hevc:
+        return (first_hevc, True)
+    return None
 
 
 def probe_all(channels, max_workers=30, sample_ratio=1.0):
@@ -503,11 +570,23 @@ def main():
             classified.append(m)
     print(f"分类后: {len(classified)}")
 
-    # HLS 精准探测（检测循环短片/过期源）
-    probe_results = probe_all(classified)
+    # HLS 精准探测（所有候选选活源 + HEVC 编码过滤）
     before_probe = len(classified)
-    classified = [c for c in classified if probe_results.get(c["url"], True)]
-    print(f"探测过滤后: {len(classified)} (丢弃 {before_probe - len(classified)} 个循环/过期源)")
+    with concurrent.futures.ThreadPoolExecutor(max_workers=24) as ex:
+        results = list(ex.map(select_url, [c.get("urls", [c["url"]]) for c in classified]))
+    still = []
+    hevc_cnt = 0
+    for c, sel in zip(classified, results):
+        if sel is None:
+            continue
+        url, is_hevc = sel
+        c["url"] = url
+        if is_hevc:
+            c["hevc"] = 1
+            hevc_cnt += 1
+        still.append(c)
+    classified = still
+    print(f"探测过滤后: {len(classified)} (丢弃 {before_probe - len(classified)} 个死源; HEVC 标记 {hevc_cnt} 个)")
 
     from collections import Counter
     for cat in CATEGORY_ORDER:

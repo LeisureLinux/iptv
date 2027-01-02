@@ -25,18 +25,19 @@ def parse_m3u(path: Path):
     chans = []
     if not path.exists():
         return chans
-    name = logo = group = None
+    name = logo = group = hevc = None
     for line in path.read_text(encoding="utf-8").splitlines():
         line = line.strip()
         if line.startswith("#EXTINF"):
             attrs = dict(ATTR_RE.findall(line))
             group = attrs.get("group-title") or "其他"
             logo = attrs.get("tvg-logo") or ""
+            hevc = attrs.get("hevc") or ""
             tail = line.split(",", 1)
             name = tail[1].strip() if len(tail) > 1 else (attrs.get("tvg-name") or "未知")
         elif line and not line.startswith("#"):
             if name:
-                chans.append((group, name, line, logo))
+                chans.append((group, name, line, logo, hevc))
             name = None
     return chans
 
@@ -126,11 +127,11 @@ def main():
 
     raw = ningbo + all_chans
     ordered = []
-    for (g, n, u, l) in raw:
+    for (g, n, u, l, hv) in raw:
         c = categorize(g, n)
         if c is None:
             continue
-        ordered.append((CATEGORY_ORDER.index(c), c, n, u, l))
+        ordered.append((CATEGORY_ORDER.index(c), c, n, u, l, hv))
     def _natkey(name):
         # 自然排序：CCTV-2 排在 CCTV-10 前面；英文忽略大小写
         parts = re.split(r"(\d+)", (name or "").lower())
@@ -140,11 +141,11 @@ def main():
 
     # http:// 源不再探测 https 升级（聚合源有 1000+ 个 http，探测不现实且无意义）：
     # 全部标 h:1（http 页面可播 / https 页面被混合内容拦截），用户用 http 入口即可全部播放
-    final = [(c, n, u, l) for (_, c, n, u, l) in ordered]
+    final = [(c, n, u, l, hv) for (_, c, n, u, l, hv) in ordered]
 
     data = []
-    n_flv = n_http = 0
-    for (c, n, u, l) in final:
+    n_flv = n_http = n_hevc = 0
+    for (c, n, u, l, hv) in final:
         item = {"g": c, "n": n, "u": u, "l": l}
         low = u.split("?")[0].lower()
         is_hls = low.endswith(".m3u8") or low.endswith(".mp4")
@@ -154,13 +155,16 @@ def main():
         elif u.startswith("http://"):
             item["h"] = 1      # http HLS：http 页面可播，https 页面被混合内容拦截
             n_http += 1
+        if hv:
+            item["hv"] = 1     # HEVC-in-TS：黑屏有声（iOS Safari/Chrome 不支持）
+            n_hevc += 1
         data.append(item)
-    print(f"FLV(不可播) {n_flv} 个；http-HLS {n_http} 个")
+    print(f"FLV(不可播) {n_flv} 个；http-HLS {n_http} 个；HEVC {n_hevc} 个")
     dropped = len(raw) - len(data)
     print(f"分类: " + ", ".join(
         f"{c}={sum(1 for x in data if x['g']==c)}" for c in CATEGORY_ORDER) + f"  丢弃={dropped}")
     fmdata = []
-    for (g, n, u, l) in fm_chans:
+    for (g, n, u, l, _hv) in fm_chans:
         if g in ("宁波 · FM", "中国 · FM"):
             g = "国内FM"
         else:
@@ -319,11 +323,12 @@ var FM = /*__FM__*/[];
   var vodResults=document.getElementById('vodResults');
   var vodDetail=document.getElementById('vodDetail');
   var vodRecentEl=document.getElementById('vodRecent');
-  var DEAD={}, HTTPHLS={};
+  var DEAD={}, HTTPHLS={}, HEVCS={};
   (function(){
     for(var i=0;i<CH.length;i++){
       if(CH[i].d) DEAD[CH[i].u]=1;
       if(CH[i].h) HTTPHLS[CH[i].u]=1;
+      if(CH[i].hv) HEVCS[CH[i].u]=1;
     }
   })();
   var view='all', kw='', currentUrl='', currentName='', activeTab='live', openCat='';
@@ -463,6 +468,11 @@ var FM = /*__FM__*/[];
       w.className='warn'; w.textContent='!';
       w.title='FLV 流：浏览器无法播放，需使用 VLC 等播放器';
       row.appendChild(w);
+    } else if(HEVCS[url]){
+      var wh=document.createElement('span');
+      wh.className='warn'; wh.textContent='!';
+      wh.title='HEVC 编码：iOS/Chrome 无法显示画面（黑屏有声），需 VLC';
+      row.appendChild(wh);
     } else if(HTTPHLS[url] && location.protocol==='https:'){
       var w2=document.createElement('span');
       w2.className='warn'; w2.textContent='!';
