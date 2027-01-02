@@ -576,7 +576,6 @@ var FM = /*__FM__*/[];
       groups[g].push(c); count++;
     }
     if(openCat && order.indexOf(openCat)<0) openCat='';
-    if(!openCat && order.length) openCat=order[0];
     for(var n=0;n<order.length;n++){
       var gname=order[n];
       var h=heading(gname);
@@ -584,9 +583,7 @@ var FM = /*__FM__*/[];
         h.className='cat-head';
         h.onclick=(function(cat){ return function(){
           openCat=(openCat===cat)?'':cat;
-          document.title='OPEN:'+openCat;
           render();
-          document.title='AFTER:'+openCat+':'+order.length;
         }; })(gname);
         h.setAttribute('data-cat',gname);
         var arrow=document.createElement('span');
@@ -632,14 +629,9 @@ var FM = /*__FM__*/[];
   // 点击频道（用 parentNode 上溯代替 iOS 9 不支持的 closest）
   list.addEventListener('click', function(ev){
     var el=ev.target;
-    while(el && el!==list && !(el.tagName==='A' && el.className.indexOf('ch')>=0) && !(el.tagName==='H2' && el.className.indexOf('cat-head')>=0)) el=el.parentNode;
+    while(el && el!==list && !(el.tagName==='A' && el.className.indexOf('ch')>=0)) el=el.parentNode;
     if(!el || el===list) return;
     ev.preventDefault();
-    if(el.tagName==='H2'){
-      openCat=(openCat===el.getAttribute('data-cat'))?'':el.getAttribute('data-cat');
-      render();
-      return;
-    }
     play(el.getAttribute('data-name'), el.getAttribute('data-url'));
   });
   bAll.onclick=function(){ setView('all'); };
