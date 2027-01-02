@@ -187,14 +187,19 @@ def main():
         final.append((c, n, u, l))
 
     data = []
-    dead = 0
+    n_flv = n_http = 0
     for (c, n, u, l) in final:
         item = {"g": c, "n": n, "u": u, "l": l}
-        if not playable_in_browser(u):
-            item["d"] = 1     # 浏览器播不了（http 源 / FLV / 非 HLS）
-            dead += 1
+        low = u.split("?")[0].lower()
+        is_hls = low.endswith(".m3u8") or low.endswith(".mp4")
+        if not is_hls:
+            item["d"] = 1      # FLV/其他流：浏览器永远播不了
+            n_flv += 1
+        elif u.startswith("http://"):
+            item["h"] = 1      # http HLS：http 页面可播，https 页面被混合内容拦截
+            n_http += 1
         data.append(item)
-    print(f"http->https 升级 {upgraded} 个；浏览器不可播 {dead} 个（保留在列表但标注）")
+    print(f"http->https 升级 {upgraded} 个；FLV(不可播) {n_flv} 个；http-HLS {n_http} 个")
     dropped = len(raw) - len(data)
     print(f"分类: " + ", ".join(
         f"{c}={sum(1 for x in data if x['g']==c)}" for c in CATEGORY_ORDER) + f"  丢弃={dropped}")
@@ -358,8 +363,13 @@ var FM = /*__FM__*/[];
   var vodResults=document.getElementById('vodResults');
   var vodDetail=document.getElementById('vodDetail');
   var vodRecentEl=document.getElementById('vodRecent');
-  var DEAD={};
-  (function(){ for(var i=0;i<CH.length;i++){ if(CH[i].d) DEAD[CH[i].u]=1; } })();
+  var DEAD={}, HTTPHLS={};
+  (function(){
+    for(var i=0;i<CH.length;i++){
+      if(CH[i].d) DEAD[CH[i].u]=1;
+      if(CH[i].h) HTTPHLS[CH[i].u]=1;
+    }
+  })();
   var view='all', kw='', currentUrl='', currentName='', activeTab='live', openCat='';
   var favTV=lsGet(K_FAV_TV,null), favFM=lsGet(K_FAV_FM,null);
   var histTV=lsGet(K_HIST_TV,null), histFM=lsGet(K_HIST_FM,null);
@@ -495,8 +505,13 @@ var FM = /*__FM__*/[];
     if(DEAD[url]){
       var w=document.createElement('span');
       w.className='warn'; w.textContent='!';
-      w.title='http 源：若播放失败，请改用 http://iptv.freelamp.com 访问';
+      w.title='FLV 流：浏览器无法播放，需使用 VLC 等播放器';
       row.appendChild(w);
+    } else if(HTTPHLS[url] && location.protocol==='https:'){
+      var w2=document.createElement('span');
+      w2.className='warn'; w2.textContent='!';
+      w2.title='http 源：当前 https 页面可能拦截，请改用 http://iptv.freelamp.com';
+      row.appendChild(w2);
     }
     row.appendChild(a);
     var st=document.createElement('span');
