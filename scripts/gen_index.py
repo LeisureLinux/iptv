@@ -41,15 +41,90 @@ def parse_m3u(path: Path):
     return chans
 
 
+# ---- 频道分类（网页端重排，不改动 all.m3u 原始 group-title）----
+CATEGORY_ORDER = [
+    "中央台",
+    "省级卫视",
+    "大陆地方台",
+    "台港澳地方台",
+    "国外英文财经",
+    "国外综合新闻",
+    "影视连播频道",
+    "历年春晚频道",
+    "少儿频道",
+]
+
+# 国外台：非英文台直接丢弃（注意 CGTN 是央视，不在此列）
+NON_EN_HINTS = [
+    "俄语", "西语", "阿语", "Arabic", "Arabiya", "Español", "Русский",
+    "Marathi", "Kannada", "Spanish", "Mongolia", "Awaaz", "Bajar",
+    "CNBC-e", "BFM Business", "Pro Business", "Atameken", "Zee Business",
+    "RT Doc", "RT Español", "Sky News Arabia",
+]
+# 宗教/杂项非新闻类国外频道，丢弃
+DROP_NAMES = ["ABN China", "Angel TV Chinese", "Bread TV"]
+
+
+def categorize(group, name):
+    """把 (group-title, 频道名) 归到 9 大分类之一；返回 None 表示丢弃。"""
+    G = group or ""
+    N = name or ""
+    # 央视 CGTN 系列保留（不因“西语/阿语”被当成非英文台过滤）
+    if N.startswith("CGTN"):
+        return "中央台"
+    if N in DROP_NAMES or "Religious" in G:
+        return None
+    for bad in NON_EN_HINTS:
+        if bad.lower() in (G + N).lower():
+            return None
+    # 少儿
+    if "春晚" in G:
+        return "历年春晚频道"
+    if "少儿" in N or N == "QTV-6" or "CCTV-14" in N or "动画频道" in G:
+        return "少儿频道"
+    # 影视连播
+    if "电视剧频道" in G or "虎牙影视" in G or "1905电影网" in N:
+        return "影视连播频道"
+    # 中央台
+    if N.startswith("CCTV") or "央视" in G or N in ("中国交通", "直播中国"):
+        return "中央台"
+    # 台港澳
+    if "港澳台" in G or "有线新闻" in N:
+        return "台港澳地方台"
+    # 省级卫视
+    if ("卫视" in N or N in ("河北4K", "Hunan TV", "Dragon TV International",
+                              "Zhejiang International Channel")):
+        return "省级卫视"
+    # 国外财经 / 国外新闻
+    if "Al Jazeera English" in N:
+        return "国外综合新闻"
+    if "财经" in G:
+        return "国外英文财经"
+    if any(k in G for k in ("新闻 · 国际", "新闻 · 美国", "英文新闻", "国际频道")):
+        return "国外综合新闻"
+    # iptv-org 里剩下的都是中国地方台（QTV/兰州/白城/潮州/广州/河北/康巴/四平/赤峰/楚雄/新疆/浙江）
+    if "iptv-org" in G:
+        return "大陆地方台"
+    return "大陆地方台"
+
+
 def main():
     all_chans = parse_m3u(ROOT / "all.m3u")
     ningbo = parse_m3u(ROOT / "ningbo.m3u")
     fm_chans = parse_m3u(ROOT / "fm.m3u")
 
-    data = [
-        {"g": g or "", "n": n, "u": u, "l": l}
-        for (g, n, u, l) in (ningbo + all_chans)
-    ]
+    raw = ningbo + all_chans
+    ordered = []
+    for (g, n, u, l) in raw:
+        c = categorize(g, n)
+        if c is None:
+            continue
+        ordered.append((CATEGORY_ORDER.index(c), c, n, u, l))
+    ordered.sort(key=lambda x: x[0])
+    data = [{"g": c, "n": n, "u": u, "l": l} for (_, c, n, u, l) in ordered]
+    dropped = len(raw) - len(data)
+    print(f"分类: " + ", ".join(
+        f"{c}={sum(1 for x in data if x['g']==c)}" for c in CATEGORY_ORDER) + f"  丢弃={dropped}")
     fmdata = [
         {"g": g or "", "n": n, "u": u, "l": l}
         for (g, n, u, l) in fm_chans
