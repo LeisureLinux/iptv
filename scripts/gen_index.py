@@ -83,7 +83,7 @@ video{width:100%;background:#000;border-radius:8px;min-height:180px}
 #tabs button.on{background:#ff9d3c;color:#111;border-color:#ff9d3c}
 #tools{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:6px;margin-top:6px}
 #tools button,#tools input{font-size:14px;border-radius:8px;border:1px solid #333;background:#1e1e1e;color:#eee;padding:8px 12px}
-#tools input#q{-webkit-flex:1;flex:1;min-width:140px;-webkit-appearance:none}
+#tools input#q,#tools input#vq{-webkit-flex:1;flex:1;min-width:140px;-webkit-appearance:none}
 #tools button.on{background:#ff9d3c;color:#111;border-color:#ff9d3c}
 h2{font-size:15px;color:#ff9d3c;margin:16px 0 6px;border-bottom:1px solid #333;padding-bottom:4px}
 .row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:5px 0;background:#1e1e1e;border-radius:8px}
@@ -142,7 +142,7 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
         <input id="vq" type="search" placeholder="输入片名搜索（如 流浪地球）" autocomplete="off">
         <button type="button" id="vSearch">搜索</button>
       </div>
-      <div id="vodStatus">影视搜索仅提供片库元数据；播放需使用支持防盗链的客户端。</div>
+      <div id="vodStatus">输入片名搜索（需授权）</div>
       <div id="vodDetail" class="hide"></div>
       <div id="vodResults"></div>
     </div>
@@ -457,8 +457,11 @@ var FM = /*__FM__*/[];
     vodXhr.timeout=15000;
     vodXhr.onreadystatechange=function(){
       if(vodXhr.readyState!==4) return;
+      var dv=null; try{ dv=JSON.parse(vodXhr.responseText); }catch(e){}
       if(vodXhr.status!==200){
-        vodStatus.textContent='搜索失败：HTTP '+vodXhr.status;
+        var emsg=(dv&&dv.error)||('HTTP '+vodXhr.status);
+        vodStatus.textContent='搜索失败：'+emsg;
+        if(vodXhr.status===403){ showAuth('您没有权限播放。请输入授权码'); }
         return;
       }
       var data;
@@ -544,6 +547,13 @@ var FM = /*__FM__*/[];
   tabVod.onclick=function(){ switchTab('vod'); };
   vSearch.onclick=vodDoSearch;
   vq.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); vodDoSearch(); } });
+  // 聚焦影视搜索框时先做授权判断；未授权直接弹窗，并收起键盘
+  vq.addEventListener('focus',function(){
+    if(authOk) return;
+    if(auth && auth.user && auth.token){ verifyAuth(); }
+    else { showAuth('您没有权限播放。请输入授权码'); }
+    try{ vq.blur(); }catch(e){}
+  });
 
   // ---------- 设备授权（ES5，指纹 + 授权码） ----------
   var K_AUTH='iptv_auth_v1';
