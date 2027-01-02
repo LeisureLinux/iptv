@@ -357,7 +357,7 @@ var FM = /*__FM__*/[];
   var vodRecentEl=document.getElementById('vodRecent');
   var DEAD={};
   (function(){ for(var i=0;i<CH.length;i++){ if(CH[i].d) DEAD[CH[i].u]=1; } })();
-  var view='all', kw='', currentUrl='', currentName='', activeTab='live', openCat='';
+  var view='all', kw='', currentUrl='', currentName='', activeTab='live', openCat='', proxyRetried=false;
   var favTV=lsGet(K_FAV_TV,null), favFM=lsGet(K_FAV_FM,null);
   var histTV=lsGet(K_HIST_TV,null), histFM=lsGet(K_HIST_FM,null);
   var lastTV=lsGet(K_LAST_TV,null), lastFM=lsGet(K_LAST_FM,null);
@@ -451,6 +451,7 @@ var FM = /*__FM__*/[];
     try{ aEl.pause(); }catch(e){}
   }
   function playMedia(name,url){
+    proxyRetried=false;
     currentName=name; currentUrl=url;
     now.textContent='正在播放：'+name;
     setHide(bRetry,true);
@@ -657,7 +658,24 @@ var FM = /*__FM__*/[];
     render();
   });
   function mediaError(){
-    now.textContent='⚠️ 播放失败：'+currentName+'（源可能已失效或 302 超时）';
+    // http 源在 PC（Chrome 拦混合内容）上失败：已授权则自动改走代理重试一次
+    if(!proxyRetried && currentUrl && currentUrl.indexOf('http://')===0 && auth && auth.user && auth.token){
+      proxyRetried=true;
+      now.textContent='⏳ 浏览器拦截 http 源，正在通过代理重试：'+currentName;
+      var u='/api/vod/proxy.m3u8?url='+encodeURIComponent(currentUrl)
+           +'&user='+encodeURIComponent(auth.user)
+           +'&token='+encodeURIComponent(auth.token)
+           +'&fp='+encodeURIComponent(deviceFp());
+      var m=(v.style.display==='none')?aEl:v;
+      m.src=u; m.load();
+      var p=m.play(); if(p && p['catch']) p['catch'](function(){});
+      return;
+    }
+    if(proxyRetried && currentUrl && currentUrl.indexOf('/api/vod/proxy')>=0){
+      now.textContent='⚠️ 代理播放失败：'+currentName+'（授权可能已过期，请重新输入授权码）';
+    } else {
+      now.textContent='⚠️ 播放失败：'+currentName+'（源可能已失效或 302 超时）';
+    }
     setHide(bRetry,false);
   }
   v.onerror=mediaError;
