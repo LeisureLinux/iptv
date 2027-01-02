@@ -198,10 +198,13 @@ def main():
     dropped = len(raw) - len(data)
     print(f"分类: " + ", ".join(
         f"{c}={sum(1 for x in data if x['g']==c)}" for c in CATEGORY_ORDER) + f"  丢弃={dropped}")
-    fmdata = [
-        {"g": g or "", "n": n, "u": u, "l": l}
-        for (g, n, u, l) in fm_chans
-    ]
+    fmdata = []
+    for (g, n, u, l) in fm_chans:
+        if g in ("宁波 · FM", "中国 · FM"):
+            g = "国内FM"
+        else:
+            g = "国外FM"
+        fmdata.append({"g": g or "其他", "n": n, "u": u, "l": l})
 
     page = TEMPLATE.replace("/*__DATA__*/[]", json.dumps(data, ensure_ascii=False))
     page = page.replace("/*__FM__*/[]", json.dumps(fmdata, ensure_ascii=False))
@@ -312,7 +315,7 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
     </div>
   </div>
   <div id="list"></div>
-  <p class="tip">FreeLAMP.com (LeisureLinux) | 仅聚合公开列表，不提供任何内容 | 源会随时失效</p>
+  <p class="tip">FreeLAMP.com (LeisureLinux) | 仅聚合公开列表，不提供任何内容 | 片源可能随时失效</p>
 </div>
 <div id="authOverlay" class="hide">
   <div id="authBox">
