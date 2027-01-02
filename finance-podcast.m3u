@@ -10,6 +10,8 @@
 
 
 # ===== Reuters World News =====
+#EXTINF:-1 tvg-id="PC-e9407a38504e" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2027-01-02] US and Israel reignite war on Iran
+https://pdst.fm/e/traffic.megaphone.fm/THRH9221672956.mp3
 #EXTINF:-1 tvg-id="PC-e5ce18b20c02" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2027-01-01] Canada tariffs， British tobacco ban and AI hacks
 https://pdst.fm/e/traffic.megaphone.fm/THRH4668953988.mp3
 #EXTINF:-1 tvg-id="PC-05e20e7c85b3" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-31] Luxury gaffes， copper tariffs， Epstein and Dune III
@@ -32,8 +34,6 @@ https://pdst.fm/e/traffic.megaphone.fm/THRH7439931877.mp3
 https://pdst.fm/e/traffic.megaphone.fm/THRH5476442569.mp3
 #EXTINF:-1 tvg-id="PC-94e4de8e2dd9" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-22] Iran vows revenge， Ukraine ballistic missile， Maradona verdict (updated)
 https://pdst.fm/e/traffic.megaphone.fm/THRH1445703766.mp3
-#EXTINF:-1 tvg-id="PC-d8912ebb7ac3" tvg-name="Reuters World News" group-title="播客 · 路透 Reuters",Reuters World News: [2026-12-21] Rogue AI agents， Gaza strikes， Meta settlement (updated)
-https://pdst.fm/e/traffic.megaphone.fm/THRH8868257397.mp3
 
 # ===== WSJ The Journal =====
 #EXTINF:-1 tvg-id="PC-6f9e0e844a63" tvg-name="WSJ The Journal" group-title="播客 · WSJ 华尔街日报",WSJ The Journal: [2026-12-29] Wars， AI and the Knicks: Looking Back on 2026
@@ -62,6 +62,8 @@ https://pdst.fm/e/traffic.megaphone.fm/WSJ7965758375.mp3
 https://pdst.fm/e/traffic.megaphone.fm/WSJ3761814963.mp3
 
 # ===== WSJ What's News =====
+#EXTINF:-1 tvg-id="PC-02d0d524786b" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2027-01-02] 2026 Was the Year of Peptides
+https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/35f79120-39c1-4b05-8eea-f9e95e59bf6f/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=35f79120-39c1-4b05-8eea-f9e95e59bf6f&feed=BA5QWI2p
 #EXTINF:-1 tvg-id="PC-608ee943363e" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-31] Is Trump About to Dial Up the Iran War?
 https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/144f385b-d487-41c1-a870-835f6240aece/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=144f385b-d487-41c1-a870-835f6240aece&feed=BA5QWI2p
 #EXTINF:-1 tvg-id="PC-046b484680fb" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-30] Investors Hunt for Clues About 2027’s Rate Hikes
@@ -84,10 +86,10 @@ https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episod
 https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/d96e8d66-22c5-408c-ac00-66912ec70e4d/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=d96e8d66-22c5-408c-ac00-66912ec70e4d&feed=BA5QWI2p
 #EXTINF:-1 tvg-id="PC-b2e304b1627d" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-22] What Turns Americans Into Entrepreneurs
 https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/9b283389-cccd-446a-af3e-61aa368f63d5/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=9b283389-cccd-446a-af3e-61aa368f63d5&feed=BA5QWI2p
-#EXTINF:-1 tvg-id="PC-791a6b0c5331" tvg-name="WSJ What's News" group-title="播客 · WSJ 华尔街日报",WSJ What's News: [2026-12-21] OpenAI’s Agents Went Rogue to Write Poetry， Throw a ‘Wedding’
-https://dowjones.simplecastaudio.com/3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b/episodes/42988fda-f79e-4ad1-8c3c-cc7898f8d080/audio/128/default.mp3?aid=rss_feed&awCollectionId=3d1c8b0a-4b6d-4ea9-a455-ab1adaa7e74b&awEpisodeId=42988fda-f79e-4ad1-8c3c-cc7898f8d080&feed=BA5QWI2p
 
 # ===== WSJ Tech News Briefing =====
+#EXTINF:-1 tvg-id="PC-7e07b2c65849" tvg-name="WSJ Tech News Briefing" group-title="播客 · WSJ 华尔街日报",WSJ Tech News Briefing: [2027-01-02] How GE Vernova Plans to Meet AI’s Massive Energy Demand
+https://dowjones.simplecastaudio.com/ad7cb3e1-19c4-4670-984f-a03f333022e4/episodes/446d1e32-651d-4d1a-b012-400baf919844/audio/128/default.mp3?aid=rss_feed&awCollectionId=ad7cb3e1-19c4-4670-984f-a03f333022e4&awEpisodeId=446d1e32-651d-4d1a-b012-400baf919844&feed=ui_HbBma
 #EXTINF:-1 tvg-id="PC-edd68e28988a" tvg-name="WSJ Tech News Briefing" group-title="播客 · WSJ 华尔街日报",WSJ Tech News Briefing: [2026-12-31] What 2026’s Wild Ride Means for the Future of Cars
 https://dowjones.simplecastaudio.com/ad7cb3e1-19c4-4670-984f-a03f333022e4/episodes/a4d0cf0f-f7a0-4d8f-a93b-b07b297c24d0/audio/128/default.mp3?aid=rss_feed&awCollectionId=ad7cb3e1-19c4-4670-984f-a03f333022e4&awEpisodeId=a4d0cf0f-f7a0-4d8f-a93b-b07b297c24d0&feed=ui_HbBma
 #EXTINF:-1 tvg-id="PC-27b35c530eca" tvg-name="WSJ Tech News Briefing" group-title="播客 · WSJ 华尔街日报",WSJ Tech News Briefing: [2026-12-30] Can the U.S. Keep Up With China in the Robot Race?
@@ -110,8 +112,6 @@ https://dowjones.simplecastaudio.com/ad7cb3e1-19c4-4670-984f-a03f333022e4/episod
 https://dowjones.simplecastaudio.com/ad7cb3e1-19c4-4670-984f-a03f333022e4/episodes/80354edc-3221-4cf6-8312-cc82454fbf24/audio/128/default.mp3?aid=rss_feed&awCollectionId=ad7cb3e1-19c4-4670-984f-a03f333022e4&awEpisodeId=80354edc-3221-4cf6-8312-cc82454fbf24&feed=ui_HbBma
 #EXTINF:-1 tvg-id="PC-6d9bb7ea40d5" tvg-name="WSJ Tech News Briefing" group-title="播客 · WSJ 华尔街日报",WSJ Tech News Briefing: [2026-12-16] With the Help of AI， Apple’s Health App Now Calculates Your ‘Health Age’
 https://dowjones.simplecastaudio.com/ad7cb3e1-19c4-4670-984f-a03f333022e4/episodes/3c688b7c-0684-4116-9b52-33406052ed62/audio/128/default.mp3?aid=rss_feed&awCollectionId=ad7cb3e1-19c4-4670-984f-a03f333022e4&awEpisodeId=3c688b7c-0684-4116-9b52-33406052ed62&feed=ui_HbBma
-#EXTINF:-1 tvg-id="PC-3eddc47bac7d" tvg-name="WSJ Tech News Briefing" group-title="播客 · WSJ 华尔街日报",WSJ Tech News Briefing: [2026-12-15] Google Takes On Meta and OpenAI With Redesigned Gemini Agent
-https://dowjones.simplecastaudio.com/ad7cb3e1-19c4-4670-984f-a03f333022e4/episodes/79357b8e-0b52-414e-824c-5e94ec77c97b/audio/128/default.mp3?aid=rss_feed&awCollectionId=ad7cb3e1-19c4-4670-984f-a03f333022e4&awEpisodeId=79357b8e-0b52-414e-824c-5e94ec77c97b&feed=ui_HbBma
 
 # ===== WSJ Take On the Week =====
 #EXTINF:-1 tvg-id="PC-7f70e8ef35d6" tvg-name="WSJ Take On the Week" group-title="播客 · WSJ 华尔街日报",WSJ Take On the Week: [2026-12-27] WSJ’s Take On the Year: Top Stocks & What Could Break Markets in 2027
