@@ -147,7 +147,7 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
   <div id="authBox">
     <h3>设备授权</h3>
     <p id="authMsg">您没有权限播放。请输入 API Key 绑定本设备（每个账号最多 3 台设备）。</p>
-    <input id="authKey" type="password" placeholder="粘贴 64 位 API Key" autocomplete="off">
+    <input id="authKey" type="password" placeholder="粘贴 API Key（或输入 8 位配对码）" autocomplete="off">
     <div id="authErr"></div>
     <button type="button" id="authSubmit">验证并绑定</button>
   </div>
@@ -562,6 +562,31 @@ var CH = /*__DATA__*/[];
   };
   authKey.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); authSubmit.onclick(); } });
   // 通过 URL 片段 #k=<64hex> 自动登录（片段不会发给服务器；用完立即 replaceState 清掉）
+  // URL 片段 #pair=<64hex> → 换一个 8 位一次性配对码显示在屏幕上（给另一台设备手输）
+  (function pairFromHash(){
+    var h=location.hash||'';
+    var m=h.match(/(?:^#|&)pair=([0-9a-fA-F]{64})/);
+    if(!m) return;
+    var k0=m[1];
+    try{ if(window.history && history.replaceState) history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+    var x=new XMLHttpRequest();
+    x.open('POST','/api/auth/pair',true);
+    x.setRequestHeader('Content-Type','application/json');
+    x.onreadystatechange=function(){
+      if(x.readyState!==4) return;
+      var d=null; try{ d=JSON.parse(x.responseText); }catch(e){}
+      if(x.status===200 && d && d.code){
+        authMsg.innerHTML='配对码<br><b style="font-size:30px;letter-spacing:4px;color:#ff9d3c">'+d.code+'</b><br>10 分钟内有效 · 在 iPad 弹窗里输入这 8 位';
+        setHide(authOverlay,false);
+        authKey.style.display='none';
+        authSubmit.style.display='none';
+      } else {
+        authMsg.textContent='生成配对码失败：'+((d&&d.error)||('HTTP '+x.status));
+        setHide(authOverlay,false);
+      }
+    };
+    x.send(JSON.stringify({apikey:k0}));
+  })();
   (function autoLoginFromHash(){
     var h=location.hash||'';
     var m=h.match(/(?:^#|&)k=([0-9a-fA-F]{64})/);
