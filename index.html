@@ -84,9 +84,8 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
 <div id="authOverlay" class="hide">
   <div id="authBox">
     <h3>设备授权</h3>
-    <p id="authMsg">您没有权限播放。请输入用户名和 API Key 绑定本设备（每个账号最多 3 台设备）。</p>
-    <input id="authUser" type="text" placeholder="用户名" autocomplete="off">
-    <input id="authKey" type="password" placeholder="API Key" autocomplete="off">
+    <p id="authMsg">您没有权限播放。请输入 API Key 绑定本设备（每个账号最多 3 台设备）。</p>
+    <input id="authKey" type="password" placeholder="粘贴 64 位 API Key" autocomplete="off">
     <div id="authErr"></div>
     <button type="button" id="authSubmit">验证并绑定</button>
   </div>
@@ -402,7 +401,6 @@ var CH = [{"g": "宁波 · 电视", "n": "宁波新闻综合", "u": "https://ipt
   var authOk=false;
   var authOverlay=document.getElementById('authOverlay');
   var authMsg=document.getElementById('authMsg');
-  var authUser=document.getElementById('authUser');
   var authKey=document.getElementById('authKey');
   var authErr=document.getElementById('authErr');
   var authSubmit=document.getElementById('authSubmit');
@@ -431,7 +429,6 @@ var CH = [{"g": "宁波 · 电视", "n": "宁波新闻综合", "u": "https://ipt
     authOk=false;
     if(msg) authMsg.textContent=msg;
     setHide(authOverlay,false);
-    if(auth && auth.user) authUser.value=auth.user;
   }
   function hideAuth(){ setHide(authOverlay,true); authOk=true; }
   function authXhr(method,path,data,onOk,onFail){
@@ -466,15 +463,15 @@ var CH = [{"g": "宁波 · 电视", "n": "宁波新闻综合", "u": "https://ipt
     verifyAuth();
   }
   authSubmit.onclick=function(){
-    var u=authUser.value.replace(/^\s+|\s+$/g,'');
-    var k=authKey.value;
-    if(!u || !k){ setAuthErr('请输入用户名和密码/API Key'); return; }
+    var k=authKey.value.replace(/^\s+|\s+$/g,'');
+    if(!k){ setAuthErr('请输入 API Key'); return; }
     setAuthErr('验证中…');
     authSubmit.disabled=true;
-    authXhr('POST','/api/auth/login',{user:u,apikey:k,fp:deviceFp()},function(d){
-      auth={user:u,token:d.token}; lsSet(K_AUTH,auth);
+    authXhr('POST','/api/auth/login',{apikey:k,fp:deviceFp()},function(d){
+      auth={user:d.user,token:d.token}; lsSet(K_AUTH,auth);
       authKey.value=''; setAuthErr(''); authSubmit.disabled=false;
       hideAuth();
+      showVodDetail(vodCurrentItem);
     },function(err){
       setAuthErr(err); authSubmit.disabled=false;
     });
