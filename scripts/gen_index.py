@@ -100,6 +100,7 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
 .vod-back{font-size:14px;padding:8px 12px;border-radius:8px;border:1px solid #444;background:#111;color:#eee}
 .vod-ep-label{font-size:13px;color:#ff9d3c;margin:10px 0 4px;border-bottom:1px solid #333;padding-bottom:3px}
 .vod-ep-item{display:block;padding:8px 10px;margin:3px 0;background:#2a2a2a;border-radius:6px;color:#eee;font-size:13px;text-decoration:none}
+.vod-ep-item.locked{opacity:.45}
 #authOverlay{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);z-index:99;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center}
 #authBox{width:90%;max-width:340px;background:#1e1e1e;border-radius:12px;padding:20px;border:1px solid #444}
 #authBox h3{font-size:17px;color:#ff9d3c;margin-bottom:8px}
@@ -214,10 +215,6 @@ var CH = /*__DATA__*/[];
     return (d.getMonth()+1)+'/'+d.getDate()+' '+p(d.getHours())+':'+p(d.getMinutes());
   }
   function play(name,url){
-    if(!authOk){
-      showAuth('您没有权限播放');
-      return;
-    }
     currentName=name; currentUrl=url;
     now.textContent='正在播放：'+name;
     setHide(bRetry,true);
@@ -431,6 +428,7 @@ var CH = /*__DATA__*/[];
     }
   }
   function showVodDetail(item){
+    vodCurrentItem=item;
     while(vodDetail.firstChild) vodDetail.removeChild(vodDetail.firstChild);
     setHide(vodDetail,false);
     var head=document.createElement('div'); head.className='vod-detail-head';
@@ -447,8 +445,9 @@ var CH = /*__DATA__*/[];
       lbl.textContent=s.site+(s.from?' · '+s.from:'')+'（'+s.episodes+' 集）';
       vodDetail.appendChild(lbl);
       for(var j=0;j<s.episodes;j++){
-        var d=document.createElement('div'); d.className='vod-ep-item';
+        var d=document.createElement('div'); d.className='vod-ep-item'+(authOk?'':' locked');
         d.textContent='第 '+(j+1)+' 集 / 播放';
+        d.onclick=(function(){ return function(){ requireVodAuth(); }; })();
         vodDetail.appendChild(d);
       }
     }
@@ -519,7 +518,13 @@ var CH = /*__DATA__*/[];
     authXhr('GET','/api/auth/verify?user='+encodeURIComponent(auth.user),null,function(d){
       if(d.user!==auth.user){ showAuth('您没有权限播放'); return; }
       hideAuth();
+      showVodDetail(vodCurrentItem);
     },function(err){ showAuth('您没有权限播放'); });
+  }
+  var vodCurrentItem=null;
+  function requireVodAuth(){
+    if(authOk) return;
+    verifyAuth();
   }
   authSubmit.onclick=function(){
     var u=authUser.value.replace(/^\s+|\s+$/g,'');
@@ -536,7 +541,6 @@ var CH = /*__DATA__*/[];
     });
   };
   authKey.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); authSubmit.onclick(); } });
-  verifyAuth();
   render();
 })();
 </script>
