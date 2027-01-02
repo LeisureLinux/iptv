@@ -6,6 +6,22 @@
 # 主列表见 ningbo.m3u（宁波市台直播）。
 
 # ===== 节目点播（姚界「看电视」栏目）=====
+#EXTINF:-1 tvg-id="YY-a68fabd96700" tvg-name="我市开展新就业群体暖冬关爱行动" group-title="余姚 · 点播",我市开展新就业群体暖冬关爱行动 (1:44, 34MB)
+https://mc-public.yynews.com.cn/18351866335492_hd.mp4?width=1280&height=720&isVertical=0&fsize=35270981&duration=104.0
+#EXTINF:-1 tvg-id="YY-3d05361310a2" tvg-name="我市举行“青创最名邑”2026冬季YOUNG音乐会" group-title="余姚 · 点播",我市举行“青创最名邑”2026冬季YOUNG音乐会 (1:54, 37MB)
+https://mc-public.yynews.com.cn/18351866392840_hd.mp4?width=1280&height=720&isVertical=0&fsize=38789240&duration=114.0
+#EXTINF:-1 tvg-id="YY-4dbdbbb4f58d" tvg-name="“趁青春，唱起来”青年音乐唱作人迎新年演唱会举行" group-title="余姚 · 点播",“趁青春，唱起来”青年音乐唱作人迎新年演唱会举行 (0:54, 17MB)
+https://mc-public.yynews.com.cn/18351866349252_hd.mp4?width=1280&height=720&isVertical=0&fsize=18063096&duration=54.0
+#EXTINF:-1 tvg-id="YY-2d4143058869" tvg-name="我市举行2026年度机关文化活动汇报展演" group-title="余姚 · 点播",我市举行2026年度机关文化活动汇报展演 (0:55, 18MB)
+https://mc-public.yynews.com.cn/18351866360452_hd.mp4?width=1280&height=720&isVertical=0&fsize=19140725&duration=55.0
+#EXTINF:-1 tvg-id="YY-9c6a56b5db40" tvg-name="2026年我市18家户外劳动者服务站点完成改造提升" group-title="余姚 · 点播",2026年我市18家户外劳动者服务站点完成改造提升 (3:04, 60MB)
+https://mc-public.yynews.com.cn/18351866378116_hd.mp4?width=1280&height=720&isVertical=0&fsize=63242189&duration=184.0
+#EXTINF:-1 tvg-id="YY-6536f249eb8b" tvg-name="红日养老公寓：把温情融入专业照护 提供高品质康养服务" group-title="余姚 · 点播",红日养老公寓：把温情融入专业照护 提供高品质康养服务 (2:12, 41MB)
+https://mc-public.yynews.com.cn/18351866295496_hd.mp4?width=1280&height=720&isVertical=0&fsize=43472319&duration=132.0
+#EXTINF:-1 tvg-id="YY-3f2b8e356ad1" tvg-name="市消防救援局开展消防安全科普宣传活动" group-title="余姚 · 点播",市消防救援局开展消防安全科普宣传活动 (1:21, 24MB)
+https://mc-public.yynews.com.cn/18351866323208_hd.mp4?width=1280&height=720&isVertical=0&fsize=24938600&duration=81.0
+#EXTINF:-1 tvg-id="YY-5499daab4061" tvg-name="2026定格温暖 2027满载期盼" group-title="余姚 · 点播",2026定格温暖 2027满载期盼 (2:04, 39MB)
+https://mc-public.yynews.com.cn/18351866310148_hd.mp4?width=1280&height=720&isVertical=0&fsize=41024718&duration=124.0
 #EXTINF:-1 tvg-id="YY-a3a346a128e7" tvg-name="黄山未来社区规划道路三新建工程完工" group-title="余姚 · 点播",黄山未来社区规划道路三新建工程完工 (1:16, 23MB)
 https://mc-public.yynews.com.cn/18345280515848_hd.mp4?width=1280&height=720&isVertical=0&fsize=24056897&duration=76.0
 #EXTINF:-1 tvg-id="YY-af4cee5be831" tvg-name="元旦假期火车票预售火热" group-title="余姚 · 点播",元旦假期火车票预售火热 (1:09, 23MB)
@@ -30,19 +46,3 @@ https://mc-public.yynews.com.cn/18339493732740_hd.mp4?width=1280&height=720&isVe
 https://mc-public.yynews.com.cn/18339489418952_hd.mp4?width=1280&height=720&isVertical=0&fsize=24910497&duration=73.0
 #EXTINF:-1 tvg-id="YY-226c5c904a37" tvg-name="中共余姚市第十七届纪律检查委员会举行第一次全体会议" group-title="余姚 · 点播",中共余姚市第十七届纪律检查委员会举行第一次全体会议 (0:31, 11MB)
 https://mc-public.yynews.com.cn/18339480047752_hd.mp4?width=1280&height=720&isVertical=0&fsize=11357174&duration=31.0
-#EXTINF:-1 tvg-id="YY-60a041d8b10c" tvg-name="中共余姚市第十七届委员会举行第一次全体会议" group-title="余姚 · 点播",中共余姚市第十七届委员会举行第一次全体会议 (3:59, 77MB)
-https://mc-public.yynews.com.cn/18339474348612_hd.mp4?width=1280&height=720&isVertical=0&fsize=80320028&duration=239.0
-#EXTINF:-1 tvg-id="YY-21f15c04a10b" tvg-name="中国共产党余姚市第十七次代表大会胜利闭幕" group-title="余姚 · 点播",中国共产党余姚市第十七次代表大会胜利闭幕 (7:26, 143MB)
-https://mc-public.yynews.com.cn/18339467182664_hd.mp4?width=1280&height=720&isVertical=0&fsize=150005360&duration=446.0
-#EXTINF:-1 tvg-id="YY-58291dd4e914" tvg-name="鹿亭乡：“红韵绿动”绘新卷 激活山区共富新动能" group-title="余姚 · 点播",鹿亭乡：“红韵绿动”绘新卷 激活山区共富新动能 (2:32, 48MB)
-https://mc-public.yynews.com.cn/18333891949192_hd.mp4?width=1280&height=720&isVertical=0&fsize=50193206&duration=152.0
-#EXTINF:-1 tvg-id="YY-d9d61b43b6ff" tvg-name="市第十七次党代会主席团举行常务委员会会议" group-title="余姚 · 点播",市第十七次党代会主席团举行常务委员会会议 (0:38, 13MB)
-https://mc-public.yynews.com.cn/18333886503432_hd.mp4?width=1280&height=720&isVertical=0&fsize=13807885&duration=38.0
-#EXTINF:-1 tvg-id="YY-5a74e6dfec4d" tvg-name="市第十七次党代会主席团举行第五次会议" group-title="余姚 · 点播",市第十七次党代会主席团举行第五次会议 (0:39, 13MB)
-https://mc-public.yynews.com.cn/18333884594440_hd.mp4?width=1280&height=720&isVertical=0&fsize=14120568&duration=39.0
-#EXTINF:-1 tvg-id="YY-ce980816e439" tvg-name="市第十七次党代会主席团举行第四次会议" group-title="余姚 · 点播",市第十七次党代会主席团举行第四次会议 (0:44, 15MB)
-https://mc-public.yynews.com.cn/18333880633028_hd.mp4?width=1280&height=720&isVertical=0&fsize=15842442&duration=44.0
-#EXTINF:-1 tvg-id="YY-2ce686a49258" tvg-name="市第十七次党代会主席团举行第三次会议" group-title="余姚 · 点播",市第十七次党代会主席团举行第三次会议 (0:34, 12MB)
-https://mc-public.yynews.com.cn/18333874137736_hd.mp4?width=1280&height=720&isVertical=0&fsize=12590707&duration=34.0
-#EXTINF:-1 tvg-id="YY-d45a331f6e09" tvg-name="张明参加第九代表团审议并作主题讲话" group-title="余姚 · 点播",张明参加第九代表团审议并作主题讲话 (2:21, 47MB)
-https://mc-public.yynews.com.cn/18333869526024_hd.mp4?width=1280&height=720&isVertical=0&fsize=49487172&duration=141.0
