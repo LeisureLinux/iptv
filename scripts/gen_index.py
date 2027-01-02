@@ -538,7 +538,7 @@ var CH = /*__DATA__*/[];
     authXhr('GET','/api/auth/verify?user='+encodeURIComponent(auth.user),null,function(d){
       if(d.user!==auth.user){ showAuth('您没有权限播放'); return; }
       hideAuth();
-      if(vq.value.replace(/^\s+|\s+$/g,'')) vodDoSearch(); else showVodDetail(vodCurrentItem);
+      if(vq.value.replace(/^\s+|\s+$/g,'')) vodDoSearch(); else if(vodCurrentItem) showVodDetail(vodCurrentItem);
     },function(err){ showAuth('您没有权限播放'); });
   }
   var vodCurrentItem=null;
@@ -555,7 +555,7 @@ var CH = /*__DATA__*/[];
       auth={user:d.user,token:d.token}; lsSet(K_AUTH,auth);
       authKey.value=''; setAuthErr(''); authSubmit.disabled=false;
       hideAuth();
-      if(vq.value.replace(/^\s+|\s+$/g,'')) vodDoSearch(); else showVodDetail(vodCurrentItem);
+      if(vq.value.replace(/^\s+|\s+$/g,'')) vodDoSearch(); else if(vodCurrentItem) showVodDetail(vodCurrentItem);
     },function(err){
       setAuthErr(err); authSubmit.disabled=false;
     });
