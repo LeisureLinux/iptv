@@ -181,9 +181,23 @@ def merge(entries):
 
 # ── 分类（与 gen_index.py 一致）───────────────────────────
 CATEGORY_ORDER = [
-    "中央台", "省级卫视", "大陆地方台", "台港澳地方台",
+    "中央台", "咪咕直播", "省级卫视", "大陆地方台", "台港澳地方台",
     "国外英文财经", "国外综合新闻", "影视连播频道", "历年春晚频道", "少儿频道",
 ]
+
+# 影视剧循环频道：剧名（连播某一部剧）+ 电影/剧场/影院频道集合
+DRAMA_RE = re.compile(
+    r"水浒传|三国演义|三国志|西游记|西游记续集|红楼梦|天龙八部|射雕英雄传|神雕侠侣|"
+    r"倚天屠龙记|笑傲江湖|鹿鼎记|书剑恩仇录|碧血剑|侠客行|连城诀|飞狐外传|雪山飞狐|"
+    r"封神榜|封神演义|聊斋|济公|白蛇传|白娘子|七侠五义|包青天|包公|狄仁杰|"
+    r"甄嬛传|琅琊榜|亮剑|家有儿女|还珠格格|武林外传|爱情公寓|潜伏|甄环|"
+    r"康熙王朝|雍正王朝|乾隆王朝|大明王朝|大秦帝国|大唐|汉武大帝|走向共和|"
+    r"情深深|上海滩|霍元甲|陈真|精武门|绝代双骄|楚留香|陆小凤|萧十一郎|"
+    r"第[一二三四五六七八九十]+季|TV版"
+)
+# 电影/剧场频道（不含「频道」「娱乐」后缀的才是片源循环台）
+MOVIE_RE = re.compile(r"电影|影院|剧场|片场|CCTV-?6|CHC|NewTV|1905")
+LOCAL_VETO = re.compile(r"频道|娱乐|影视$|文化影视")
 
 # ── 语言过滤 ──────────────────────────────────────────────
 # 只保留中文台和英文台，其他语种过滤掉
@@ -298,8 +312,18 @@ def categorize(group, name):
     if "少儿" in N or "CCTV-14" in N or "CCTV-14" in N.upper() or "动画" in G or "kids" in G.lower():
         return "少儿频道"
 
+    # 咪咕直播（独立分类）
+    if "咪咕" in N or "咪咕" in G or "migu" in N.lower():
+        return "咪咕直播"
+
     # 影视连播
-    if "电视剧" in G or "虎牙" in G or "1905" in N or "电影网" in N:
+    if "电视剧" in G or "虎牙" in G or "斗鱼" in G or "1905" in N or "电影网" in N:
+        return "影视连播频道"
+    # 剧名循环（水浒传/三国演义等）
+    if DRAMA_RE.search(N):
+        return "影视连播频道"
+    # 电影/剧场/影院频道集合（CHC动作电影/华语影院/第一剧场…），排除本地影视频道
+    if MOVIE_RE.search(N) and not LOCAL_VETO.search(N):
         return "影视连播频道"
 
     # 中央台
@@ -345,24 +369,6 @@ def categorize(group, name):
 def natkey(t):
     parts = re.split(r"(\d+)", (t or "").lower())
     return [int(p) if p.isdigit() else p for p in parts]
-
-def render_m3u(channels):
-    lines = ["#EXTM3U",
-             "# LeisureLinux 聚合在线源 (aggregate_online.py 自动生成)",
-             "# 仅聚合公开列表，不提供任何内容 | 片源可能随时失效"]
-    by_cat = {}
-    for c in channels:
-        by_cat.setdefault(c["cat"], []).append(c)
-    for cat in CATEGORY_ORDER:
-        arr = sorted(by_cat.get(cat, []), key=lambda x: natkey(x["norm"] or x["name"]))
-        if not arr:
-            continue
-        for c in arr:
-            logo_attr = f' tvg-logo="{c["logo"]}"' if c.get("logo") else ""
-            lines.append(f'#EXTINF:-1 tvg-id="{c["norm"]}"{logo_attr} group-title="{cat}",{c["name"]}')
-            lines.append(c["url"])
-    return "\n".join(lines) + "\n"
-
 
 def render_m3u(channels):
     lines = ["#EXTM3U",

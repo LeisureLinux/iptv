@@ -51,7 +51,7 @@ def playable_in_browser(url):
 
 # ---- 频道分类（网页端重排，不改动 all.m3u 原始 group-title）----
 CATEGORY_ORDER = [
-    "中央台",
+    "中央台", "咪咕直播",
     "省级卫视",
     "大陆地方台",
     "台港澳地方台",
