@@ -152,7 +152,7 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
         <input id="vq" type="search" placeholder="输入片名搜索（如 流浪地球）" autocomplete="off">
         <button type="button" id="vSearch">搜索</button>
       </div>
-      <div id="vodStatus">输入片名搜索（需授权）</div>
+      <div id="vodStatus">输入片名搜索（待授权：安装 UU-Player 客户端可免授权）</div>
       <div id="vodRecent"></div>
       <div id="vodDetail" class="hide"></div>
       <div id="vodResults"></div>
@@ -633,6 +633,11 @@ var FM = /*__FM__*/[];
   var K_AUTH='iptv_auth_v1';
   var auth=lsGet(K_AUTH,null);
   var authOk=false;
+  var deviceCount=0;
+  function updateVodHint(){
+    if(authOk){ vodStatus.textContent='输入片名搜索（已授权'+(deviceCount?deviceCount+'台设备':'')+'）'; }
+    else { vodStatus.textContent='输入片名搜索（待授权：安装 UU-Player 客户端可免授权）'; }
+  }
   var authOverlay=document.getElementById('authOverlay');
   var authMsg=document.getElementById('authMsg');
   var authKey=document.getElementById('authKey');
@@ -739,7 +744,9 @@ var FM = /*__FM__*/[];
     }
     authXhr('GET','/api/auth/verify?user='+encodeURIComponent(auth.user),null,function(d){
       if(d.user!==auth.user){ showAuth('您没有权限播放'); return; }
+      deviceCount=d.devices||deviceCount;
       hideAuth();
+      updateVodHint();
       if(vq.value.replace(/^\s+|\s+$/g,'')) vodDoSearch(); else if(vodCurrentItem) showVodDetail(vodCurrentItem);
       if(activeTab==='vod'){ try{ vq.focus(); }catch(e){} }
     },function(err){ showAuth('您没有权限播放'); },{'X-Auth-Token':auth.token,'X-Device-FP':fp});
@@ -756,9 +763,11 @@ var FM = /*__FM__*/[];
     authSubmit.disabled=true;
     authXhr('POST','/api/auth/login',{apikey:k,fp:deviceFp(),label:deviceLabel()},function(d){
       auth={user:d.user,token:d.token}; lsSet(K_AUTH,auth);
+      deviceCount=d.devices||0;
       authKey.value=''; setAuthErr(''); authSubmit.disabled=false;
       renderDevices(null);
       hideAuth();
+      updateVodHint();
       if(vq.value.replace(/^\s+|\s+$/g,'')) vodDoSearch(); else if(vodCurrentItem) showVodDetail(vodCurrentItem);
       if(activeTab==='vod'){ try{ vq.focus(); }catch(e){} }
     },function(err,d){
@@ -913,6 +922,7 @@ var FM = /*__FM__*/[];
   });
 
   renderVodRecent();
+  updateVodHint();
   render();
 })();
 </script>
