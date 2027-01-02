@@ -8,7 +8,7 @@
   - 不用 ES6（const/let/箭头/async/fetch）、不用 Element.closest、
     不用 classList.toggle(cls, force)（iOS 10+ 才支持第二参数）
   - <video> 原生 HLS（webkit-playsinline），无 hls.js、无 MSE、无外部资源
-  - 功能：频道搜索（名称+分组）、收藏、播放历史、上次观看续播、失败重试
+  - 功能：直播（频道搜索/收藏/历史/续播/失败重试）+ 影视元数据搜索（标签）
 """
 import json
 import re
@@ -72,11 +72,13 @@ body{font-family:-apple-system,"PingFang SC",sans-serif;background:#111;color:#e
 #playerbar{position:-webkit-sticky;position:sticky;top:0;z-index:9;background:#111;padding:6px 0 4px}
 video{width:100%;background:#000;border-radius:8px;min-height:180px}
 #now{font-size:14px;color:#ff9d3c;padding:6px 2px 2px;min-height:20px}
+#tabs{display:-webkit-flex;display:flex;gap:6px;margin-top:6px}
+#tabs button{font-size:14px;padding:8px 16px;border-radius:8px;border:1px solid #333;background:#1e1e1e;color:#eee}
+#tabs button.on{background:#ff9d3c;color:#111;border-color:#ff9d3c}
 #tools{display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;gap:6px;margin-top:6px}
 #tools button,#tools input{font-size:14px;border-radius:8px;border:1px solid #333;background:#1e1e1e;color:#eee;padding:8px 12px}
 #tools input#q{-webkit-flex:1;flex:1;min-width:140px;-webkit-appearance:none}
 #tools button.on{background:#ff9d3c;color:#111;border-color:#ff9d3c}
-#tools button.hide{display:none}
 h2{font-size:15px;color:#ff9d3c;margin:16px 0 6px;border-bottom:1px solid #333;padding-bottom:4px}
 .row{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;margin:5px 0;background:#1e1e1e;border-radius:8px}
 .row.active{background:#333}
@@ -86,6 +88,18 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
 .empty{color:#777;font-size:14px;padding:14px 4px}
 .tip{color:#777;font-size:12px;margin:8px 0;line-height:1.5}
 .hide{display:none}
+#vodPanel #vodStatus{font-size:13px;color:#aaa;padding:8px 2px;line-height:1.5}
+.vod-card{display:-webkit-flex;display:flex;gap:10px;background:#1e1e1e;border-radius:8px;padding:10px;margin:6px 0;-webkit-align-items:center;align-items:center}
+.vod-card img{width:52px;height:72px;background:#222;border-radius:4px;object-fit:cover}
+.vod-info{-webkit-flex:1;flex:1;min-width:0}
+.vod-name{font-size:15px;color:#fff;margin-bottom:4px}
+.vod-meta{font-size:12px;color:#999;line-height:1.5}
+.vod-src{font-size:12px;color:#ff9d3c;margin-top:4px}
+#vodDetail{background:#1e1e1e;border-radius:8px;padding:12px;margin-top:8px}
+.vod-detail-head{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;gap:10px;margin-bottom:10px}
+.vod-back{font-size:14px;padding:8px 12px;border-radius:8px;border:1px solid #444;background:#111;color:#eee}
+.vod-ep-label{font-size:13px;color:#ff9d3c;margin:10px 0 4px;border-bottom:1px solid #333;padding-bottom:3px}
+.vod-ep-item{display:block;padding:8px 10px;margin:3px 0;background:#2a2a2a;border-radius:6px;color:#eee;font-size:13px;text-decoration:none}
 </style>
 </head>
 <body>
@@ -93,13 +107,28 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
   <div id="playerbar">
     <video id="v" webkit-playsinline playsinline preload="none" controls></video>
     <div id="now">点下面任意频道开始播放（Safari 原生 HLS）</div>
-    <div id="tools">
-      <input id="q" type="search" placeholder="搜索频道名 / 分组…" autocomplete="off">
-      <button type="button" id="bAll" class="on">全部</button>
-      <button type="button" id="bFav">收藏</button>
-      <button type="button" id="bHist">最近</button>
-      <button type="button" id="bRetry" class="hide">重试</button>
-      <button type="button" id="bClear" class="hide">清空</button>
+    <div id="tabs">
+      <button type="button" id="tabLive" class="on">直播</button>
+      <button type="button" id="tabVod">影视</button>
+    </div>
+    <div id="liveTools">
+      <div id="tools">
+        <input id="q" type="search" placeholder="搜索频道名 / 分组…" autocomplete="off">
+        <button type="button" id="bAll" class="on">全部</button>
+        <button type="button" id="bFav">收藏</button>
+        <button type="button" id="bHist">最近</button>
+        <button type="button" id="bRetry" class="hide">重试</button>
+        <button type="button" id="bClear" class="hide">清空</button>
+      </div>
+    </div>
+    <div id="vodPanel" class="hide">
+      <div id="tools">
+        <input id="vq" type="search" placeholder="输入片名搜索（如 流浪地球）" autocomplete="off">
+        <button type="button" id="vSearch">搜索</button>
+      </div>
+      <div id="vodStatus">影视搜索仅提供片库元数据；播放需使用支持防盗链的客户端。</div>
+      <div id="vodDetail" class="hide"></div>
+      <div id="vodResults"></div>
     </div>
   </div>
   <div id="list"></div>
@@ -119,7 +148,16 @@ var CH = /*__DATA__*/[];
   var bHist=document.getElementById('bHist');
   var bRetry=document.getElementById('bRetry');
   var bClear=document.getElementById('bClear');
-  var view='all', kw='', currentUrl='', currentName='';
+  var tabLive=document.getElementById('tabLive');
+  var tabVod=document.getElementById('tabVod');
+  var liveTools=document.getElementById('liveTools');
+  var vodPanel=document.getElementById('vodPanel');
+  var vq=document.getElementById('vq');
+  var vSearch=document.getElementById('vSearch');
+  var vodStatus=document.getElementById('vodStatus');
+  var vodResults=document.getElementById('vodResults');
+  var vodDetail=document.getElementById('vodDetail');
+  var view='all', kw='', currentUrl='', currentName='', activeTab='live';
   var hist=lsGet(K_HIST,[]), fav=lsGet(K_FAV,[]), last=lsGet(K_LAST,null);
 
   function lsGet(k,def){
@@ -229,7 +267,6 @@ var CH = /*__DATA__*/[];
       return;
     }
 
-    // 全部视图：顶部「继续观看」+「最近」快捷区，然后按分组完整列表
     if(last && !kw){
       list.appendChild(heading('继续观看'));
       list.appendChild(makeRow(last.n,last.u,'▶'));
@@ -272,6 +309,17 @@ var CH = /*__DATA__*/[];
     render();
     window.scrollTo(0,0);
   }
+  function switchTab(t){
+    activeTab=t;
+    tabLive.className=t==='live'?'on':'';
+    tabVod.className=t==='vod'?'on':'';
+    setHide(liveTools,t!=='live');
+    setHide(vodPanel,t!=='vod');
+    setHide(list,t==='vod');
+    if(t==='live' && isVodPlay){ isVodPlay=false; if(hls){ try{hls.destroy();}catch(e){} hls=null; } }
+    window.scrollTo(0,0);
+  }
+
   // 点击频道（用 parentNode 上溯代替 iOS 9 不支持的 closest）
   list.addEventListener('click', function(ev){
     var el=ev.target;
@@ -305,6 +353,90 @@ var CH = /*__DATA__*/[];
     now.textContent='⚠️ 播放失败：'+currentName+'（源可能已失效或 302 超时）';
     setHide(bRetry,false);
   };
+
+  // ---------- 影视搜索（仅元数据，不代理视频） ----------
+  var vodXhr=null;
+  function vodDoSearch(){
+    var wd=vq.value.replace(/^\s+|\s+$/g,'');
+    if(!wd){ vodStatus.textContent='请输入片名'; return; }
+    if(vodXhr){ try{ vodXhr.abort(); }catch(e){} }
+    vodStatus.textContent='搜索中…';
+    while(vodResults.firstChild) vodResults.removeChild(vodResults.firstChild);
+    setHide(vodDetail,true);
+    vodXhr=new XMLHttpRequest();
+    vodXhr.open('GET','/api/vod/search?wd='+encodeURIComponent(wd),true);
+    vodXhr.timeout=15000;
+    vodXhr.onreadystatechange=function(){
+      if(vodXhr.readyState!==4) return;
+      if(vodXhr.status!==200){
+        vodStatus.textContent='搜索失败：HTTP '+vodXhr.status;
+        return;
+      }
+      var data;
+      try{ data=JSON.parse(vodXhr.responseText); }catch(e){ vodStatus.textContent='解析失败'; return; }
+      var okN=0, fails=[], sites=data.sites||[];
+      for(var i=0;i<sites.length;i++){ if(sites[i].ok) okN++; else fails.push(sites[i].name); }
+      vodStatus.textContent='源 '+okN+'/'+sites.length+' 可用 · '+(data.took_ms||0)+'ms · 找到 '+(data.items||[]).length+' 部'+
+        (fails.length?' · 失败：'+fails.join('、'):'');
+      renderVodResults(data.items||[]);
+    };
+    vodXhr.ontimeout=function(){ vodStatus.textContent='搜索超时，请重试'; };
+    vodXhr.send();
+  }
+  function renderVodResults(items){
+    while(vodResults.firstChild) vodResults.removeChild(vodResults.firstChild);
+    if(!items.length){ vodResults.appendChild(emptyRow('没有找到匹配影片')); return; }
+    for(var i=0;i<items.length;i++){
+      var it=items[i];
+      var card=document.createElement('div'); card.className='vod-card';
+      if(it.pic){
+        var img=document.createElement('img');
+        img.src=it.pic; img.alt='';
+        card.appendChild(img);
+      }
+      var info=document.createElement('div'); info.className='vod-info';
+      var nm=document.createElement('div'); nm.className='vod-name'; nm.textContent=it.name; info.appendChild(nm);
+      var mt=document.createElement('div'); mt.className='vod-meta';
+      mt.textContent=(it.year||'')+(it.remarks?' · '+it.remarks:'')+' · '+(it.sources||[]).length+' 个线路';
+      info.appendChild(mt);
+      var sr=document.createElement('div'); sr.className='vod-src';
+      var sn=[];
+      for(var j=0;j<Math.min(3,(it.sources||[]).length);j++) sn.push(it.sources[j].site+(it.sources[j].from?'·'+it.sources[j].from:''));
+      sr.textContent=sn.join(' / ');
+      info.appendChild(sr);
+      card.appendChild(info);
+      card.onclick=(function(item){ return function(){ showVodDetail(item); }; })(it);
+      vodResults.appendChild(card);
+    }
+  }
+  function showVodDetail(item){
+    while(vodDetail.firstChild) vodDetail.removeChild(vodDetail.firstChild);
+    setHide(vodDetail,false);
+    var head=document.createElement('div'); head.className='vod-detail-head';
+    var back=document.createElement('button'); back.type='button'; back.className='vod-back'; back.textContent='← 返回';
+    back.onclick=function(){ setHide(vodDetail,true); };
+    head.appendChild(back);
+    var title=document.createElement('div'); title.className='vod-name'; title.textContent=item.name;
+    head.appendChild(title);
+    vodDetail.appendChild(head);
+    var sources=item.sources||[];
+    for(var i=0;i<sources.length;i++){
+      var s=sources[i];
+      var lbl=document.createElement('div'); lbl.className='vod-ep-label';
+      lbl.textContent=s.site+(s.from?' · '+s.from:'')+'（'+s.episodes+' 集）';
+      vodDetail.appendChild(lbl);
+      for(var j=0;j<s.episodes;j++){
+        var d=document.createElement('div'); d.className='vod-ep-item';
+        d.textContent='第 '+(j+1)+' 集 / 播放';
+        vodDetail.appendChild(d);
+      }
+    }
+  }
+  tabLive.onclick=function(){ switchTab('live'); };
+  tabVod.onclick=function(){ switchTab('vod'); };
+  vSearch.onclick=vodDoSearch;
+  vq.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); vodDoSearch(); } });
+
   render();
 })();
 </script>
