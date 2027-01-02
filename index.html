@@ -49,6 +49,10 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
 #authBox input{width:100%;padding:10px 12px;margin-bottom:10px;border-radius:8px;border:1px solid #444;background:#111;color:#eee;font-size:15px;-webkit-appearance:none}
 #authBox button{width:100%;padding:11px;border-radius:8px;border:0;background:#ff9d3c;color:#111;font-size:15px;font-weight:bold}
 #authErr{font-size:13px;color:#ff7676;min-height:18px;margin-bottom:8px}
+#authDevices{margin-top:6px;border-top:1px solid #333;padding-top:8px}
+.dev-item{display:-webkit-flex;display:flex;-webkit-justify-content:space-between;justify-content:space-between;-webkit-align-items:center;align-items:center;font-size:12px;color:#ccc;padding:6px 0;border-bottom:1px solid #2a2a2a}
+.dev-name{-webkit-flex:1;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:8px}
+.dev-un{background:#333;border:1px solid #555;color:#ff9d3c;border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;flex-shrink:0}
 </style>
 </head>
 <body>
@@ -91,6 +95,7 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
     <p id="authMsg">您没有权限播放。请输入授权码（每个账号最多 3 台设备）。</p>
     <input id="authKey" type="password" placeholder="请输入授权码" autocomplete="off">
     <div id="authErr"></div>
+    <div id="authDevices" class="hide"></div>
     <button type="button" id="authSubmit">验证并绑定</button>
   </div>
 </div>
@@ -498,12 +503,61 @@ var FM = [{"g": "宁波 · FM", "n": "宁波新闻综合广播 FM92.0", "u": "ht
   var authMsg=document.getElementById('authMsg');
   var authKey=document.getElementById('authKey');
   var authErr=document.getElementById('authErr');
+  var authDevices=document.getElementById('authDevices');
   var authSubmit=document.getElementById('authSubmit');
 
   function simpleHash(s){
     var h=2166136261;
     for(var i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=(h*16777619)>>>0; }
     return ('00000000'+h.toString(16)).slice(-8);
+  }
+  function deviceLabel(){
+    var ua=navigator.userAgent||'';
+    var dev='设备';
+    if(/iPad/.test(ua)) dev='iPad';
+    else if(/iPhone/.test(ua)) dev='iPhone';
+    else if(/Android/.test(ua)) dev='Android';
+    else if(/Windows/.test(ua)) dev='Windows';
+    else if(/Macintosh|Mac OS X/.test(ua)) dev='macOS';
+    else if(/Linux/.test(ua)) dev='Linux';
+    var br='浏览器';
+    if(/CriOS/.test(ua)) br='Chrome';
+    else if(/FxiOS/.test(ua)) br='Firefox';
+    else if(/EdgiOS|Edg\//.test(ua)) br='Edge';
+    else if(/Chrome\//.test(ua)) br='Chrome';
+    else if(/Firefox\//.test(ua)) br='Firefox';
+    else if(/Safari\//.test(ua)) br='Safari';
+    return dev+' '+br;
+  }
+  function fmtTs(ms){
+    if(!ms) return '';
+    var d=new Date(ms);
+    function p(n){ return n<10?'0'+n:''+n; }
+    return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+  }
+  function renderDevices(list){
+    while(authDevices.firstChild) authDevices.removeChild(authDevices.firstChild);
+    if(!list || !list.length){ setHide(authDevices,true); return; }
+    setHide(authDevices,false);
+    for(var i=0;i<list.length;i++){
+      var dv=list[i];
+      var row=document.createElement('div'); row.className='dev-item';
+      var nm=document.createElement('span'); nm.className='dev-name';
+      nm.textContent=(dv.label||'未命名设备')+(dv.last_seen?' · '+fmtTs(dv.last_seen):'');
+      row.appendChild(nm);
+      var btn=document.createElement('button'); btn.type='button'; btn.className='dev-un'; btn.textContent='解绑';
+      btn.onclick=(function(id){ return function(){ removeDevice(id); }; })(dv.id);
+      row.appendChild(btn);
+      authDevices.appendChild(row);
+    }
+  }
+  function removeDevice(id){
+    var k=authKey.value.replace(/[\s\u200b-\u200f\ufeff]/g,'');
+    if(!k){ setAuthErr('请先在输入框粘贴授权码'); return; }
+    authXhr('POST','/api/auth/remove',{apikey:k,id:id},function(){
+      setAuthErr('已解绑，正在重新验证…');
+      authSubmit.onclick();
+    },function(err){ setAuthErr(err); });
   }
   function deviceFp(){
     var parts=[];
@@ -535,9 +589,9 @@ var FM = [{"g": "宁波 · FM", "n": "宁波新闻综合广播 FM92.0", "u": "ht
       if(x.readyState!==4) return;
       var d=null;
       try{ d=JSON.parse(x.responseText); }catch(e){}
-      if(x.status!==200){ onFail((d && d.error) ? d.error : ('HTTP '+x.status)); return; }
-      if(!d){ onFail('响应解析失败'); return; }
-      if(!d.ok){ onFail(d.error||'您没有权限播放'); return; }
+      if(x.status!==200){ onFail((d && d.error) ? d.error : ('HTTP '+x.status), d); return; }
+      if(!d){ onFail('响应解析失败', d); return; }
+      if(!d.ok){ onFail(d.error||'您没有权限播放', d); return; }
       onOk(d);
     };
     x.ontimeout=function(){ onFail('请求超时'); };
@@ -566,14 +620,16 @@ var FM = [{"g": "宁波 · FM", "n": "宁波新闻综合广播 FM92.0", "u": "ht
     if(!k){ setAuthErr('请输入授权码'); return; }
     setAuthErr('验证中…');
     authSubmit.disabled=true;
-    authXhr('POST','/api/auth/login',{apikey:k,fp:deviceFp()},function(d){
+    authXhr('POST','/api/auth/login',{apikey:k,fp:deviceFp(),label:deviceLabel()},function(d){
       auth={user:d.user,token:d.token}; lsSet(K_AUTH,auth);
       authKey.value=''; setAuthErr(''); authSubmit.disabled=false;
+      renderDevices(null);
       hideAuth();
       if(vq.value.replace(/^\s+|\s+$/g,'')) vodDoSearch(); else if(vodCurrentItem) showVodDetail(vodCurrentItem);
       if(activeTab==='vod'){ try{ vq.focus(); }catch(e){} }
-    },function(err){
+    },function(err,d){
       setAuthErr(err); authSubmit.disabled=false;
+      if(d && d.devices) renderDevices(d.devices);
     });
   };
   authKey.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); authSubmit.onclick(); } });
