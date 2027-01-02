@@ -44,13 +44,19 @@ def parse_m3u(path: Path):
 def main():
     all_chans = parse_m3u(ROOT / "all.m3u")
     ningbo = parse_m3u(ROOT / "ningbo.m3u")
+    fm_chans = parse_m3u(ROOT / "fm.m3u")
 
     data = [
         {"g": g or "", "n": n, "u": u, "l": l}
         for (g, n, u, l) in (ningbo + all_chans)
     ]
+    fmdata = [
+        {"g": g or "", "n": n, "u": u, "l": l}
+        for (g, n, u, l) in fm_chans
+    ]
 
     page = TEMPLATE.replace("/*__DATA__*/[]", json.dumps(data, ensure_ascii=False))
+    page = page.replace("/*__FM__*/[]", json.dumps(fmdata, ensure_ascii=False))
 
     out = ROOT / "index.html"
     out.write_text(page, encoding="utf-8")
@@ -117,8 +123,9 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
     <video id="v" webkit-playsinline playsinline preload="none" controls></video>
     <div id="now">点下面任意频道开始播放（Safari 原生 HLS）</div>
     <div id="tabs">
-      <button type="button" id="tabLive" class="on">直播</button>
-      <button type="button" id="tabVod">影视</button>
+      <button type="button" id="tabLive" class="on">看电视</button>
+      <button type="button" id="tabFm">听广播</button>
+      <button type="button" id="tabVod">影视剧</button>
     </div>
     <div id="liveTools">
       <div id="tools">
@@ -146,14 +153,15 @@ a.ch{-webkit-flex:1;flex:1;display:block;padding:11px 14px;color:#eee;text-decor
 <div id="authOverlay" class="hide">
   <div id="authBox">
     <h3>设备授权</h3>
-    <p id="authMsg">您没有权限播放。请输入 API Key 绑定本设备（每个账号最多 3 台设备）。</p>
-    <input id="authKey" type="password" placeholder="粘贴 API Key（或输入 8 位配对码）" autocomplete="off">
+    <p id="authMsg">您没有权限播放。请输入授权码（每个账号最多 3 台设备）。</p>
+    <input id="authKey" type="password" placeholder="请输入授权码" autocomplete="off">
     <div id="authErr"></div>
     <button type="button" id="authSubmit">验证并绑定</button>
   </div>
 </div>
 <script>
 var CH = /*__DATA__*/[];
+var FM = /*__FM__*/[];
 (function(){
   var K_HIST='iptv_hist_v1', K_FAV='iptv_fav_v1', K_LAST='iptv_last_v1';
   var HIST_MAX=30;
@@ -167,6 +175,7 @@ var CH = /*__DATA__*/[];
   var bRetry=document.getElementById('bRetry');
   var bClear=document.getElementById('bClear');
   var tabLive=document.getElementById('tabLive');
+  var tabFm=document.getElementById('tabFm');
   var tabVod=document.getElementById('tabVod');
   var liveTools=document.getElementById('liveTools');
   var vodPanel=document.getElementById('vodPanel');
@@ -299,9 +308,10 @@ var CH = /*__DATA__*/[];
         }
       }
     }
+    var SRC=(activeTab==='fm')?FM:CH;
     var groups={}, order=[];
-    for(var m=0;m<CH.length;m++){
-      var c=CH[m], g=c.g||'其他';
+    for(var m=0;m<SRC.length;m++){
+      var c=SRC[m], g=c.g||'其他';
       if(!filterMatch(c.n,g)) continue;
       if(!groups[g]){ groups[g]=[]; order.push(g); }
       groups[g].push(c); count++;
@@ -330,11 +340,13 @@ var CH = /*__DATA__*/[];
   function switchTab(t){
     activeTab=t;
     tabLive.className=t==='live'?'on':'';
+    tabFm.className=t==='fm'?'on':'';
     tabVod.className=t==='vod'?'on':'';
-    setHide(liveTools,t!=='live');
+    setHide(liveTools,t==='vod');
     setHide(vodPanel,t!=='vod');
     setHide(list,t==='vod');
-    if(t==='live' && isVodPlay){ isVodPlay=false; if(hls){ try{hls.destroy();}catch(e){} hls=null; } }
+    if(t!=='vod' && isVodPlay){ isVodPlay=false; if(hls){ try{hls.destroy();}catch(e){} hls=null; } }
+    if(t==='fm'){ setView('all'); }
     window.scrollTo(0,0);
   }
 
@@ -473,11 +485,12 @@ var CH = /*__DATA__*/[];
     }
   }
   tabLive.onclick=function(){ switchTab('live'); };
+  tabFm.onclick=function(){ switchTab('fm'); };
   tabVod.onclick=function(){ switchTab('vod'); };
   vSearch.onclick=vodDoSearch;
   vq.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); vodDoSearch(); } });
 
-  // ---------- 设备授权（ES5，指纹 + 用户名/API Key） ----------
+  // ---------- 设备授权（ES5，指纹 + 授权码） ----------
   var K_AUTH='iptv_auth_v1';
   var auth=lsGet(K_AUTH,null);
   var authOk=false;
@@ -548,7 +561,7 @@ var CH = /*__DATA__*/[];
   }
   authSubmit.onclick=function(){
     var k=authKey.value.replace(/[\s\u200b-\u200f\ufeff]/g,'');
-    if(!k){ setAuthErr('请输入 API Key'); return; }
+    if(!k){ setAuthErr('请输入授权码'); return; }
     setAuthErr('验证中…');
     authSubmit.disabled=true;
     authXhr('POST','/api/auth/login',{apikey:k,fp:deviceFp()},function(d){
@@ -576,7 +589,7 @@ var CH = /*__DATA__*/[];
       if(x.readyState!==4) return;
       var d=null; try{ d=JSON.parse(x.responseText); }catch(e){}
       if(x.status===200 && d && d.code){
-        authMsg.innerHTML='配对码<br><b style="font-size:30px;letter-spacing:4px;color:#ff9d3c">'+d.code+'</b><br>10 分钟内有效 · 在 iPad 弹窗里输入这 8 位';
+        authMsg.innerHTML='配对码<br><b style="font-size:30px;letter-spacing:4px;color:#ff9d3c">'+d.code+'</b><br>10 分钟内有效 · 在待配对的旧设备弹窗里输入这 8 位';
         setHide(authOverlay,false);
         authKey.style.display='none';
         authSubmit.style.display='none';
