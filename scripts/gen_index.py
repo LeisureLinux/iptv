@@ -561,6 +561,15 @@ var CH = /*__DATA__*/[];
     });
   };
   authKey.addEventListener('keydown',function(e){ if(e.key==='Enter'){ e.preventDefault(); authSubmit.onclick(); } });
+  // 通过 URL 片段 #k=<64hex> 自动登录（片段不会发给服务器；用完立即 replaceState 清掉）
+  (function autoLoginFromHash(){
+    var h=location.hash||'';
+    var m=h.match(/(?:^#|&)k=([0-9a-fA-F]{64})/);
+    if(!m) return;
+    try{ if(window.history && history.replaceState) history.replaceState(null,'',location.pathname+location.search); }catch(e){}
+    authKey.value=m[1];
+    authSubmit.onclick();
+  })();
   render();
 })();
 </script>
